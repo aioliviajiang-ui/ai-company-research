@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>腾讯 AI 投入与回购｜情景计算器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft Yahei',sans-serif;background:#f2f6fa;color:#102944;font-variant-numeric:tabular-nums}
+main{max-width:920px;margin:auto;padding:0 24px 30px}header{background:#0a2543;color:white}header main{padding:26px 24px}
+.eyebrow{letter-spacing:.06em;color:#80e3d2;font-size:14px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(25px,5vw,35px);margin:6px 0}h2{font-size:22px;line-height:1.38;margin-bottom:8px}header p{color:#dcecff}
+h2 b{color:#1263c7;margin-right:.5em}section{margin-top:22px;background:#fff;border-radius:16px;border:1px solid #d9e5ef;padding:24px}section>p,summary,.detail{color:#53657a;font-size:14px}button{border:1px solid #bccce0;border-radius:7px;background:#fff;font:inherit;color:#0c4285;font-size:15px;min-height:38px;padding:5px 11px;cursor:pointer}button[aria-pressed=true]{background:#0d57bc;border-color:#0d57bc;color:#fff}button:hover{border-color:#0d57bc}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:19px 0}
+label{display:block;font-size:14px}label span{display:flex;justify-content:space-between;align-items:baseline;gap:4px}output{font-weight:650;font-size:16px;color:#0c57c6}input{accent-color:#0d57bc;width:100%;margin:2px 0 0;min-height:24px;cursor:pointer}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:17px 0 12px}.metrics div{background:#eff5ff;padding:11px 16px;border-radius:9px;font-size:14px;color:#324f6e}.metrics b{display:block;font-size:26px;line-height:1.4;color:#1052a7}
+.up{color:#00766b!important}.down{color:#a54a14!important}.line{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;align-items:center}
+.read{padding:13px 15px;background:#e9f7f5;color:#124f50;border-left:3px solid #118a83;font-size:15px}.read.bad{background:#fff5e9;color:#914314;border-color:#d47b34}
+table{width:100%;font-size:15px;text-align:right;border-collapse:collapse;margin:15px 0}td,th{padding:7px;border-bottom:1px solid #dbe3ed}th{font-weight:550;background:#0a2543;color:white}td:first-child,th:first-child{text-align:left}tr:last-child td{font-weight:650;background:#eff5ff}
+details{margin-top:14px;font-size:14px;color:#435973}summary{cursor:pointer;color:#104e99}details p{margin:8px 0}
+a{color:#1158ad;text-decoration:underline;text-underline-offset:3px}footer{margin-top:22px;color:#53657a;font-size:14px}footer a{display:inline-block;margin-right:7px}
+figure{display:flex;gap:6px;align-items:end;height:122px;padding-top:7px;margin:16px 0 44px;position:relative;border-bottom:1px solid #90a9bf}
+figure span{flex:1;background:#157f78;position:relative;min-height:1px}figure em,figure strong{font-size:13px;position:absolute;width:100%;text-align:center;font-style:normal;white-space:nowrap}figure em{top:calc(100% + 6px)}figure strong{bottom:calc(100% + 2px)}figure span:first-child{background:#c66b2d}
+#pay{margin-top:15px}#reset{margin-left:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}#reset{white-space:nowrap}.leg{font-size:13px;color:#5a7189}
+@media(max-width:615px){main{padding:0 10px 22px}header main{padding:19px 17px}section{margin-top:13px;padding:17px 13px;border-radius:11px}.controls{grid-template-columns:1fr;gap:9px}h2{font-size:19px}header p{font-size:14px}.metrics{gap:5px}.metrics div{font-size:12px;padding:9px 5px;text-align:center}.metrics b{font-size:20px}button{font-size:14px}.leg{font-size:12.3px}td,th{font-size:13px;padding:6px 3px}.top{gap:3px}figure em,figure strong{font-size:11px}#reset{padding:3px 6px}label{font-size:15px}}
+</style></head><body>
+<header><main><div class="eyebrow">腾讯控股　00700.HK　 /　2026.12.30</div><h1>腾讯 AI 投入能赚回来吗？</h1>
+<p>两组独立测试，分别看设备回报和全公司回购能力。金额为人民币亿元。</p></main></header>
+<main>
+<section>
+<div class="top"><h2><b>01</b>设备能收回投资吗？</h2><button id="reset">全部重置</button></div>
+<p>2026 年前三季，集团比去年同期多付 955 亿资本开支。用这个数模拟一批设备，设备残值为零。AI 专属投入未披露，新增收入、贡献率等默认值仅作演示。</p>
+<div id="project" class="controls"></div>
+<div class="metrics" aria-live="polite"><div>年现金门槛<b id="req"></b></div><div>年现金假设<b id="annual"></b></div><div>项目净现值<b id="npv"></b></div></div>
+<div id="explain" class="read"></div>
+<div style="margin-top:14px" class="leg">各期折现现金流绝对值　·　橙色为期初支出，绿色为现金流入</div>
+<figure id="chart" aria-label="各期折现现金流"></figure>
+<details><summary>假设和公式</summary><p>每年税后现金 = 现有业务额外贡献 + 新增外部收入 × 税后现金贡献率。默认贡献和收入仅是算例，均需相对没有这笔投资的情形计量。成本含电费、税费、研发、渠道、外部模型和维护，不再扣期初设备款。云收入与其中已包含的应用收入不能重复相加。</p><p>年现金门槛 = 投入 ÷ 各年贡献系数折现值之和。第一年的系数由滑块确定，之后为 100%。按年末收现，净现值为流入现值合计扣除投入。若净现值为负，只代表未达到要求回报率。</p></details>
+</section>
+<section>
+<h2><b>02</b>分红之后，能连续三年回购吗？</h2>
+<p>先选一组经营假设，再调整 2028 年实付资本开支和年度分配额。下表只看主业现金，不使用存量资金、融资或变卖投资。</p>
+<div class="line" id="cases"><button>承压</button><button>基准</button><button>兑现</button><span class="leg">切换情景会重设当年资本开支</span></div>
+<div id="payout" class="controls"></div>
+<table id="res"><thead><tr><th>人民币亿元</th><th>2027</th><th>2028</th><th>2029</th></tr></thead><tbody></tbody></table>
+<div class="read" id="payoutnote" aria-live="polite"></div>
+<p id="pay"></p>
+<details><summary>复算依据与局限</summary>
+<p>基准股息为 2026 上半年支付的 415.95 亿，回购用 2025 年实际现金支付 733.12 亿。预留 150 亿参考非租赁利息及少数股东分红。滑块显示人民币现金预算，未假设未来成交价格、回购意愿或股数变化。</p>
+<p>税后经营利润 = 经营利润 × 83%。主业现金估算 = 税后经营利润 − 净再投资。净再投资 = 实付资本开支 + 内容租赁付款 + 营运资金增量 − 折旧及摊销。保留股权激励成本，视为现金等价支出。与公司公告实际自由现金流有差异。</p>
+<p>宽口径回报率 = 税后经营利润 ÷ 年初年末平均投入资本。用 2026 年 9 月底合并权益减净现金约 13,116 亿近似 2027 年初余额，按净再投资逐年累加。调整 2028 年资本开支不联动修改利润、折旧或后续经营，适合测试付款压力。</p>
+<table id="dets"><thead><tr><th>情景明细</th><th>2027</th><th>2028</th><th>2029</th></tr></thead><tbody></tbody></table>
+</details></section>
+<footer>可核对的公开资料　<a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901231.pdf">2025 年报</a>  ·  <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0514/2025051400273.pdf">2025 Q1</a>  ·  <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0813/2025081300261.pdf">Q2</a>  ·  <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1113/2025111300286.pdf">Q3</a>  ·  <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300334.pdf">2026 Q1</a>  ·  <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200296.pdf">Q2</a>  ·  <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">Q3</a>  ·  <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500556.pdf">2026 中报</a><br>本页离线运行，不保存输入。报告采用情景假设，非公司指引或投资建议。</footer></main>
+<script>
+const series={"承压": [{"year": 2027, "rev": 8261.237700000001, "op": 1647.379132, "da": 1100, "cap": 2900, "cont": 380, "wc": 550, "nop": 1367.32467956, "d": 2730, "avg": 14481.46, "ret": 9.441897982385756, "f": -1362.67532044, "head": -1928.62532044, "slack": -2661.74532044}, {"year": 2028, "rev": 8623.421134000002, "op": 1646.021277500001, "da": 1400, "cap": 2600, "cont": 390, "wc": 200, "nop": 1366.1976603250007, "d": 1790, "avg": 16741.46, "ret": 8.160564612196312, "f": -423.8023396749993, "head": -989.7523396749993, "slack": -1722.8723396749992}, {"year": 2029, "rev": 9039.201549980002, "op": 1749.7567445670002, "da": 1580, "cap": 2100, "cont": 400, "wc": 100, "nop": 1452.2980979906101, "d": 1020, "avg": 18146.46, "ret": 8.003203368539154, "f": 432.29809799061013, "head": -133.65190200938986, "slack": -866.7719020093898}], "基准": [{"year": 2027, "rev": 8875.946100000001, "op": 2392.025603, "da": 1120, "cap": 2500, "cont": 370, "wc": 200, "nop": 1985.38125049, "d": 1950, "avg": 14091.46, "ret": 14.089251578544737, "f": 35.38125048999996, "head": -530.5687495100001, "slack": -1263.68874951}, {"year": 2028, "rev": 9679.847207, "op": 2778.5793299300003, "da": 1430, "cap": 2030, "cont": 390, "wc": 0, "nop": 2306.2208438419, "d": 990, "avg": 15561.46, "ret": 14.820080145705482, "f": 1316.2208438419002, "head": 750.2708438419002, "slack": 17.150843841900155}, {"year": 2029, "rev": 10489.036257520002, "op": 3148.5592501400006, "da": 1550, "cap": 1700, "cont": 410, "wc": 0, "nop": 2613.3041776162004, "d": 560, "avg": 16336.46, "ret": 15.996759258836985, "f": 2053.3041776162004, "head": 1487.3541776162003, "slack": 754.2341776162003}], "兑现": [{"year": 2027, "rev": 9298.819, "op": 2843.5056999999997, "da": 1150, "cap": 2600, "cont": 380, "wc": 0, "nop": 2360.1097309999996, "d": 1830, "avg": 14031.46, "ret": 16.820129416325884, "f": 530.1097309999996, "head": -35.84026900000043, "slack": -768.9602690000004}, {"year": 2028, "rev": 10465.51094, "op": 3466.465763800001, "da": 1490, "cap": 2150, "cont": 420, "wc": -100, "nop": 2877.1665839540005, "d": 980, "avg": 15436.46, "ret": 18.63877199794513, "f": 1897.1665839540005, "head": 1331.2165839540005, "slack": 598.0965839540005}, {"year": 2029, "rev": 11676.404621000001, "op": 4024.074655130001, "da": 1650, "cap": 1850, "cont": 460, "wc": 0, "nop": 3339.9819637579003, "d": 660, "avg": 16256.46, "ret": 20.5455675082884, "f": 2679.9819637579003, "head": 2114.0319637579005, "slack": 1380.9119637579006}]}, el=id=>document.getElementById(id),get=id=>+el(id).value
+const ui=[
+ ['amt','假设设备投入',100,2500,5,955,' 亿'],['n','有效使用年限',2,7,1,4,' 年'],['r','要求年回报',5,25,1,10,'%'],['u','首年现金达到常态的比例',0,100,5,100,'%'],['save','存量业务年增税后现金',0,400,5,100,' 亿'],['rev','年增外部收入',0,2400,10,800,' 亿'],['m','外部业务税后现金贡献率',5,60,1,25,'%'],
+ ['cap','2028 年实付资本开支',1000,3400,10,2030,' 亿'],['div','每年母公司股息',0,900,.01,415.95,' 亿'],['rep','每年回购现金预算',0,1500,.01,733.12,' 亿'],['reserve','每年额外预留',0,500,5,150,' 亿']]
+const fmt=(v,n=1)=>Math.abs(v).toLocaleString('zh-CN',{maximumFractionDigits:n,minimumFractionDigits:n}),sgn=v=>v<-.049?'−':v>.049?'+':'',amount=v=>sgn(v)+fmt(v)
+let sc='基准'
+for(const [j,[i,l,a,b,s,v,t]] of ui.entries()){el(j<7?'project':'payout').insertAdjacentHTML('beforeend','<label for="'+i+'"><span>'+l+'<output id="o'+i+'"></output></span><input type="range" id="'+i+'" min="'+a+'" max="'+b+'" value="'+v+'" step="'+s+'"></label>');el(i).oninput=draw}
+const cs=[...document.querySelectorAll('#cases button')]
+function pick(c){sc=c;el('cap').value=series[c][1].cap;cs.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===c)));draw()}
+cs.forEach(b=>b.onclick=()=>pick(b.textContent))
+el('reset').onclick=()=>{ui.forEach(x=>el(x[0]).value=x[5]);pick('基准')}
+function draw(){
+ for(const [i,l,a,b,s,v,t] of ui)el('o'+i).textContent=fmt(get(i),s<1?2:0)+t
+ const amt=get('amt'),n=get('n'),r=get('r')/100,u=get('u')/100,save=get('save'),rev=get('rev'),m=get('m')/100
+ let co=Array.from({length:n},(_,j)=>(j===0?u:1)/(1+r)**(j+1)),pv=co.reduce((a,b)=>a+b),h=amt/pv,ann=save+m*rev,gap=ann*pv-amt
+ el('req').textContent=fmt(h);el('annual').textContent=fmt(ann);el('npv').textContent=amount(gap);el('npv').className=gap<0?'down':'up'
+ el('explain').textContent='要达到 '+get('r')+'% 年回报，除存量贡献外，每年需要新增约 '+fmt(Math.max(0,h-save)/m)+' 亿外部收入。当前假设下，'+(gap<0?'现金流入现值还差 ':'现金流入现值超过期初投入 ')+fmt(gap)+' 亿。'
+ el('explain').classList.toggle('bad',gap<0)
+ let seq=[-amt,...co.map(v=>v*ann)],mx=Math.max(...seq.map(Math.abs))
+ el('chart').innerHTML=seq.map((x,j)=>'<span style="height:'+Math.abs(x)/mx*82+'%"><strong>'+(j?'':'−')+fmt(x,0)+'</strong><em>'+(j?'第'+j+'年':'期初')+'</em></span>').join('')
+ let ic=13116.46,t=get('div')+get('reserve'),buy=get('rep'),a=series[sc].map((y,i)=>{
+  let cap=i===1?get('cap'):y.cap,d=cap+y.cont+y.wc-y.da,ret=y.nop/(ic+d/2)*100,f=y.nop-d
+  ic+=d;return {...y,cap,d,ret,f,left:f-t,end:f-t-buy}
+ })
+ function row(k,label,pct=false,sg=false){return '<tr><td>'+label+'</td>'+a.map(x=>'<td class="'+(sg?(x[k]<0?'down':'up'):'')+'">'+(sg?amount(x[k]):(x[k]<0?'−':'')+fmt(x[k]))+(pct?'%':'')+'</td>').join('')+'</tr>'}
+ el('res').tBodies[0].innerHTML=row('ret','资本回报率',true)+row('f','主业现金流')+row('left','股息及预留后',false,true)+row('end','再回购后',false,true)
+ el('dets').tBodies[0].innerHTML=[['rev','营业收入'],['nop','税后经营利润'],['da','折旧摊销'],['cap','实付资本开支'],['cont','内容与租赁'],['wc','营运占用增量'],['d','净再投资']].map(x=>row(...x)).join('')
+ const total=a.reduce((z,v)=>z+v.end,0),lim=a[1].cap+a[1].end,miss=a.filter(x=>x.end<0)
+ el('payoutnote').textContent='三年合计'+(total<0?'缺口 ':'结余 ')+fmt(total)+' 亿。'+(miss.length?miss.map(x=>x.year).join('、')+' 年当年现金不足，需缩减支出或另找资金。':'每年均可覆盖这笔预算。')
+ el('payoutnote').classList.toggle('bad',miss.length>0)
+ el('pay').textContent=lim>0?'要在 2028 年覆盖这笔预算，当年实付资本开支上限约为 '+fmt(lim)+' 亿。每多付 100 亿，留给回购的现金就减少 100 亿。':'这个情景下，即使 2028 年停付资本开支，主业现金仍不足以覆盖预算。'
+}
+pick('基准')
+</script></body></html>
