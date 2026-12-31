@@ -1,0 +1,1313 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>智谱 · 谁来支付下一轮研发？</title><style>:root{--paper:#f7f8f7;--ink:#102a37;--teal:#036d64;--line:#d6e2e3;--shade:#516572;--amber:#ae5721;--dark:#0c2939;--mint:#82e0c6}
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;font:17px/1.8 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}body.large{font-size:20px}
+a{color:var(--teal);text-decoration-color:#97c4be;text-underline-offset:3px}
+h1,h2,h3,h4,p,figure{margin:0}p,li{margin:12px 0}h2,h3,h4{line-height:1.38;letter-spacing:-.025em}h2{font-size:1.86em;margin:8px 0 14px}h3{font-size:1.27em;margin:30px 0 10px}h4{font-size:1.07em}
+button{font:inherit;font-size:14px;border:1px solid #cad9de;border-radius:7px;color:var(--ink);background:white;padding:7px 13px;cursor:pointer;line-height:1.5}button:hover,summary:hover{color:#006c5e;border-color:var(--teal)}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #3299dd}
+.meter{height:3px;width:100%;position:fixed;top:0;left:0;transform-origin:left;transform:scaleX(0);background:#1eac8a;z-index:30}
+.actions,.main,.mast{width:min(1140px,94%);margin:auto}.actions,.hmeta,.heroarea,.brand,.buttons,.labhead,footer,.ghead{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.actions{height:71px}.brand{font-size:17px;font-weight:700;color:var(--ink);text-decoration:none}.brand i{width:20px;height:19px;background:linear-gradient(to right,#0b7167 0 27%,transparent 27% 37%,#1eaa90 37% 63%,transparent 63% 73%,#0d394b 73%);transform:skew(-19deg);margin:0 4px}.brand span{font-size:13px;color:var(--shade)}
+.mast{background:radial-gradient(ellipse at 84% 5%,#18505a 0,transparent 55%),var(--dark);padding:31px 48px 27px;border-radius:19px;color:white}.hmeta{font-size:14px;color:#cfebe8;letter-spacing:.04em}
+.heroarea{padding:36px 0 42px;gap:7%}.heroarea>div:first-child{flex:1}.heroarea h1{font-weight:720;line-height:1.22;letter-spacing:-.045em;font-size:clamp(34px,4.3vw,56px)}
+h1 em{font-style:normal;color:var(--mint)}.heroarea p{margin:18px 0 0;font-size:1.02em;line-height:1.72;color:#daeaed}
+.herochart{width:42%;padding:19px 21px;border:1px solid #ffffff2a;border-radius:14px;background:#09233360;font-size:15px}.plot{position:relative;height:160px;border-bottom:1px solid #d7e5f467;margin:20px 0 29px;display:flex;align-items:flex-end;justify-content:space-around;background:repeating-linear-gradient(to top,transparent,transparent 39px,#e5f3f515 39px,#e5f3f515 40px)}
+.col{width:16%;background:#89e1c8;min-height:3px;position:relative;border-radius:4px 4px 0 0}.col b,.col span{position:absolute;width:100%;text-align:center}.col b{bottom:100%;font-size:17px}.col span{top:100%;font-size:12px;line-height:2;color:#b6ced5}.col:nth-child(2){background:#e1b576}.goal{position:absolute;bottom:57.737%;border-bottom:2px dashed #f2c27a;width:100%;z-index:1;color:#ffdb9c;font-size:12px}.goal span{position:absolute;left:0;bottom:1px}.herochart small{font-size:12px;color:#b6d0d5}
+.jump{border-top:1px solid #d9eeef40;display:grid;grid-template-columns:repeat(3,1fr);padding-top:22px}.jump a{padding-left:13%;color:#c0d7da;text-decoration:none;border-left:1px solid #d9eeef40;font-size:14px}.jump a:first-child{padding:0;border:0}.jump b{display:block;font-size:28px;line-height:1.3;color:white}.jump a:hover b{color:var(--mint)}
+.main{display:grid;grid-template-columns:174px minmax(0,840px);justify-content:space-between;gap:4%;padding:38px 24px 60px}nav{position:sticky;top:30px;align-self:start;display:flex;flex-direction:column;gap:5px;font-size:15px}nav a{display:block;color:#435d6b;text-decoration:none;padding:8px 13px;border-radius:7px;white-space:nowrap}nav a span{font-size:12px;color:#6a848a;margin-right:14px}nav .current,nav a:hover{background:#dff0ea;color:#005f56;font-weight:620}
+main{min-width:0}.intro{font-size:15px;color:var(--shade);line-height:1.7;border-left:3px solid var(--teal);padding-left:17px}.intro p{margin:3px 0}.intro b{color:var(--ink)}
+section{border-bottom:1px solid #c2d2d5;padding:40px 0}.kicker{font-size:.81em;font-weight:650;color:var(--teal);letter-spacing:.07em}.lead{font-size:1.085em;color:#365463;line-height:1.74}.insight{background:#e6f2ee;padding:17px 22px;border-radius:10px;margin:22px 0;color:#204e4a}.insight b{color:#035d54}.insight p{margin:5px 0 0}.amber{background:#fcf1df;color:#654421}.amber b{color:#8f4718}
+.src,.fine,.more,.insight{font-size:.91em}.src,.fine,small,footer{color:var(--shade)}.src,.fine{margin:10px 0 18px;line-height:1.68}.src{font-size:14px}
+.graphic,.lab,.fold{background:white;border:1px solid var(--line);border-radius:13px;padding:23px;margin:22px 0}.ghead{align-items:baseline;flex-wrap:wrap}.ghead small{font-size:13px}.legend{display:flex;flex-wrap:wrap;gap:16px;color:#465d6b;font-size:14px;margin:12px 0 15px}.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px}
+.barrow,.barline{display:grid;align-items:center;gap:10px}.barrow{grid-template-columns:17% 1fr;margin:10px 0;font-size:14px}.barline{grid-template-columns:1fr 73px;line-height:1.45}.barline span{text-align:right;font-weight:560}
+.track{position:relative;height:12px;background:#f0f4f5;border-radius:2px}.track i{position:absolute;height:100%;border-radius:2px}.zero{width:1px;background:#718a977d}.k0{background:#0a8a78}.k1{background:#4074ae}.k2{background:#ae7228}.g7 .k0,.g5 .k1,.g8 .k0{background:#bf653b}.g7 .k1{background:#0a8a78}.g7 .k2{background:#4778a7}
+figcaption{border-top:1px solid var(--line);padding-top:11px;margin-top:14px;font-size:.89em;line-height:1.65}.fold{padding:0;margin:12px 0;border-radius:9px}
+summary{cursor:pointer;list-style:none;padding:15px 20px;font-weight:600;color:#305362;display:flex;align-items:center;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary:before{content:'＋';color:var(--teal)}details[open] summary:before{content:'−'}details[open] summary{border-bottom:1px solid var(--line)}.more{padding:10px 22px 20px}.more>h3:first-child{margin-top:10px}.more li{margin:9px 0}.more ul,.more ol{padding-left:1.35em}
+.scroll{width:100%;overflow:auto;border:1px solid #d6e1e3;margin:16px 0;border-radius:8px}table{width:100%;font-size:15px;line-height:1.6;border-collapse:separate;border-spacing:0;background:white}td,th{padding:10px 13px;text-align:right;border-bottom:1px solid #e2eaeb}th{font-size:14px;font-weight:570;background:#173c4d;color:white}td:first-child,th:first-child{text-align:left}.digits td,.digits th{white-space:nowrap}.digits td:first-child,.digits th:first-child{position:sticky;left:0}.digits td:first-child{background:white}.prose td,.prose th{text-align:left;vertical-align:top}.prose td:first-child{min-width:90px}tbody tr:last-child td{border-bottom:0}tbody tr.em td,tbody tr.em td:first-child,.autoTable tr:last-child td{background:#e6f3ef;color:#006459;font-weight:620}tbody tr:hover td{background:#f1f7f8}
+.interactive{display:none}.enabled .interactive{display:block}.enabled .buttons{display:flex}
+.lab{background:#fff;border:1px solid #b2cdce;box-shadow:0 7px 24px #13323e08}.labhead{font-size:18px;font-weight:660;color:var(--teal)}.presets,.switch{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.switch button{flex:1;font-size:16px}.switch button[aria-pressed=true]{background:#13675f;color:white;border-color:#13675f}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 28px}.controls label{display:grid;grid-template-columns:1fr auto;font-size:14.5px;align-items:center}.controls input{grid-column:1/-1;accent-color:#067d6d;width:100%;margin:1px 0;height:28px;cursor:pointer}output{color:var(--teal);font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:19px 0 10px}.metrics>div{padding:12px;background:#f1f6f6;border-radius:8px}.metrics strong{display:block;font-size:1.28em;line-height:1.55}.up{color:#07675b}.down{color:#a04c18}.answer{font-size:16px;color:#214f5b;border-left:3px solid var(--teal);padding-left:12px;margin:15px 0}footer{font-size:14px;margin:22px 0}
+@media(max-width:919px){.main{display:block;padding:0;width:100%}main{max-width:800px;margin:auto;padding:0 21px 24px}nav{flex-direction:row;z-index:8;top:0;overflow-x:auto;background:var(--paper);padding:10px 15px;border-bottom:1px solid var(--line);border-top:1px solid var(--line);margin:15px 0 24px;scrollbar-width:none}nav a{padding:4px 10px}nav a span{display:none}html{scroll-padding-top:55px}.mast{padding:24px}.heroarea{gap:4%}.herochart{width:45%}.heroarea p{font-size:16px}.actions{height:62px}.jump a{padding-left:8%}}
+@media(max-width:700px){body{font-size:16px}.actions{width:100%;padding:0 15px}.brand{font-size:16px}.brand span{display:none}.buttons{gap:5px}button{font-size:13px;padding:7px 9px}.mast{width:100%;border-radius:0;padding:22px 21px}.hmeta{font-size:12px}.heroarea{display:block;padding:21px 0}.heroarea p{margin-top:12px}.herochart{width:100%;margin-top:19px;padding:12px 16px;font-size:14px}.plot{height:120px;margin:14px 0 25px}.col b{font-size:15px}.jump{padding-top:15px}.jump a{font-size:12px;padding:0 6px 0 10px;line-height:1.55}.jump b{font-size:21px;margin-bottom:5px}.jump a:first-child{padding-right:6px}nav{margin:0 0 19px;padding:9px 10px;gap:1px;font-size:14px}main{padding:0 16px 15px}section{padding:27px 0}h2{font-size:1.55em}.lead{font-size:1.02em}.graphic,.lab{padding:15px;margin:18px 0}.insight{padding:14px}.more{padding:8px 13px 13px}summary{padding:12px 13px;gap:7px}.barrow{font-size:13px;grid-template-columns:23% 1fr;gap:5px}.barline{grid-template-columns:1fr 62px;gap:5px}.legend{gap:9px;font-size:12px}.track{height:10px}.prose tr,.prose td,.prose table,.prose tbody{display:block}.prose tr{padding:10px;border-bottom:1px solid var(--line)}.prose thead{display:none}.prose td{padding:3px;border:0}.prose td:before{content:attr(data-col);color:var(--teal);font-weight:650;display:block;font-size:13px}.prose td:first-child{font-weight:620}.digits td:first-child,.digits th:first-child{max-width:130px;white-space:normal;box-shadow:1px 0 #78929a33}th,td{font-size:13.5px;padding:8px}.controls{grid-template-columns:1fr;gap:7px}.metrics{gap:5px}.metrics>div{padding:9px 4px;text-align:center}.metrics strong{font-size:15px}.metrics small{font-size:12px}.labhead{font-size:16px}.src,.fine{font-size:14px}.presets button{padding:6px 8px}.answer{font-size:15px}}
+@media print{body{background:white;font-size:10.6pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}.actions,.buttons,.meter,nav,button,.controls,.presets,.switch{display:none!important}.main,main,.mast{display:block;width:100%;margin:0;padding:0}.mast{padding:26px}.jump{break-inside:avoid}.heroarea h1{font-size:33px}.heroarea{padding:20px 0}.intro{margin:16px 0}section{padding:16px 0}.graphic,.lab,.fold,.more{box-shadow:none;padding:7px}.fold{border:0}.graphic,.insight,.barrow,tr,h2,h3,summary{break-inside:avoid}h2,h3,summary{break-after:avoid}.scroll{overflow:visible}.digits table{table-layout:fixed}.digits td,.digits th{font-size:8pt;white-space:normal;overflow-wrap:anywhere;padding:4px}th,td{font-size:9pt;padding:5px}.digits td:first-child,.digits th:first-child{position:static}}
+ .heroarea h1{font-size:clamp(29px,3.5vw,46px)}.more .digits td{white-space:normal;min-width:88px;max-width:320px}.more .digits td:first-child{min-width:102px}.more table{width:max-content;max-width:135%;min-width:100%}.more .digits table{table-layout:auto}.more .digits td{max-width:360px;text-align:left}.more th{text-align:left}.intro{margin-top:12px}@media(max-width:700px){.more .digits td:first-child{max-width:103px;min-width:76px}.more .digits td{min-width:81px}.more .digits table{max-width:unset}.more .digits td:not(:first-child){max-width:188px}}</style></head><body id="top"><div class="actions"><a href="#top" class="brand"><i></i>智谱 <span>02513</span></a><div class="buttons interactive"><button id="all">展开底稿</button><button id="print">打印</button></div></div><div class="mast"><div class="hmeta"><span>港股研究　/　智谱　02513.HK</span><span>2026.12.30</span></div><div class="heroarea"><div><h1>云收入放量，<br><em>研发能靠自己养吗？</em></h1><p>云端已经贡献超过八成收入。利润和现金能否跟上，取决于每个任务的成交价、算力成本及回款时间。</p></div><div class="herochart"><b>每 100 元收入能留下多少毛利？</b><div class="plot"><div class="col" style="height:88%"><b>50</b><span>25H1</span></div><div class="col" style="height:66.352%"><b>37.7</b><span>25H2</span></div><div class="col" style="height:46.464%"><b>26.4</b><span>26H1</span></div></div><small>集团毛利　/　每百元收入，人民币元</small></div></div><div class="jump"><a href="#s1"><b>9.54 亿</b>上半年收入 ↘</a><a href="#s2"><b>26.4%</b>集团毛利率 ↘</a><a href="#s3"><b>11.8%</b>毛利覆盖研发 ↘</a></div></div><div class="main"><nav><a href="#s1"><span>01</span>商业模式</a><a href="#s2"><span>02</span>利润与现金</a><a href="#s3"><span>03</span>研发门槛</a><a href="#s4"><span>04</span>估值试算</a><a href="#s5"><span>05</span>融资与验证</a></nav><main><div class="intro">金额按人民币亿元，股价按港元。正文聚焦智谱，可展开原表对照同行。收入、在手订单及年化运行水平分别列示。长表可横向滑动。</div><section id="s1"><div class="kicker">01　 /　商业模式</div><h2>从本地部署到云端计费</h2><p class="lead">2025 年上半年，本地项目贡献了约 85% 收入。一年后，云端占比升至 86.5%。同期云端毛利率从约 −0.4% 修复至 24.6%，但仍低于本地部署的 37.9%。一种看似矛盾的结果就此出现，云端每单位收入变得更赚钱，集团每单位收入的毛利却下降了。</p><div class="scroll digits" tabindex="0"><table><thead><tr><th>半年口径</th><th>2025 上半年</th><th>2025 下半年</th><th>2026 上半年</th></tr></thead><tbody><tr><td>收入，亿元</td><td>1.91</td><td>5.33</td><td>9.54</td></tr><tr><td>平台相关占比</td><td>15.2%</td><td>30.2%</td><td>86.5%</td></tr><tr><td>集团毛利率</td><td>50%</td><td>37.7%</td><td>26.4%</td></tr></tbody></table></div><p class="fine">2025 年下半年按全年减上半年计算。智谱以人民币披露。　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">2026 中报</a></p><p>9 月交流会转述给出年末 30 亿美元年化订单目标。中报支持放量和提价，实际确收仍取决于履约、渠道分成与续用。按年末目标静态换算约 201 亿元一年，仍比浦银 2027 年预测低 15%。看年报下半年能否确认 54.59 亿。<a rel="noopener noreferrer" target="_blank" href="https://wallstreetcn.com/articles/3781886">交流会转述</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://pdf.dfcfw.com/pdf/H3_AP202611111831632449_1.pdf?1794423578000.pdf=">浦银国际原表第32、46页</a></p>
+<p>GLM 进入 AWS，阿里云一份编程套餐可路由到多家模型。上架扩大覆盖，用户和结算关系可能留在平台。继续看直销与渠道实收单价、折扣后毛利及应收款。<a rel="noopener noreferrer" target="_blank" href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/">AWS上架</a> · <a rel="noopener noreferrer" target="_blank" href="https://help.aliyun.com/zh/model-studio/coding-plan-faq">阿里云套餐</a></p>
+<details class="fold"><summary>从客户采购到产品交付　·　同业对照</summary><div class="more"><h3>谁买单，谁决定用哪个模型</h3>
+<p>智谱 2025 上半年客户 A 是北京一家上市信息技术企业，本地交付对应 2,100 万元、占同期收入约 11%。同期还向它采购数据库和知识产权授权 1,180 万元。MiniMax 在 2026 上半年向阿里集团采购服务 7,557.1 万美元，向其销售服务 47.2 万美元。双向交易分别核算，差额不能视为毛利。这能验证大客户采购路径，不能直接外推到今天的按量业务。MiniMax 附注 13 中的阿里服务交易与另份协议上限分属不同口径。2026 年云采购及接口销售新上限分别为 3 亿和 750 万美元，不能用上限替代实际订单。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf">客户及供应商重叠</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">中报附注13</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601949.pdf">关联交易修订</a></p>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>生命周期</th>
+<th>智谱</th>
+<th>MiniMax</th>
+<th>钱流向谁</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>选型</td>
+<td>本地部署、GLM 开发接口或编程套餐</td>
+<td>M4 接口、海螺等应用或企业项目</td>
+<td>企业或个人决定预算，平台可能决定路由</td>
+</tr>
+<tr>
+<td>试用</td>
+<td>测代码任务与长文本</td>
+<td>测代码、语音和视频</td>
+<td>试用方获益，模型商承担未收费推理</td>
+</tr>
+<tr>
+<td>交付</td>
+<td>调用计费或按部署履约</td>
+<td>调用计费、企业验收、订阅、虚拟商品和广告</td>
+<td>渠道代收或客户直付，模型商支付推理与分成</td>
+</tr>
+<tr>
+<td>续用</td>
+<td>看深度调用、私有集成升级</td>
+<td>看付费留存、创作频次、跨模型购买</td>
+<td>续费和回款覆盖训练、设备与员工后才有股东现金</td>
+</tr>
+</tbody></table></div>
+<p>MiniMax 海外贡献约 60.8%，与产品划分交叉。应用可能给自家模型稳定需求，也可能把补贴和获客费留在公司内部。2026 上半年开放平台及其他企业服务同比约 +703%，原生应用约 +101%。要证明应用形成优势，需查看同批用户续费和付费后毛利。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">智谱中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0419/2026041900085.pdf">智谱年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042202118.pdf">MiniMax年报</a></p>
+<h3>给同一批代码任务算一张账单</h3>
+<p>Token 是文本计费单位，同样文字在不同模型下消耗数量可不同。下表为国际标准接口美元价，单位为每百万 Token。缓存命中是之前输入内容被复用。未计企业折扣、特殊地区托管、工具和重试费。</p>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th align="right">新输入</th>
+<th align="right">缓存输入</th>
+<th align="right">输出</th>
+<th align="right">100 万输入和 20 万输出</th>
+<th align="right">其中 80% 输入命中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GLM-5.4</td>
+<td align="right">1.40</td>
+<td align="right">0.26</td>
+<td align="right">4.40</td>
+<td align="right">2.28</td>
+<td align="right">1.368</td>
+</tr>
+<tr>
+<td>MiniMax-M4</td>
+<td align="right">0.80</td>
+<td align="right">0.05</td>
+<td align="right">3.10</td>
+<td align="right">1.42</td>
+<td align="right">0.820</td>
+</tr>
+</tbody></table></div>
+<p>无缓存时 GLM 费用为 1.40 + 0.2 × 4.40。MiniMax 要完成约 1.61 倍同规模付费任务才能实现同额收入。按当前表，M4 高速版输入和输出分别为 1.60 和 6.20 美元，整批费用变为 2.84。GLM 缓存写入限时免费，优惠结束需重算。按月套餐、批量折扣、渠道分成另计。不同质量、延迟和成功率足以推翻牌价结论。低价档就会换位，同量 GLM-5.3-Flash 约 0.25 美元，M3.1-Flash 约 0.27 美元。MiniMax 平台还列出第三方 DeepSeek-Flash，峰谷分别为 0.54 与 0.27 美元。平台调用未必使用自研模型，需核对分成和总额或净额确认。<a rel="noopener noreferrer" target="_blank" href="https://docs.z.ai/guides/overview/pricing">智谱官方价格</a> · <a rel="noopener noreferrer" target="_blank" href="https://platform.minimax.io/docs/pricing/overview">MiniMax官方价格</a></p>
+<p><strong>工作量压力测试。</strong> 假设开发团队人数下降 20%，每人调用量需增长 25% 才能维持原用量。如果每单位实收再降 20%，每人调用量需增 56.25% 才保住收入。毛利还要看每次推理成本。以智谱 24.6% 云毛利为例，假设成本单价固定，售价降 20%，每百元原收入只剩 4.6 元毛利，毛利率变成 5.75%，任务量要增至原来约 5.35 倍才能保住毛利。实际成本可能随优化下降。按席位收费直接受人数影响，按任务和项目收费更看重使用深度。净增贡献等于新增任务毛利减去被替代业务毛利，再减未含在毛利内的获客与训练投入。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">云端毛利来源</a></p>
+<h3>一百元经过哪些环节</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>每 100 元收入</th>
+<th align="right">直接成本</th>
+<th align="right">余下毛利</th>
+<th align="right">再扣研发和销管</th>
+<th align="right">实际经营现金流</th>
+<th align="right">现金购置后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智谱</td>
+<td align="right">73.62</td>
+<td align="right">26.38</td>
+<td align="right">-226.50</td>
+<td align="right">-353.71</td>
+<td align="right">-415.19</td>
+</tr>
+<tr>
+<td>MiniMax</td>
+<td align="right">82.15</td>
+<td align="right">17.85</td>
+<td align="right">-285.88</td>
+<td align="right">-272.88</td>
+<td align="right">-433.83</td>
+</tr>
+</tbody></table></div>
+<p>后两列换到现金流量表，包含非现金费用加回和营运资金变化，不能和前列逐项相减。供应商费用可能同时落在销售成本和研发中，无法由此提取某一款模型的单次推理利润。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">智谱中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax中报</a></p>
+</div></details><details class="fold"><summary>竞争、渠道与知识产权</summary><div class="more"><h3>四个战场的定价权</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>争夺的预算</th>
+<th>直接对手或渠道</th>
+<th>对两家意味着什么</th>
+<th>最先变化的指标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>代码模型调用</td>
+<td>月之暗面 Kimi、阿里云通义千问</td>
+<td>客户可在一个套餐切模型，低价容易被跟随</td>
+<td>直销实收单价、重试率</td>
+</tr>
+<tr>
+<td>开发工具入口</td>
+<td>Cursor 等自研或二次训练</td>
+<td>Cursor 披露 Composer 2 采用 Kimi 底座，入口能自己做后训练。未证明两家丢单</td>
+<td>被设为默认模型的比重</td>
+</tr>
+<tr>
+<td>企业托管与私有化</td>
+<td>AWS Bedrock、阿里云百炼、企业自建</td>
+<td>云既卖模型又能组合替换，智谱最怕托管量升、净收入不升</td>
+<td>渠道分成、回款与预付</td>
+</tr>
+<tr>
+<td>原生内容与多模态</td>
+<td>快手可灵 4.0、通用模型的创作工具</td>
+<td>MiniMax 更能直接触达用户，也承担版权、分发和续费风险</td>
+<td>每条可用成片成本、同批付费毛利</td>
+</tr>
+</tbody></table></div>
+<p>Cursor 已确认被 SpaceX 收购。算力与编程入口结合可能削弱第三方模型议价能力。快手披露可灵 4.0 原生单次可生成最长 30 秒视频，应与海螺比较达到客户要求的成片总成本。<a rel="noopener noreferrer" target="_blank" href="https://cursor.com/cn/blog/joining-spacex">Cursor公告</a> · <a rel="noopener noreferrer" target="_blank" href="https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-officially-launches-next-generation-kling-40-raising/">快手公告</a></p>
+<p>对手证据以实际产品、渠道动作和披露为限。缺少可比的私企分部利润、同任务成功率和留存数据，无法做可信的毛利或估值百分位排名。未确认有可核算的并购协同，模型不加控制权溢价。<a rel="noopener noreferrer" target="_blank" href="https://help.aliyun.com/zh/model-studio/coding-plan-faq">百炼套餐</a> · <a rel="noopener noreferrer" target="_blank" href="https://prod.cursor.com/blog/composer-2-technical-report">Cursor技术报告</a> · <a rel="noopener noreferrer" target="_blank" href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/">AWS托管</a> · <a rel="noopener noreferrer" target="_blank" href="https://help.aliyun.com/zh/model-studio/glm-5-4-by-zhipu">百炼GLM</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">应用与诉讼</a></p>
+<h3>六个容易被忽略的后果</h3>
+<ul>
+<li><strong>客户数据权利。</strong> ZCode 隐私政策的授权范围限于对应产品。MiniMax 服务条款要求用户有权提供内容。没有逐份企业合同，不能推断所有客户内容都能跨客户训练，亦不能推断全部禁止。<a rel="noopener noreferrer" target="_blank" href="https://zcode.z.ai/en/privacy">ZCode隐私</a> · <a rel="noopener noreferrer" target="_blank" href="https://platform.minimax.io/protocol/terms-of-service">MiniMax服务条款</a></li>
+<li><strong>免费与缓存。</strong> 缓存降本也降低重复输入账单。按上面例子，智谱和 MiniMax 账单下降约 40% 和 42%，要看量能否补足。<a rel="noopener noreferrer" target="_blank" href="https://docs.z.ai/guides/overview/pricing">GLM</a> · <a rel="noopener noreferrer" target="_blank" href="https://platform.minimax.io/docs/pricing/overview">M4</a></li>
+<li><strong>渠道与自建。</strong> 云厂商拉新，也掌握路由。客户可绕过应用界面直接调用接口。若平台能低价捆绑多家，给应用和底层模型同时高倍数会重复计价。<a rel="noopener noreferrer" target="_blank" href="https://help.aliyun.com/zh/model-studio/coding-plan-faq">竞争套餐</a> · <a rel="noopener noreferrer" target="_blank" href="https://prod.cursor.com/blog/composer-2-technical-report">自训实例</a></li>
+<li><strong>授权与诉讼。</strong> MiniMax 披露部分模型完成相关出口登记，另在中报披露知识产权争议，尚未计提相关拨备。不能由单次登记推出全部型号均获许可。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1023/2026102301675.pdf">出口登记</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">附注12</a></li>
+<li><strong>利息与税。</strong> MiniMax 上半年利息收入 782.9 万美元，约为净亏损绝对额的 2.2%。智谱其他收入合计 4,140 万元，全部当利息也仅相当于净亏损的 2.0%。两者亏损期无稳定的每股盈利贡献比例。税后现金收益率降 150 基点，12% 门槛约降至 351.38 和 159.19 港元。两家盈利期税率若从 20% 升至 25%，价格门槛降至 334.22 与 149.21，年化为 10.79% 和 5.30%。智谱税损通常可结转五年，符合条件的高新技术企业十年。MiniMax 2025 年报披露 2028 年到期的税损为 313.6 万美元。未核实普遍保底提价条款，不将税损抵免永久化。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">智谱中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0419/2026041900085.pdf">智谱年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042202118.pdf">MiniMax年报</a></li>
+<li><strong>外购与并购。</strong> 自建机房、预付锁卡或收购设备主体会改变现金流列报。红钻 3.60 亿按资产收购处理，8 月 21 日前付清。另列净流出 0.75 亿的是中科嘉和 60% 股权收购，6 月底另有 1.51 亿应付对价。若在估算外单独预留，智谱基准价格门槛降至 354.10 港元。未来若平台收购终端或客户自研，先看路由和续费是否流失。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">收购及现金流</a></li>
+</ul>
+</div></details></section><section id="s2"><div class="kicker">02　 /　利润与现金</div><h2>为什么净亏损容易误导？</h2><p class="lead">上半年净亏损从约 23.58 亿收窄至 20.72 亿，但向投资者发行的金融工具账面变动损失从约 4.29 亿降至 0.22 亿。仅此项就改善 4.07 亿，超过净亏收窄的 2.86 亿。法定经营亏损反而从约 18.99 亿扩大至 21.47 亿。</p><div class="insight amber"><b>上半年自由现金流约 −39.60 亿元</b><p>应收由 3.03 亿增至 7.83 亿，流动与非流动算力预付及其他合计从 2.09 亿升至 16.49 亿。订单扩张时，这些资金先离开公司。如果新增收入没有按合同回款，平台增长可能继续消耗现金。</p></div><h3>03 毛利够不够覆盖训练和团队</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>26H1 每 100 元收入</th>
+<th align="right">毛利</th>
+<th align="right">研发</th>
+<th align="right">销售及行政</th>
+<th align="right">薪酬中股份支付¹</th>
+<th align="right">核心经营结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智谱</td>
+<td align="right">26.38</td>
+<td align="right">223.42</td>
+<td align="right">29.46</td>
+<td align="right">8.99</td>
+<td align="right">-226.50</td>
+</tr>
+<tr>
+<td>MiniMax</td>
+<td align="right">17.85</td>
+<td align="right">254.66</td>
+<td align="right">49.07</td>
+<td align="right">24.20</td>
+<td align="right">-285.88</td>
+</tr>
+</tbody></table></div>
+<p>¹ 股份支付（SBC）已在损益中，单列观察。智谱与 MiniMax 的研发费约为毛利的 8.5、14.3 倍。研发还含算力，不能把它全部视为能固定不变的人员开支。核心经营结果统一以毛利减研发和销管定义，排除其他收益、减值及利息，与法定经营利润有差异。看新增毛利是否跑赢研发增量。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">智谱中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax中报</a></p>
+<details class="fold"><summary>历史数据　·　收入、毛利和研发</summary><div class="more"><h3>01 收入放量时，每多卖一元能留下多少</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>公司及年度</th>
+<th align="right">收入</th>
+<th align="right">毛利</th>
+<th align="right">研发</th>
+<th align="right">经营现金流</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智谱 2022</td>
+<td align="right">0.57</td>
+<td align="right">0.31</td>
+<td align="right">0.84</td>
+<td align="right">-0.68</td>
+</tr>
+<tr>
+<td>智谱 2023</td>
+<td align="right">1.25</td>
+<td align="right">0.80</td>
+<td align="right">5.29</td>
+<td align="right">-6.48</td>
+</tr>
+<tr>
+<td>智谱 2024</td>
+<td align="right">3.12</td>
+<td align="right">1.76</td>
+<td align="right">21.95</td>
+<td align="right">-22.45</td>
+</tr>
+<tr>
+<td>智谱 2025</td>
+<td align="right">7.24</td>
+<td align="right">2.97</td>
+<td align="right">31.80</td>
+<td align="right">-22.46</td>
+</tr>
+<tr>
+<td>MiniMax 2022</td>
+<td align="right">0.00</td>
+<td align="right">0.00</td>
+<td align="right">0.71</td>
+<td align="right">-0.74</td>
+</tr>
+<tr>
+<td>MiniMax 2023</td>
+<td align="right">0.23</td>
+<td align="right">-0.06</td>
+<td align="right">4.69</td>
+<td align="right">-4.32</td>
+</tr>
+<tr>
+<td>MiniMax 2024</td>
+<td align="right">2.04</td>
+<td align="right">0.25</td>
+<td align="right">12.66</td>
+<td align="right">-17.32</td>
+</tr>
+<tr>
+<td>MiniMax 2025</td>
+<td align="right">5.30</td>
+<td align="right">1.35</td>
+<td align="right">16.94</td>
+<td align="right">-18.74</td>
+</tr>
+</tbody></table></div>
+<p>2026 上半年，扣除去年同期基数，智谱每多 100 元收入带来 20.5 元毛利，MiniMax 为 19.9 元。智谱的存量毛利率领先 8.5 个百分点，新增毛利率只领先约 0.6 个百分点。两期产品组合不同，这只是集团差额比，无法测得同一模型的边际推理成本。下一期优先看新增毛利能否超过 25 元。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf">智谱招股书</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100025.pdf">MiniMax招股书</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0419/2026041900085.pdf">智谱年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042202118.pdf">MiniMax年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">智谱中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax中报</a></p>
+<h3>02 从本地项目到云端，谁的毛利率在改善</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>公司及期间</th>
+<th align="right">收入</th>
+<th align="right">首条业务占比</th>
+<th align="right">集团毛利率</th>
+<th align="right">毛利减研发和销管</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智谱 25H1</td>
+<td align="right">1.91</td>
+<td align="right">15.2%</td>
+<td align="right">50.0%</td>
+<td align="right">-18.93</td>
+</tr>
+<tr>
+<td>智谱 25H2</td>
+<td align="right">5.33</td>
+<td align="right">30.2%</td>
+<td align="right">37.7%</td>
+<td align="right">-18.87</td>
+</tr>
+<tr>
+<td>智谱 26H1</td>
+<td align="right">9.54</td>
+<td align="right">86.5%</td>
+<td align="right">26.4%</td>
+<td align="right">-21.61</td>
+</tr>
+<tr>
+<td>MiniMax 25H1</td>
+<td align="right">2.04</td>
+<td align="right">30.3%</td>
+<td align="right">12.1%</td>
+<td align="right">-11.28</td>
+</tr>
+<tr>
+<td>MiniMax 25H2</td>
+<td align="right">3.26</td>
+<td align="right">34.5%</td>
+<td align="right">33.7%</td>
+<td align="right">-10.26</td>
+</tr>
+<tr>
+<td>MiniMax 26H1</td>
+<td align="right">7.81</td>
+<td align="right">63.4%</td>
+<td align="right">17.9%</td>
+<td align="right">-22.33</td>
+</tr>
+</tbody></table></div>
+<p>智谱云端毛利率从 −0.4% 到约 22.4% 再到 24.6%，本地部署从去年同期 59.1% 降至 37.9%。组合变化压低集团利润率。MiniMax 上半年集团毛利率同比提高约 5.7 点，却比去年下半年低近 16 点。要证明恢复，需披露分业务成本或连续两期集团改善。H2 是全年减上半年，存在季节性。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0419/2026041900085.pdf">智谱年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042202118.pdf">MiniMax年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">智谱中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax中报</a></p>
+</div></details><details class="fold"><summary>现金流　·　经营现金、设备投入、应收与资本回报</summary><div class="more"><h3>04 净亏损收窄，经营有没有同步改善</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>公司及期间</th>
+<th align="right">净利润</th>
+<th align="right">经营现金流</th>
+<th align="right">设备及无形资产购置</th>
+<th align="right">自由现金流</th>
+<th align="right">再扣股份支付</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智谱 2024</td>
+<td align="right">-29.58</td>
+<td align="right">-22.45</td>
+<td align="right">1.33</td>
+<td align="right">-23.78</td>
+<td align="right">-24.01</td>
+</tr>
+<tr>
+<td>智谱 2025</td>
+<td align="right">-47.18</td>
+<td align="right">-22.46</td>
+<td align="right">0.23</td>
+<td align="right">-22.69</td>
+<td align="right">-28.27</td>
+</tr>
+<tr>
+<td>智谱 26H1</td>
+<td align="right">-20.72</td>
+<td align="right">-33.74</td>
+<td align="right">5.86</td>
+<td align="right">-39.60</td>
+<td align="right">-40.46</td>
+</tr>
+<tr>
+<td>MiniMax 2024</td>
+<td align="right">-31.17</td>
+<td align="right">-17.32</td>
+<td align="right">0.05</td>
+<td align="right">-17.37</td>
+<td align="right">-17.83</td>
+</tr>
+<tr>
+<td>MiniMax 2025</td>
+<td align="right">-125.39</td>
+<td align="right">-18.74</td>
+<td align="right">0.08</td>
+<td align="right">-18.81</td>
+<td align="right">-20.43</td>
+</tr>
+<tr>
+<td>MiniMax 26H1</td>
+<td align="right">-23.99</td>
+<td align="right">-21.31</td>
+<td align="right">12.57</td>
+<td align="right">-33.88</td>
+<td align="right">-35.77</td>
+</tr>
+</tbody></table></div>
+<p>自由现金流取经营现金流减现金购置支出。智谱 26H1 购置项含受限购置款，另付收购子公司净额 0.75 亿未归入常规支出。MiniMax 金融负债公允价值损失由 2.54 亿美元降至 0.31 亿美元，仅此项变化就大于同期净亏损收窄额。两家上市前金融工具影响大，下一期直接盯扣股份支付后的自由现金流。MiniMax 当期股份支付同比约增 325%，新设备的折旧和维护成本尚需继续观察。历史现金流先加回过非现金薪酬，经济成本分析才再扣一次。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0419/2026041900085.pdf">智谱年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042202118.pdf">MiniMax年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">智谱中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax中报</a></p>
+<h3>05 增长先占用谁的钱</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>可比指标</th>
+<th align="right">智谱</th>
+<th align="right">MiniMax</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>应收账款，2025 末 → 26H1</td>
+<td align="right">3.03 → 7.83</td>
+<td align="right">0.72 → 2.62</td>
+</tr>
+<tr>
+<td>年末应收折收入天数，2024 → 2025</td>
+<td align="right">106 → 153</td>
+<td align="right">83 → 50</td>
+</tr>
+<tr>
+<td>上半年经营现金流 / 收入</td>
+<td align="right">-353.7%</td>
+<td align="right">-272.9%</td>
+</tr>
+<tr>
+<td>上半年自由现金流流出 / 毛利</td>
+<td align="right">15.74×</td>
+<td align="right">24.30×</td>
+</tr>
+</tbody></table></div>
+<p>智谱流动与非流动算力预付及其他合计约 2.09 → 16.49 亿，算力应付约 7.27 → 14.27 亿。MiniMax 应付账款由 5,767.7 万美元升至 1.70 亿美元，经营现金流受益约 1.12 亿美元，同时预付等增加拖累约 1.35 亿美元。供应商延长账期或预付锁卡都会改变现金流。年末应收除以全年收入乘 365 仅作粗估，增长极快时会失真。下次对照账龄、回款和剩余算力承诺。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0419/2026041900085.pdf">智谱年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042202118.pdf">MiniMax年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">智谱中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax中报</a></p>
+<h3>06 资本回报还能怎么量</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>公司及期间</th>
+<th align="right">毛利 / 期末资产</th>
+<th align="right">购置支出 / 收入</th>
+<th align="right">自由现金流 / 收入</th>
+<th align="right">扣股份支付后 / 收入</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智谱 2024</td>
+<td align="right">4.0%</td>
+<td align="right">42.5%</td>
+<td align="right">-761.1%</td>
+<td align="right">-768.6%</td>
+</tr>
+<tr>
+<td>智谱 2025</td>
+<td align="right">6.1%</td>
+<td align="right">3.2%</td>
+<td align="right">-313.3%</td>
+<td align="right">-390.4%</td>
+</tr>
+<tr>
+<td>智谱 26H1</td>
+<td align="right">2.6%</td>
+<td align="right">61.5%</td>
+<td align="right">-415.2%</td>
+<td align="right">-424.2%</td>
+</tr>
+<tr>
+<td>MiniMax 2024</td>
+<td align="right">0.4%</td>
+<td align="right">2.5%</td>
+<td align="right">-849.3%</td>
+<td align="right">-871.7%</td>
+</tr>
+<tr>
+<td>MiniMax 2025</td>
+<td align="right">1.8%</td>
+<td align="right">1.5%</td>
+<td align="right">-355.3%</td>
+<td align="right">-385.7%</td>
+</tr>
+<tr>
+<td>MiniMax 26H1</td>
+<td align="right">1.2%</td>
+<td align="right">161.0%</td>
+<td align="right">-433.8%</td>
+<td align="right">-458.0%</td>
+</tr>
+</tbody></table></div>
+<p>中期毛利未年化，只适合同期横比。融资、优先股转股和现金类资产占比影响投入资本，历史经营亏损使投入资本回报率（ROIC）难以直接排序。设备折旧与外购云费会在不同期间体现。2025 年净利润减经营现金流、再除以平均总资产的应计比率分别为 −53.6% 与 −159.3%，受到上市前金融工具重估干扰，不据此判断利润质量。下一期看同一批设备利用率和扣折旧毛利，若增长依赖同比例追加设备，降低终值。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0419/2026041900085.pdf">智谱年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042202118.pdf">MiniMax年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">智谱中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax中报</a></p>
+</div></details><details class="fold"><summary>股本　·　每股经营成果与融资后分母</summary><div class="more"><h3>07 每一股到底分到多少</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>可比指标</th>
+<th align="right">智谱</th>
+<th align="right">MiniMax</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>最新已发行，亿股</td>
+<td align="right">4.875881</td>
+<td align="right">3.524802</td>
+</tr>
+<tr>
+<td>26H1 每股收入，人民币</td>
+<td align="right">1.96</td>
+<td align="right">2.22</td>
+</tr>
+<tr>
+<td>每股毛利，人民币</td>
+<td align="right">0.52</td>
+<td align="right">0.40</td>
+</tr>
+<tr>
+<td>每股自由现金流，人民币</td>
+<td align="right">-8.12</td>
+<td align="right">-9.61</td>
+</tr>
+<tr>
+<td>融资后估计每股净现金，港元</td>
+<td align="right">93.56</td>
+<td align="right">41.48</td>
+</tr>
+</tbody></table></div>
+<p>统一按 11 月底已发行股数重算以反映融资。股份面额与数量不同，不能横比单股绝对值定胜负。未来检查每股毛利能否快于总股本增长。法定每股亏损使用期内加权股数，与本表不同。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401151.pdf">智谱月报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301068.pdf">MiniMax月报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">智谱中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax中报</a></p>
+</div></details></section><section id="s3"><div class="kicker">03　 /　研发与财务门槛</div><h2>更早跨过研发线，仍有现金缺口</h2><p class="lead">2028 年基准收入 355 亿、毛利率 36.5%，毛利约 129.6 亿，高于 97 亿研发支出。再扣销管费用，经营仍亏约 2.93 亿。扣除净再投资后，经济现金流约为负 45.53 亿。</p><div class="scroll digits" tabindex="0"><table><thead><tr><th>年份</th><th>收入</th><th>毛利率</th><th>研发费</th><th>毛利覆盖研发</th><th>经济现金流</th></tr></thead><tbody><tr><td>2027</td><td>210</td><td>30.5%</td><td>77</td><td>83.2%</td><td>-72.80</td></tr><tr><td>2028</td><td>355</td><td>36.5%</td><td>97</td><td>133.6%</td><td>-45.52</td></tr><tr><td>2029</td><td>500</td><td>41.8%</td><td>115</td><td>181.7%</td><td>-5.30</td></tr><tr><td>2030</td><td>645</td><td>46.0%</td><td>135</td><td>219.8%</td><td>41.00</td></tr></tbody></table></div><p class="fine">自建情景，单位为人民币亿元。经济现金流保留股权薪酬成本。覆盖研发后还需要支付销售、管理费用、税和净再投资。</p><h3>2026 下半年的检验</h3><p>按浦银国际 11 月 11 日全年预测减去已披露的中报，智谱下半年需确认 54.59 亿收入，达到上半年的 5.72 倍，毛利率达到约 28.5%。对应的 2027 年预测毛利覆盖研发比例为 97.1%。本页独立情景则为 83.2%。</p><p>年末年化订单量、已完成的服务收入和现金回款按三个时点计量。跟踪客户增加时，还要看渠道如何结算，增量订单能否在约定期限内交付。</p><details class="fold"><summary>外部预测　·　全年目标与下半年差额</summary><div class="more"><h3>08 下半年要交什么答卷</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>可比指标</th>
+<th align="right">智谱</th>
+<th align="right">MiniMax</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>收入，26H1 实际 → 26H2 所需</td>
+<td align="right">9.54 → 54.59</td>
+<td align="right">7.81 → 24.62</td>
+</tr>
+<tr>
+<td>后半年相对前半年</td>
+<td align="right">5.72×</td>
+<td align="right">3.15×</td>
+</tr>
+<tr>
+<td>26H2 所需毛利</td>
+<td align="right">15.56</td>
+<td align="right">6.38</td>
+</tr>
+<tr>
+<td>26H2 所需集团毛利率</td>
+<td align="right">28.5%</td>
+<td align="right">25.9%</td>
+</tr>
+<tr>
+<td>26H2 隐含自由现金流</td>
+<td align="right">-30.37</td>
+<td align="right">-26.42</td>
+</tr>
+<tr>
+<td>27E 毛利减研发</td>
+<td align="right">-2.21</td>
+<td align="right">-48.17</td>
+</tr>
+</tbody></table></div>
+<p>智谱要完成的收入跳升更陡，MiniMax 要完成的毛利率修复更难。以上只是全年预测减中报，预测现金流与公司分类可能有偏差。先对照年报，再决定是否保留后续路径。<a rel="noopener noreferrer" target="_blank" href="https://pdf.dfcfw.com/pdf/H3_AP202611111831632449_1.pdf?1794423578000.pdf=">浦银国际原表第32、46页</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">智谱中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax中报</a></p>
+<h2>03 估值与反推</h2>
+<h3>预测要放在同一把尺上</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>浦银国际预测*</th>
+<th align="right">收入</th>
+<th align="right">毛利</th>
+<th align="right">研发</th>
+<th align="right">经营结果</th>
+<th align="right">经营现金流</th>
+<th align="right">购置支出¹</th>
+<th align="right">自由现金流</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智谱 2026E</td>
+<td align="right">64.13</td>
+<td align="right">18.08</td>
+<td align="right">51.31</td>
+<td align="right">-40.41</td>
+<td align="right">-57.80</td>
+<td align="right">12.17</td>
+<td align="right">-69.97</td>
+</tr>
+<tr>
+<td>智谱 2027E</td>
+<td align="right">236.67</td>
+<td align="right">74.93</td>
+<td align="right">77.14</td>
+<td align="right">-21.14</td>
+<td align="right">7.61</td>
+<td align="right">67.74</td>
+<td align="right">-60.13</td>
+</tr>
+<tr>
+<td>智谱 2028E</td>
+<td align="right">337.79</td>
+<td align="right">131.33</td>
+<td align="right">99.44</td>
+<td align="right">4.86</td>
+<td align="right">43.23</td>
+<td align="right">50.60</td>
+<td align="right">-7.37</td>
+</tr>
+<tr>
+<td>MiniMax 2026E</td>
+<td align="right">32.43</td>
+<td align="right">7.77</td>
+<td align="right">54.74</td>
+<td align="right">-56.48</td>
+<td align="right">-44.35</td>
+<td align="right">15.95</td>
+<td align="right">-60.30</td>
+</tr>
+<tr>
+<td>MiniMax 2027E</td>
+<td align="right">93.13</td>
+<td align="right">31.02</td>
+<td align="right">79.19</td>
+<td align="right">-63.05</td>
+<td align="right">-46.56</td>
+<td align="right">6.70</td>
+<td align="right">-53.26</td>
+</tr>
+<tr>
+<td>MiniMax 2028E</td>
+<td align="right">141.77</td>
+<td align="right">54.40</td>
+<td align="right">89.31</td>
+<td align="right">-54.74</td>
+<td align="right">-36.85</td>
+<td align="right">6.70</td>
+<td align="right">-43.55</td>
+</tr>
+</tbody></table></div>
+<p>¹ 包含无形资产。MiniMax 原表以百万美元列示，三年收入为 484、1,390、2,116。单一机构同日、同口径，仅作参照，未把预测当一致预期。若将预测中的研发和销管固定，智谱 2027 年约需 40.6% 毛利率才能在当年经营打平，MiniMax 需要约 101.0%，仅靠节省推理成本无法填上后者的缺口。即使智谱 2028 年经营转正，购置支出后仍可能现金净流出。<a rel="noopener noreferrer" target="_blank" href="https://pdf.dfcfw.com/pdf/H3_AP202611111831632449_1.pdf?1794423578000.pdf=">浦银国际原表第32、46页</a></p>
+<p><strong>最强反证。</strong> 用下文自建的 2027 年收入 210 亿和 95 亿，企业价值除以收入变成 5.07 对 4.74 倍，除以毛利变成 16.62 对 15.54 倍，MiniMax 占优。即便沿用浦银，智谱 2027 年毛利从 74.93 亿降至 73.31 亿，约少 2.2%，两者企业价值与毛利之比就打平。因此主张智谱优先，依赖研发摊薄与少融资的能力，单靠倍数证据很弱。</p>
+</div></details><details class="fold"><summary>自建模型　·　两条收入线、费用、投资与资金成本</summary><div class="more"><h3>自建情景如何从业务推到现金</h3>
+<p>收入分两条线。智谱为云端与本地，MiniMax 为开放平台及其他企业服务与原生应用。表内是独立压力测试，采用付费任务数乘每任务实收价的合计收入假设，缺少付费调用与折扣的可比数据，不虚构客户数。2026E 取上方浦银作为过渡。基准下 2026E 至 2030 收入年复合增速约 78% 和 87%，已经赋予 MiniMax 更快增长、更高毛利率与较低的再投入率。</p>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>基准假设</th>
+<th align="right">第一条</th>
+<th align="right">第二条</th>
+<th align="right">集团毛利率</th>
+<th align="right">研发</th>
+<th align="right">销管费率</th>
+<th align="right">净再投入率</th>
+<th align="right">核心经营结果</th>
+<th align="right">经济自由现金流</th>
+<th align="right">期末净现金</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智谱 2027</td>
+<td align="right">193</td>
+<td align="right">17</td>
+<td align="right">30.5%</td>
+<td align="right">77</td>
+<td align="right">11.0%</td>
+<td align="right">17.5%</td>
+<td align="right">-36.05</td>
+<td align="right">-72.80</td>
+<td align="right">324.77</td>
+</tr>
+<tr>
+<td>智谱 2028</td>
+<td align="right">333</td>
+<td align="right">22</td>
+<td align="right">36.5%</td>
+<td align="right">97</td>
+<td align="right">10.0%</td>
+<td align="right">12.0%</td>
+<td align="right">-2.93</td>
+<td align="right">-45.53</td>
+<td align="right">285.74</td>
+</tr>
+<tr>
+<td>智谱 2029</td>
+<td align="right">469</td>
+<td align="right">31</td>
+<td align="right">41.8%</td>
+<td align="right">115</td>
+<td align="right">9.5%</td>
+<td align="right">8.5%</td>
+<td align="right">46.50</td>
+<td align="right">-5.30</td>
+<td align="right">286.15</td>
+</tr>
+<tr>
+<td>智谱 2030</td>
+<td align="right">604</td>
+<td align="right">41</td>
+<td align="right">46.0%</td>
+<td align="right">135</td>
+<td align="right">9.0%</td>
+<td align="right">6.5%</td>
+<td align="right">103.65</td>
+<td align="right">40.99</td>
+<td align="right">332.87</td>
+</tr>
+<tr>
+<td>MiniMax 2027</td>
+<td align="right">73</td>
+<td align="right">22</td>
+<td align="right">30.5%</td>
+<td align="right">74</td>
+<td align="right">16.0%</td>
+<td align="right">9.5%</td>
+<td align="right">-60.23</td>
+<td align="right">-69.25</td>
+<td align="right">58.18</td>
+</tr>
+<tr>
+<td>MiniMax 2028</td>
+<td align="right">138</td>
+<td align="right">32</td>
+<td align="right">37.0%</td>
+<td align="right">84</td>
+<td align="right">14.0%</td>
+<td align="right">7.3%</td>
+<td align="right">-44.90</td>
+<td align="right">-57.31</td>
+<td align="right">2.03</td>
+</tr>
+<tr>
+<td>MiniMax 2029</td>
+<td align="right">227</td>
+<td align="right">48</td>
+<td align="right">42.5%</td>
+<td align="right">92</td>
+<td align="right">12.5%</td>
+<td align="right">6.2%</td>
+<td align="right">-9.50</td>
+<td align="right">-26.55</td>
+<td align="right">-24.48</td>
+</tr>
+<tr>
+<td>MiniMax 2030</td>
+<td align="right">332</td>
+<td align="right">66</td>
+<td align="right">47.0%</td>
+<td align="right">101</td>
+<td align="right">11.5%</td>
+<td align="right">5.5%</td>
+<td align="right">40.29</td>
+<td align="right">10.34</td>
+<td align="right">-16.09</td>
+</tr>
+</tbody></table></div>
+<p><strong>为什么会分化。</strong> 2030 年智谱毛利 296.70 亿，扣研发 135 亿、销管 58.05 亿。MiniMax 毛利 187.06 亿，扣研发 101 亿、销管 45.77 亿。MiniMax 基准在 2028 年已比浦银收入高约 20%，仍要靠 2029 年之后的经营杠杆。若把四年两条收入线等比压到各自 2028 年与浦银相符，其他参数不变，今天的 12% 门槛约为 318 和 58 港元。固定研发放大了下修风险，真实公司可以缩减研发，代价可能是产品落后。</p>
+<p>经济自由现金流取税后经营利润减净再投入。盈利时按 20% 假设税率，亏损不计税盾。净再投入含购置支出减折旧摊销及营运资金增加。股份支付已含在经营开支，视同现金补偿员工。现金每年计 2% 税后收益，负余额假设能以 8% 成本借到钱。假设零分红、回购和新并购，忽略期间汇率变化及交易税费。最低年末余额衡量扣债后的经济缺口。若股权激励用股份结算，实际现金缺口可缩小，股东则要承担摊薄。年内现金最低点也可能更低。</p>
+</div></details></section><section id="s4"><div class="kicker">04　 /　估值压力测试</div><h2>股价需要多高的利润支撑？</h2><p class="lead">以 2026 年 12 月 30 日收市价 349 港元为起点。假设 2030 年末市场按税后经营利润的 24 倍定价，基准对应四年年化 12.43%。按年化 12% 要求倒算，起点为 354.35 港元。退出倍数降至 20 倍，结果降至 303.75 港元。</p><div class="lab interactive"><div class="labhead">四年经营推演<button id="restore">还原参数</button></div><p class="fine">四年逐年计算毛利、研发、税后经营利润与再投资，期末仅加一次净现金。只调整本框，正文不变。</p><div class="controls"><label for="px"><span>起始价格</span><output id="opx">349 港元</output><input id="px" type="range" step="1" min="50" max="850" value="349" data-u=" 港元"></label><label for="multi"><span>退出倍数</span><output id="omulti">24 倍</output><input id="multi" type="range" step="1" min="10" max="40" value="24" data-u=" 倍"></label><label for="gm"><span>四年毛利率增减</span><output id="ogm">0 个百分点</output><input id="gm" type="range" step="0.1" min="-10" max="10" value="0" data-u=" 个百分点"></label><label for="rd"><span>四年研发费用变动</span><output id="ord">0%</output><input id="rd" type="range" step="1" min="-25" max="25" value="0" data-u="%"></label><label for="cash"><span>起始净现金变动</span><output id="ocash">0 亿</output><input id="cash" type="range" step="5" min="-160" max="100" value="0" data-u=" 亿"></label><label for="target"><span>年化要求</span><output id="otarget">12%</output><input id="target" type="range" step="1" min="5" max="25" value="12" data-u="%"></label></div><div class="metrics"><div><small>2030 年末港元</small><strong id="end"></strong></div><div><small>四年年化</small><strong id="irr"></strong></div><div><small>倒算起点港元</small><strong id="cut"></strong></div></div><div id="answer" class="answer" aria-live="polite"></div></div><div class="insight"><b>为什么 24 倍可能偏高？</b><p>如果 2031 年起只剩 3% 永续增长，按 12% 折现，参考股价需要约 24.4% 的现金利润率。2030 年基准经济现金流占收入只有 6.4%。要支撑较高估值，企业需要持续增长，或显著降低再投资需求。</p></div><details class="fold"><summary>从市值到企业价值　·　配股、转债与现金</summary><div class="more"><h3>从市值到经营业务，净现金有多可信</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>可比指标</th>
+<th align="right">智谱</th>
+<th align="right">MiniMax</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>6 月末估算净现金¹</td>
+<td align="right">17.90</td>
+<td align="right">72.75</td>
+</tr>
+<tr>
+<td>加 · 下半年配股净款</td>
+<td align="right">401.93</td>
+<td align="right">80.69</td>
+</tr>
+<tr>
+<td>加 · 可转债净款</td>
+<td align="right">201.72</td>
+<td align="right">54.97</td>
+</tr>
+<tr>
+<td>减 · 预留未转股赎回款</td>
+<td align="right">201.40</td>
+<td align="right">57.07</td>
+</tr>
+<tr>
+<td>加 · 26H2 隐含自由现金流</td>
+<td align="right">-30.37</td>
+<td align="right">-26.42</td>
+</tr>
+<tr>
+<td>年末净现金估算</td>
+<td align="right">389.77</td>
+<td align="right">124.93</td>
+</tr>
+<tr>
+<td>占市值</td>
+<td align="right">26.8%</td>
+<td align="right">21.7%</td>
+</tr>
+<tr>
+<td>市值减净现金，即估计企业价值</td>
+<td align="right">1,064.23</td>
+<td align="right">450.32</td>
+</tr>
+<tr>
+<td>企业价值 / 27E 收入*</td>
+<td align="right">4.50×</td>
+<td align="right">4.84×</td>
+</tr>
+</tbody></table></div>
+<p>¹ 智谱取现金 38.88 亿、短期投资 5.06 亿，扣银行借款 22.25 亿、租赁 3.79 亿。MiniMax 取现金、流动公允价值投资和流动定存合计 12.233 亿美元，扣借款与租赁 1.374 亿美元。公司口径的现金储备还可能含受限及长期项目。金融投资按面值附近可回收是假设。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">智谱中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0713/2026071300662.pdf">七月配售</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0913/2026091300025.pdf">智谱条款</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0918/2026091800399.pdf">发行完成</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0710/2026071000027.pdf">MiniMax条款</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0716/2026071601147.pdf">发行完成</a></p>
+<p><strong>389.77 亿和 124.93 亿均未获年报确认。</strong> 这里只从 6 月末往前推，未完整覆盖并购、联营投资、租赁变化、回购、汇兑和已承诺采购。智谱至 8 月已使用首轮配售款 109.55 亿港元，折约 93.60 亿元，显著高于这里假设的整个下半年净消耗。用途支出和净流出存在重叠，不能机械再扣全额。若净现金比表中再少 80 亿和 40 亿，两家 12% 回报对应的今天价格分别降至 <strong>341.14 和 149.62 港元</strong>。仅需智谱少约 32 亿，349 港元就过不了 12% 门槛。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0913/2026091300025.pdf">智谱资金使用说明第19页</a></p>
+</div></details><details class="fold"><summary>从情景末值反推回报　·　倍数、价格战、资金缺口</summary><div class="more"><h3>从四年经营结果到每股回报</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>自建情景</th>
+<th align="right">2030收入</th>
+<th align="right">毛利率</th>
+<th align="right">研发</th>
+<th align="right">退出倍数</th>
+<th align="right">最大年末经济缺口</th>
+<th align="right">2030每股港元</th>
+<th align="right">四年年化</th>
+<th align="right">今天12%门槛</th>
+<th align="right">剔除股份支付的终价¹</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智谱 悲观 25%</td>
+<td align="right">273.00</td>
+<td align="right">33.5%</td>
+<td align="right">81</td>
+<td align="right">16×</td>
+<td align="right">0.00</td>
+<td align="right">44.98</td>
+<td align="right">-40.1%</td>
+<td align="right">28.58</td>
+<td align="right">50.31</td>
+</tr>
+<tr>
+<td>智谱 基准 50%</td>
+<td align="right">645.00</td>
+<td align="right">46.0%</td>
+<td align="right">135</td>
+<td align="right">24×</td>
+<td align="right">0.00</td>
+<td align="right">557.57</td>
+<td align="right">12.4%</td>
+<td align="right">354.35</td>
+<td align="right">632.62</td>
+</tr>
+<tr>
+<td>智谱 乐观 25%</td>
+<td align="right">1,010.00</td>
+<td align="right">50.0%</td>
+<td align="right">186</td>
+<td align="right">30×</td>
+<td align="right">0.00</td>
+<td align="right">1,450.88</td>
+<td align="right">42.8%</td>
+<td align="right">922.06</td>
+<td align="right">1,592.39</td>
+</tr>
+<tr>
+<td>MiniMax 悲观 25%</td>
+<td align="right">145.00</td>
+<td align="right">33.0%</td>
+<td align="right">65</td>
+<td align="right">16×</td>
+<td align="right">116.29</td>
+<td align="right">0.00</td>
+<td align="right">-100.0%</td>
+<td align="right">0.00</td>
+<td align="right">0.00</td>
+</tr>
+<tr>
+<td>MiniMax 基准 50%</td>
+<td align="right">398.00</td>
+<td align="right">47.0%</td>
+<td align="right">101</td>
+<td align="right">24×</td>
+<td align="right">24.48</td>
+<td align="right">251.51</td>
+<td align="right">7.1%</td>
+<td align="right">159.84</td>
+<td align="right">347.95</td>
+</tr>
+<tr>
+<td>MiniMax 乐观 25%</td>
+<td align="right">665.00</td>
+<td align="right">52.0%</td>
+<td align="right">150</td>
+<td align="right">30×</td>
+<td align="right">0.00</td>
+<td align="right">1,050.49</td>
+<td align="right">53.1%</td>
+<td align="right">667.61</td>
+<td align="right">1,243.34</td>
+</tr>
+</tbody></table></div>
+<p>权重 25% / 50% / 25% 为示意，缺少可校准的概率分布。基准用于排序。乐观尾部很大，若按上述权重简单平均期末财富，再折成复合回报，两家分别为 16.9% 与 19.4%，这个口径下 MiniMax 反超。固定两家悲观权重均为 25%，把剩余权重分给基准和乐观，两家公司采用相同乐观权重，只需高于约 15%，MiniMax 的加权期末财富倍数就更高。我把基准结果放在首位，因为乐观路径要求 MiniMax 在 2030 年做到 665 亿收入与 52% 毛利率，且在此之前没有资金中断。当前没有证据可以校准这条路径的发生率。悲观情景经营亏损时经营估值取零，剩余股权最低为零。MiniMax 的零是缺口下的压力下限，未计品牌、技术或被收购价值。</p>
+<p>¹ 剔除股份支付仅作对照，四年分别按收入的 4/3.1/2.5/2.2% 与 6.5/5/4/3.3% 加回税前开支。由此两家基准年化会变为 16.0% 与 16.2%，排序反转。实际支付员工有成本，采用含股份支付的结果。</p>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>基准净现金桥</th>
+<th align="right">起点</th>
+<th align="right">累计经济自由现金流</th>
+<th align="right">税后净利息</th>
+<th align="right">净回购</th>
+<th align="right">终点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智谱</td>
+<td align="right">389.77</td>
+<td align="right">-82.63</td>
+<td align="right">25.73</td>
+<td align="right">0</td>
+<td align="right">332.87</td>
+</tr>
+<tr>
+<td>MiniMax</td>
+<td align="right">124.93</td>
+<td align="right">-142.77</td>
+<td align="right">1.74</td>
+<td align="right">0</td>
+<td align="right">-16.09</td>
+</tr>
+</tbody></table></div>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>港元 / 股</th>
+<th align="right">现价</th>
+<th align="right">经营价值相对现价增减</th>
+<th align="right">期末净现金</th>
+<th align="right">情景终价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智谱</td>
+<td align="right">349.00</td>
+<td align="right">128.67</td>
+<td align="right">79.90</td>
+<td align="right">557.57</td>
+</tr>
+<tr>
+<td>MiniMax</td>
+<td align="right">191.00</td>
+<td align="right">65.85</td>
+<td align="right">-5.34</td>
+<td align="right">251.51</td>
+</tr>
+</tbody></table></div>
+<p>经营价值等于 2030 年正的税后经营利润乘退出倍数。期末净现金只加一次，利息不乘倍数。终价除以 1.12 的四次方得今天的价格门槛。年化按四整年、不含股息近似。以下各格为今天要求 12% 回报可接受的最高模型价，非一年目标价。</p>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>退出倍数</th>
+<th align="right">16×</th>
+<th align="right">20×</th>
+<th align="right">24×</th>
+<th align="right">28×</th>
+<th align="right">32×</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智谱</td>
+<td align="right">253.16</td>
+<td align="right">303.75</td>
+<td align="right">354.35</td>
+<td align="right">404.94</td>
+<td align="right">455.54</td>
+</tr>
+<tr>
+<td>MiniMax</td>
+<td align="right">105.43</td>
+<td align="right">132.63</td>
+<td align="right">159.84</td>
+<td align="right">187.04</td>
+<td align="right">214.25</td>
+</tr>
+</tbody></table></div>
+<p>现价要满足 12%，需对 2030 年税后经营利润分别给到 <strong>23.58 和 28.58 倍</strong>。以 20 倍作收紧估值试验，两只现价都偏高。若 24 倍基准与经营不变，智谱维持 349，MiniMax 到 <strong>157.42 港元</strong> 两者年化才相同。159.84 对应独立的 12% 门槛，两者含义不同。</p>
+<h3>反向现金流折现给出相反的警告</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>所需正常化自由现金流率</th>
+<th align="right">折现率10%</th>
+<th align="right">12%</th>
+<th align="right">14%</th>
+<th align="right">本模型2030实算</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智谱</td>
+<td align="right">17.6%</td>
+<td align="right">24.4%</td>
+<td align="right">31.9%</td>
+<td align="right">6.4%</td>
+</tr>
+<tr>
+<td>MiniMax</td>
+<td align="right">14.3%</td>
+<td align="right">19.7%</td>
+<td align="right">25.7%</td>
+<td align="right">2.6%</td>
+</tr>
+</tbody></table></div>
+<p>从今日企业价值扣 2027–30 年经济现金流现值，再滚到 2030 末，乘以「折现率减 3%」并除以 2030 收入的 1.03 倍。若从 2031 年就进入 3% 永续增长，智谱反而需要更高的现金利润率。两者都远高于模型当期实算值，24 倍的退出假设要求 2030 年以后仍能增长或释放资本。正因如此，12.4% 不能理解为低风险收益。起点现金流为负，不估算从负数到正数的增长率。</p>
+<p><strong>换一个估值锚。</strong> 24 倍税后经营利润是情景假设，缺乏同业分位支撑。按基准再投入，它分别隐含 <strong>48.54 倍和 74.80 倍 2030 年经济自由现金流</strong>。若市场届时只肯支付 35 倍当年经济自由现金流，同样加回净现金、按 12% 折现，今天只对应 269.6 和 73.0 港元。若届时仍处于重投资期，单一年份现金流也可能低估长期价值。</p>
+<h3>谁更怕价格战</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>单项变动，其他不变</th>
+<th align="right">智谱终价下行 / 上行</th>
+<th align="right">MiniMax终价下行 / 上行</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首条收入 ±15%</td>
+<td align="right">-29.5% / +29.4%</td>
+<td align="right">-48.0% / +48.0%</td>
+</tr>
+<tr>
+<td>毛利率 ±5点</td>
+<td align="right">-29.9% / +29.8%</td>
+<td align="right">-56.5% / +56.3%</td>
+</tr>
+<tr>
+<td>研发 ±15%</td>
+<td align="right">-19.2% / +19.1%</td>
+<td align="right">-45.6% / +45.2%</td>
+</tr>
+<tr>
+<td>再投入 ±3点</td>
+<td align="right">-2.3% / +2.3%</td>
+<td align="right">-4.0% / +3.9%</td>
+</tr>
+<tr>
+<td>退出倍数 ±4</td>
+<td align="right">-14.3% / +14.3%</td>
+<td align="right">-17.0% / +17.0%</td>
+</tr>
+</tbody></table></div>
+<p>统一相对各自基准终价。第一条收入指智谱云端和 MiniMax 企业服务。第一条收入、研发按四年同时乘比例，毛利率和净再投入率为各年同步加减百分点。仅提高 MiniMax 四年毛利率 1.89 点、或第一条收入提高 6.66%、或研发减少约 7.04%，均可独立追平。反过来若智谱四年毛利率各低 3 点，其年化降至 7.0%，也会失去优势。长期毛利、研发和收入通常相关，不能把表中效果直接加总。</p>
+<h3>情景输入留档</h3>
+<p>各列从 2027 至 2030 依次排列，单位亿元或百分比，基准路径见上。所有参数均为判断，未使用管理层远期利润承诺。</p>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>公司及情景</th>
+<th align="right">第一条收入</th>
+<th align="right">第二条收入</th>
+<th align="right">毛利率 %</th>
+<th align="right">研发</th>
+<th align="right">销管费率 %</th>
+<th align="right">净再投入率 %</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智谱 悲观 25%</td>
+<td align="right">102 / 160 / 205 / 254</td>
+<td align="right">13 / 15 / 17 / 19</td>
+<td align="right">23.5 / 27 / 31 / 33.5</td>
+<td align="right">68 / 71 / 76 / 81</td>
+<td align="right">13 / 12 / 11 / 10</td>
+<td align="right">19 / 12 / 8 / 6</td>
+</tr>
+<tr>
+<td>智谱 乐观 25%</td>
+<td align="right">250 / 453 / 684 / 962</td>
+<td align="right">20 / 27 / 36 / 48</td>
+<td align="right">35.5 / 41.5 / 46.5 / 50</td>
+<td align="right">83 / 115 / 151 / 186</td>
+<td align="right">10 / 9.5 / 9 / 8.5</td>
+<td align="right">19 / 13 / 10 / 8</td>
+</tr>
+<tr>
+<td>MiniMax 悲观 25%</td>
+<td align="right">45 / 68 / 92 / 115</td>
+<td align="right">16 / 20 / 25 / 30</td>
+<td align="right">22 / 26 / 30 / 33</td>
+<td align="right">62 / 65 / 66 / 65</td>
+<td align="right">20 / 19 / 17 / 16</td>
+<td align="right">12 / 8 / 6 / 5</td>
+</tr>
+<tr>
+<td>MiniMax 乐观 25%</td>
+<td align="right">103 / 212 / 372 / 565</td>
+<td align="right">27 / 43 / 68 / 100</td>
+<td align="right">36 / 42.6 / 48 / 52</td>
+<td align="right">82 / 101 / 125 / 150</td>
+<td align="right">15.5 / 13 / 11 / 10</td>
+<td align="right">13 / 10 / 8 / 6.5</td>
+</tr>
+</tbody></table></div>
+</div></details></section><section id="s5"><div class="kicker">05　 /　融资与验证</div><h2>什么情况需要推翻这条经营路径？</h2><p class="lead">若 2026 下半年收入低于 43.67 亿元，即上述单一机构隐含数的八成，应重估增长曲线。这个比例是压力测试设定。即使收入达标，也要看新增毛利与实际回款。</p><p>智谱宣布拟回购，又在 12 月授予股票奖励。MiniMax 已为激励发股。一月限售节点临近，需按最终股数、库存股、实际成交与股权披露复核。分清董事会意向、已发行和可流通三种状态。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1110/2026111000851.pdf">回购意向</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121801705.pdf">智谱授予</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1002/2026100200077.pdf">MiniMax变动</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">限售表</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701798.pdf">智谱配发结果</a></p>
+<h3>未来四个季度的核验顺序</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>窗口</th>
+<th>已知事件或观察窗口</th>
+<th>如何更新</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2027 Q1</td>
+<td>1 月 7、8 日对应限售最后日，随后看年报业绩</td>
+<td>用确收、毛利、预付和现金替代 H2 插值，检查回购交割</td>
+</tr>
+<tr>
+<td>2027 Q2</td>
+<td>年报附注、股东会、月报</td>
+<td>复核资本承诺、实际股数、折旧年限、关联交易与应收账龄</td>
+</tr>
+<tr>
+<td>2027 Q3</td>
+<td>MiniMax 约 7 月 14 日、智谱 9 月 16 日可转债到期，另看中报</td>
+<td>按实际现金赎回或转股重建分母，检查新增毛利和融资缺口</td>
+</tr>
+<tr>
+<td>2027 Q4</td>
+<td>新模型标价和套餐、使用反馈、月报</td>
+<td>比较同任务完成成本，更新 2028 收入，不将年末冲量直接乘十二</td>
+</tr>
+</tbody></table></div>
+<p>未公布的业绩日仅作观察窗口。债券及限售以最终公告和调整为准。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0913/2026091300025.pdf">智谱条款</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0918/2026091800399.pdf">发行完成</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0710/2026071000027.pdf">MiniMax条款</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0716/2026071601147.pdf">发行完成</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701798.pdf">智谱限售</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax限售</a></p>
+<details class="fold"><summary>失败路径　·　需求、价格、算力与资本结构</summary><div class="more"><h2>04 失败预演</h2>
+<h3>假设三年后两只都跌掉一半</h3>
+<p>2029 年 12 月，智谱跌至 174.50 港元，MiniMax 至 95.50 港元。以下是预演。云厂商把模型塞进统一月费，用户调用增加，供应商单次实收却下降。已预付的设备不能撤，训练又要升级。低价续费带来会计收入，未带来覆盖研发的钱。还债后公司不得不在低价融资，投资者也不愿继续按 24 倍远期经营利润付费。</p>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>智谱如何失效</th>
+<th>MiniMax 如何失效</th>
+<th>先看什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>技术被绕开</td>
+<td>企业改用自托管开源权重</td>
+<td>编程入口改用自训或其他模型</td>
+<td>主流入口默认模型与付费留存</td>
+</tr>
+<tr>
+<td>成本固化</td>
+<td>上卡后利用率低，折旧侵蚀云毛利</td>
+<td>多模态生成及重试挤压毛利</td>
+<td>每个成功任务的成本、分部毛利</td>
+</tr>
+<tr>
+<td>治理与稀释</td>
+<td>配股和奖励抵消回购</td>
+<td>不同投票权下继续大额发股</td>
+<td>现金对价和净新增股数</td>
+</tr>
+<tr>
+<td>许可、隐私与税</td>
+<td>出海授权受限，数据不许再训练</td>
+<td>版权或出口范围限制海外分发</td>
+<td>诉讼拨备、地区收入、授权条款</td>
+</tr>
+<tr>
+<td>估值</td>
+<td>收入落后预测，研发降不动</td>
+<td>延迟盈利，融资与估值同时恶化</td>
+<td>退出倍数降至 16 倍后的门槛</td>
+</tr>
+</tbody></table></div>
+<h3>三条可以推翻结论的线</h3>
+<ol>
+<li><strong>规模失约。</strong> 若 26H2 实际收入低于同源预测所需的八成，即智谱 43.67 亿或 MiniMax 19.69 亿，废弃对应公司的收入基准并下调现金流。八成是研究容错线。</li>
+<li><strong>毛利失约。</strong> 智谱 26H2 云端毛利率若低于 24.6% 且集团低于 25%，撤销“规模摊薄”判断。MiniMax 如集团低于 20% 且现金流恶化，下调修复速度。若 MiniMax 2027 全年达到约 32.5% 且研发不超过 74 亿，检查能否把改善延续四年，再考虑反转。</li>
+<li><strong>现金失约。</strong> 按相同扣债口径，若未来估算净现金低于随后 12 个月预测现金消耗，或一年内净发股超过 10% 而每股毛利不增，改用再融资后股数重算。基准 MiniMax 到 2028 年末仅余约 2 亿，已触及前瞻警戒。</li>
+</ol>
+</div></details><details class="fold"><summary>股本与治理　·　可转债、授予、回购及限售</summary><div class="more"><h3>谁控制研发与融资决策</h3>
+<p>智谱董事长刘德兵、首席执行官张鹏、联合创始人唐杰等共同构成创始团队。9 月发行完成表的一致行动组持有 123,042,373 股非上市股和 10,001,857 股 H 股，合计占发行后股数约 27.3%。大股东与研发团队的稳定有利长期投入，仍需约束高额预付与外部投资。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">智谱治理</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0918/2026091800399.pdf">发行后权益</a></p>
+<p>MiniMax 采用不同投票权架构。按中报所列最后实际可行日期，严俊杰持有约 22.65% 经济权益，对应约 69.13% 投票权，貟燁禕（Yun Yeyi）亦持有 B 股。通常 B 股每股十票，保留事项另计。此比例早于后续股本变化，不能当作 12 月实时值。重点核对控制权与员工激励成本。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax治理</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1002/2026100200077.pdf">股本更新</a></p>
+<h3>股份变化与到期义务</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>智谱</th>
+<th>MiniMax</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>11 月末已发股本</td>
+<td>487,588,090 股，含 263,059,605 股 H 股</td>
+<td>352,480,183 股，含 A 股 271,377,649 和 B 股 81,102,534</td>
+</tr>
+<tr>
+<td>配股</td>
+<td>7 月 1,978 万股，每股 1,588 港元。9 月 2,196.5 万股，每股 714 港元</td>
+<td>7 月 3,560 万股，每股 268 港元</td>
+</tr>
+<tr>
+<td>配售所得净额</td>
+<td>313.7495 + 156.6413 亿港元</td>
+<td>94.4371 亿港元</td>
+</tr>
+<tr>
+<td>零息可转债</td>
+<td>人民币 201.4 亿，美元结算。净收 30.1077 亿美元</td>
+<td>65 亿港元，净收 64.333 亿港元</td>
+</tr>
+<tr>
+<td>无转股到期预留</td>
+<td>2027 年 9 月 16 日，按本金估算，结算汇率另有风险</td>
+<td>2027 年约 7 月 14 日，本金的 102.75%，合 66.7875 亿港元</td>
+</tr>
+<tr>
+<td>初始转股价和潜在新增股</td>
+<td>892.50 港元，26,365,026 股</td>
+<td>335 港元，19,402,985 股</td>
+</tr>
+<tr>
+<td>若全转股，股数增加</td>
+<td>5.41%</td>
+<td>5.50%</td>
+</tr>
+</tbody></table></div>
+<p><a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401151.pdf">智谱月报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301068.pdf">MiniMax月报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0713/2026071300662.pdf">智谱七月配售</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0913/2026091300025.pdf">智谱条款</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0918/2026091800399.pdf">发行完成</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0710/2026071000027.pdf">MiniMax条款</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0716/2026071601147.pdf">发行完成</a></p>
+<p>用所有已发股本计市值，假定不同类别普通股经济权利等值。现价低于初始转股价，主模型按现金偿还，并以同一股数贯穿。未归属奖励和未来融资另作敏感度，<strong>未声称完全摊薄</strong>。若改为全转股，必须同时加回赎回预留并扩大分母。按初始条款、近似从模型起点转股，两家乐观终价由 1,450.88、1,050.49 变为约 1,426.09、1,015.12 港元。按条款，普通转股窗口分别于 2027 年 7 月 1 日、5 月 15 日开启或重开，特殊情形另计。不能用 2030 终价倒推。</p>
+<h3>回购能否抵消激励</h3>
+<p>智谱回购意向有总额 40 亿港元及已发行股数 1% 双重上限。按 349 港元折算后者只约 17.02 亿港元，未按 40 亿预扣，也不假设已经注销。11 月末尚有约 120.68 万股奖励，12 月再授予 84.10 万股，取决于接受和归属。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1110/2026111000851.pdf">回购</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401151.pdf">月报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121801705.pdf">新奖励</a></p>
+<p>MiniMax 9 月已发行 3,244,875 股 A 股用于激励，涵盖当次授予的 2,092,198 股。上市前计划对应的 20,890,736 股已发至持股主体，不应再次全部加到分母。若未来以折价再融资 25 亿元，按现价八折且不计费用，需发约 1,914.8 万股，相当于新增约 5.4%，这是情景测试。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1002/2026100200077.pdf">九月月报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0929/2026092901775.pdf">激励公告</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">上市前计划</a></p>
+<h3>一月限售，供给潜力不等于卖单</h3>
+<p>智谱上市前投资者表中 178,282,205 股 H 股对应 2027 年 1 月 7 日限售最后日，约占当前总股本 36.6%、H 股 67.8%，按近 20 日成交量约 12.6 天。不同持股人还有其他约束。MiniMax 的 1 月 8 日限售最后日涉及严俊杰相关 79,102,534 股及 Floating Sky 的 700 万股，上述实股中 B 股 81,102,534 股、A 股 5,000,000 股，另有董事期权相关 5,391,971 股，不能全数等同可即时卖出的 A 股。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701798.pdf">智谱配发及限售</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031301613.pdf">MiniMax更新</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax限售表</a></p>
+<h3>下次业绩会最想追问</h3>
+<ol>
+<li>智谱的年化订单中，直销调用、云分成、项目与预付卡各占多少，未来六个月可确认多少？</li>
+<li>MiniMax 的开放平台收入里，多少来自持续调用，多少来自单次验收？原生应用按获客月份分组的现金回收期多长？</li>
+<li>两家公司各有多少预付款可退、多少产能已被锁定？把研发算力与推理算力拆开后，单次成功任务毛利是否仍在提高？</li>
+</ol>
+</div></details><details class="fold"><summary>成交与来源　·　行情、汇率及财报原件</summary><div class="more"><h3>成交、回撤与可执行性</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>可比指标</th>
+<th align="right">智谱</th>
+<th align="right">MiniMax</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12 月 30 日成交额，亿港元</td>
+<td align="right">47.40</td>
+<td align="right">89.76</td>
+</tr>
+<tr>
+<td>近 20 日均成交额，亿港元</td>
+<td align="right">59.50</td>
+<td align="right">72.24</td>
+</tr>
+<tr>
+<td>近 20 日均成交量，万股</td>
+<td align="right">1,413.92</td>
+<td align="right">3,611.40</td>
+</tr>
+<tr>
+<td>收市快照买一 / 卖一，港元</td>
+<td align="right">349 / 349.4</td>
+<td align="right">190.9 / 191</td>
+</tr>
+<tr>
+<td>上市至今盘中高点 / 回撤</td>
+<td align="right">2,980.00 / -88.3%</td>
+<td align="right">1,330.00 / -85.6%</td>
+</tr>
+<tr>
+<td>最近 40 周均价，含本周</td>
+<td align="right">923.97</td>
+<td align="right">391.13</td>
+</tr>
+<tr>
+<td>12 月 30 日卖空成交额占比</td>
+<td align="right">10.83%</td>
+<td align="right">7.04%</td>
+</tr>
+</tbody></table></div>
+<p>时点为香港 2026 年 12 月 30 日 16:08 左右，腾讯和新浪收市价、成交量和金额交叉确认。12 月 2 日到 30 日全部采用港交所逐日行情，共二十个交易日。逐日对照成交量和均价范围。12 月 30 日卖空比例按当日卖空金额除以成交额，不能解读为未平仓比例。只有收市报价，缺少连续盘口挂单深度和冲击成本，流动性门槛尚未全部核实。<a rel="noopener noreferrer" target="_blank" href="https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm">港交所收市表</a> · <a rel="noopener noreferrer" target="_blank" href="https://qt.gtimg.cn/q=hk00100,hk02513">腾讯收市流</a> · <a rel="noopener noreferrer" target="_blank" href="https://hq.sinajs.cn/list=rt_hk00100,rt_hk02513">新浪收市流</a> · <a rel="noopener noreferrer" target="_blank" href="https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do">外管局汇率</a> · <a rel="noopener noreferrer" target="_blank" href="https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm">港交所12月30日</a> · <a rel="noopener noreferrer" target="_blank" href="https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm">港交所12月29日</a></p>
+<p><strong>更正。</strong> 此前智谱 20 日日均成交额 58.17 亿港元有误，12 月 22 日金额 7,404,415,129 被错误跳过。修正后为 59.50 亿，相应限售量折算为约 12.6 个日均成交量。巨额回撤本身并不支持低估判断。<a rel="noopener noreferrer" target="_blank" href="https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261222e.htm">港交所12月22日</a></p>
+<p><strong>本轮回撤的背景。</strong> 从 12 月 24 日到 30 日，智谱从 471 港元回落到 349，MiniMax 从 258.8 回落到 191，分别跌 25.9% 与 26.2%。年内 MiniMax 出现过计费争议，智谱面对配售与限售股供给压力。事件会影响定价，无法据此把几日跌幅归因于单一因素。<a rel="noopener noreferrer" target="_blank" href="https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261224e.htm">港交所12月24日</a> · <a rel="noopener noreferrer" target="_blank" href="https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm">港交所12月30日</a> · <a rel="noopener noreferrer" target="_blank" href="https://www.cls.cn/detail/2572501">财联社事件回顾</a></p>
+<h3>可重做的证据链</h3>
+<ul>
+<li><strong>已审计与中期披露。</strong> 2022–23 财年从招股书取数，2024–25 年使用年报，2026 上半年使用未经审计的中报，三段半年资料含一段相减所得。港股历史较短，没有十年财务或八个连续季度的可比样本。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf">智谱招股书</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100025.pdf">MiniMax招股书</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0419/2026041900085.pdf">智谱年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042202118.pdf">MiniMax年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf">智谱中报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">MiniMax中报</a></li>
+<li><strong>订单、指引和研究估计。</strong> 智谱年末目标 30 亿美元为交流信息。MiniMax 管理层 10 亿、浦银 11 亿与法巴 12 亿美元是不同主体、不同日期的年化口径。未把任一数字列为全年已确认收入。<a rel="noopener noreferrer" target="_blank" href="https://wallstreetcn.com/articles/3781886">智谱交流</a> · <a rel="noopener noreferrer" target="_blank" href="https://finance.eastmoney.com/a/202612293966641470.html">法巴报道</a> · <a rel="noopener noreferrer" target="_blank" href="https://pdf.dfcfw.com/pdf/H3_AP202611111831632449_1.pdf?1794423578000.pdf=">浦银国际原表第32、46页</a></li>
+<li><strong>估值与头寸。</strong> 股数依据发行及月报，未用美国 13F 的缺席推论港股机构交易，未取得可比全量持仓、卖方一致预期或可验证的渠道访谈。两家公司均亏损，市盈率、经营负值的估值倍数和长周期分位不具解释力。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401151.pdf">智谱月报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301068.pdf">MiniMax月报</a></li>
+</ul>
+<p>财务金额用人民币亿元，股价用港元，另有标明的除外。* 为同一机构 2026 年 11 月 11 日预测和以此推算的比率。估值用 12 月 30 日汇率，1 港元折 0.85445 元、1 美元折 6.6998 元。所有历史美元均以同一汇率重述，原报表仍以美元为准。<a rel="noopener noreferrer" target="_blank" href="https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm">港交所收市表</a> · <a rel="noopener noreferrer" target="_blank" href="https://qt.gtimg.cn/q=hk00100,hk02513">腾讯收市流</a> · <a rel="noopener noreferrer" target="_blank" href="https://hq.sinajs.cn/list=rt_hk00100,rt_hk02513">新浪收市流</a> · <a rel="noopener noreferrer" target="_blank" href="https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do">外管局汇率</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401151.pdf">智谱月报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301068.pdf">MiniMax月报</a> · <a rel="noopener noreferrer" target="_blank" href="https://pdf.dfcfw.com/pdf/H3_AP202611111831632449_1.pdf?1794423578000.pdf=">浦银国际原表第32、46页</a></p>
+</div></details><p class="fine">财报以 2026 年中报为最新实际期。预测未给出可验证的发生概率，经济缺口不等于实际现金融资需求。网页数据冻结在研究日，蓝绿色链接为联网核对的外部出处。仅供研究讨论。</p></section><footer>截至 2026.12.30　·　基准为情景假设<a href="#top">回到顶部 ↑</a></footer></main></div><script>const base={"px":349,"name":"智谱","shares":4.8758809,"start":389.7723975200001,"ca":[[193,333,469,604],[17,22,31,41],[0.305,0.365,0.418,0.46],[77,97,115,135],[0.11,0.1,0.095,0.09],[0.175,0.12,0.085,0.065],24]};const el=id=>document.getElementById(id), val=id=>+el(id).value, text=(k,s)=>el(k).textContent=s,all=s=>[...document.querySelectorAll(s)]
+function update(){
+ for(const i of all('input'))text('o'+i.id,i.value+i.dataset.u)
+ let {start,shares,ca}=base,[a,b,m,r,s,u]=ca,c=start+val('cash'),low=c,op=0
+ for(let j=0;j<4;j++){
+ const rev=a[j]+b[j],p=rev*(m[j]+val('gm')/100-s[j])-r[j]*(1+val('rd')/100)
+ op=p-Math.max(0,p)*.20
+ c=c*(c>0?1.02:1.08)+op-rev*u[j];low=Math.min(c,low)
+ }
+ const end=Math.max(0,(Math.max(0,op)*val('multi')+c)/(shares*.85445))
+ text('end',end.toFixed(2));text('irr',((Math.pow(end/val('px'),.25)-1)*100).toFixed(2)+'%');text('cut',(end/(1+val('target')/100)**4).toFixed(2))
+ text('answer','2030 年末估算净现金 '+c.toFixed(2)+' 亿，路径中最大年末经济缺口 '+Math.max(0,-low).toFixed(2)+' 亿。负现金按 8% 融资，正现金按 2% 收益计算。')
+}
+all('input').forEach(i=>i.oninput=update);el('restore').onclick=()=>{all('input').forEach(i=>i.value=i.defaultValue);update()}
+const ds=all('details')
+el('all').onclick=()=>{const op=ds.some(d=>!d.open);ds.forEach(d=>d.open=op);text('all',op?'收起底稿':'展开底稿')}
+let printer=[];window.onbeforeprint=()=>{printer=ds.filter(d=>!d.open);printer.forEach(d=>d.open=true)};window.onafterprint=()=>printer.forEach(d=>d.open=false);el('print').onclick=()=>window.print()
+update();document.body.classList.add('enabled')
+</script></body></html>

@@ -1,0 +1,1698 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>腾讯的 AI 投入，能赚回来吗？｜腾讯控股 · 研究与情景推演</title><style>:root{--paper:#f7f8f7;--ink:#102a37;--teal:#036d64;--line:#d6e2e3;--shade:#516572;--amber:#ae5721;--dark:#0c2939;--mint:#82e0c6}
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;font:17px/1.8 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}body.large{font-size:20px}
+a{color:var(--teal);text-decoration-color:#97c4be;text-underline-offset:3px}
+h1,h2,h3,h4,p,figure{margin:0}p,li{margin:12px 0}h2,h3,h4{line-height:1.38;letter-spacing:-.025em}h2{font-size:1.86em;margin:8px 0 14px}h3{font-size:1.27em;margin:30px 0 10px}h4{font-size:1.07em}
+button{font:inherit;font-size:14px;border:1px solid #cad9de;border-radius:7px;color:var(--ink);background:white;padding:7px 13px;cursor:pointer;line-height:1.5}button:hover,summary:hover{color:#006c5e;border-color:var(--teal)}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #3299dd}
+.meter{height:3px;width:100%;position:fixed;top:0;left:0;transform-origin:left;transform:scaleX(0);background:#1eac8a;z-index:30}
+.actions,.main,.mast{width:min(1140px,94%);margin:auto}.actions,.hmeta,.heroarea,.brand,.buttons,.labhead,footer,.ghead{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.actions{height:71px}.brand{font-size:17px;font-weight:700;color:var(--ink);text-decoration:none}.brand i{width:20px;height:19px;background:linear-gradient(to right,#0b7167 0 27%,transparent 27% 37%,#1eaa90 37% 63%,transparent 63% 73%,#0d394b 73%);transform:skew(-19deg);margin:0 4px}.brand span{font-size:13px;color:var(--shade)}
+.mast{background:radial-gradient(ellipse at 84% 5%,#18505a 0,transparent 55%),var(--dark);padding:31px 48px 27px;border-radius:19px;color:white}.hmeta{font-size:14px;color:#cfebe8;letter-spacing:.04em}
+.heroarea{padding:36px 0 42px;gap:7%}.heroarea>div:first-child{flex:1}.heroarea h1{font-weight:720;line-height:1.22;letter-spacing:-.045em;font-size:clamp(34px,4.3vw,56px)}
+h1 em{font-style:normal;color:var(--mint)}.heroarea p{margin:18px 0 0;font-size:1.02em;line-height:1.72;color:#daeaed}
+.herochart{width:42%;padding:19px 21px;border:1px solid #ffffff2a;border-radius:14px;background:#09233360;font-size:15px}.plot{position:relative;height:160px;border-bottom:1px solid #d7e5f467;margin:20px 0 29px;display:flex;align-items:flex-end;justify-content:space-around;background:repeating-linear-gradient(to top,transparent,transparent 39px,#e5f3f515 39px,#e5f3f515 40px)}
+.col{width:16%;background:#89e1c8;min-height:3px;position:relative;border-radius:4px 4px 0 0}.col b,.col span{position:absolute;width:100%;text-align:center}.col b{bottom:100%;font-size:17px}.col span{top:100%;font-size:12px;line-height:2;color:#b6ced5}.col:nth-child(2){background:#e1b576}.goal{position:absolute;bottom:57.737%;border-bottom:2px dashed #f2c27a;width:100%;z-index:1;color:#ffdb9c;font-size:12px}.goal span{position:absolute;left:0;bottom:1px}.herochart small{font-size:12px;color:#b6d0d5}
+.jump{border-top:1px solid #d9eeef40;display:grid;grid-template-columns:repeat(3,1fr);padding-top:22px}.jump a{padding-left:13%;color:#c0d7da;text-decoration:none;border-left:1px solid #d9eeef40;font-size:14px}.jump a:first-child{padding:0;border:0}.jump b{display:block;font-size:28px;line-height:1.3;color:white}.jump a:hover b{color:var(--mint)}
+.main{display:grid;grid-template-columns:174px minmax(0,840px);justify-content:space-between;gap:4%;padding:38px 24px 60px}nav{position:sticky;top:30px;align-self:start;display:flex;flex-direction:column;gap:5px;font-size:15px}nav a{display:block;color:#435d6b;text-decoration:none;padding:8px 13px;border-radius:7px;white-space:nowrap}nav a span{font-size:12px;color:#6a848a;margin-right:14px}nav .current,nav a:hover{background:#dff0ea;color:#005f56;font-weight:620}
+main{min-width:0}.intro{font-size:15px;color:var(--shade);line-height:1.7;border-left:3px solid var(--teal);padding-left:17px}.intro p{margin:3px 0}.intro b{color:var(--ink)}
+section{border-bottom:1px solid #c2d2d5;padding:40px 0}.kicker{font-size:.81em;font-weight:650;color:var(--teal);letter-spacing:.07em}.lead{font-size:1.085em;color:#365463;line-height:1.74}.insight{background:#e6f2ee;padding:17px 22px;border-radius:10px;margin:22px 0;color:#204e4a}.insight b{color:#035d54}.insight p{margin:5px 0 0}.amber{background:#fcf1df;color:#654421}.amber b{color:#8f4718}
+.src,.fine,.more,.insight{font-size:.91em}.src,.fine,small,footer{color:var(--shade)}.src,.fine{margin:10px 0 18px;line-height:1.68}.src{font-size:14px}
+.graphic,.lab,.fold{background:white;border:1px solid var(--line);border-radius:13px;padding:23px;margin:22px 0}.ghead{align-items:baseline;flex-wrap:wrap}.ghead small{font-size:13px}.legend{display:flex;flex-wrap:wrap;gap:16px;color:#465d6b;font-size:14px;margin:12px 0 15px}.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px}
+.barrow,.barline{display:grid;align-items:center;gap:10px}.barrow{grid-template-columns:17% 1fr;margin:10px 0;font-size:14px}.barline{grid-template-columns:1fr 73px;line-height:1.45}.barline span{text-align:right;font-weight:560}
+.track{position:relative;height:12px;background:#f0f4f5;border-radius:2px}.track i{position:absolute;height:100%;border-radius:2px}.zero{width:1px;background:#718a977d}.k0{background:#0a8a78}.k1{background:#4074ae}.k2{background:#ae7228}.g7 .k0,.g5 .k1,.g8 .k0{background:#bf653b}.g7 .k1{background:#0a8a78}.g7 .k2{background:#4778a7}
+figcaption{border-top:1px solid var(--line);padding-top:11px;margin-top:14px;font-size:.89em;line-height:1.65}.fold{padding:0;margin:12px 0;border-radius:9px}
+summary{cursor:pointer;list-style:none;padding:15px 20px;font-weight:600;color:#305362;display:flex;align-items:center;gap:12px;line-height:1.6}summary::-webkit-details-marker{display:none}summary:before{content:'＋';color:var(--teal)}details[open] summary:before{content:'−'}details[open] summary{border-bottom:1px solid var(--line)}.more{padding:10px 22px 20px}.more>h3:first-child{margin-top:10px}.more li{margin:9px 0}.more ul,.more ol{padding-left:1.35em}
+.scroll{width:100%;overflow:auto;border:1px solid #d6e1e3;margin:16px 0;border-radius:8px}table{width:100%;font-size:15px;line-height:1.6;border-collapse:separate;border-spacing:0;background:white}td,th{padding:10px 13px;text-align:right;border-bottom:1px solid #e2eaeb}th{font-size:14px;font-weight:570;background:#173c4d;color:white}td:first-child,th:first-child{text-align:left}.digits td,.digits th{white-space:nowrap}.digits td:first-child,.digits th:first-child{position:sticky;left:0}.digits td:first-child{background:white}.prose td,.prose th{text-align:left;vertical-align:top}.prose td:first-child{min-width:90px}tbody tr:last-child td{border-bottom:0}tbody tr.em td,tbody tr.em td:first-child,.autoTable tr:last-child td{background:#e6f3ef;color:#006459;font-weight:620}tbody tr:hover td{background:#f1f7f8}
+.interactive{display:none}.enabled .interactive{display:block}.enabled .buttons{display:flex}
+.lab{background:#fff;border:1px solid #b2cdce;box-shadow:0 7px 24px #13323e08}.labhead{font-size:18px;font-weight:660;color:var(--teal)}.presets,.switch{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.switch button{flex:1;font-size:16px}.switch button[aria-pressed=true]{background:#13675f;color:white;border-color:#13675f}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 28px}.controls label{display:grid;grid-template-columns:1fr auto;font-size:14.5px;align-items:center}.controls input{grid-column:1/-1;accent-color:#067d6d;width:100%;margin:1px 0;height:28px;cursor:pointer}output{color:var(--teal);font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:19px 0 10px}.metrics>div{padding:12px;background:#f1f6f6;border-radius:8px}.metrics strong{display:block;font-size:1.28em;line-height:1.55}.up{color:#07675b}.down{color:#a04c18}.answer{font-size:16px;color:#214f5b;border-left:3px solid var(--teal);padding-left:12px;margin:15px 0}footer{font-size:14px;margin:22px 0}
+@media(max-width:919px){.main{display:block;padding:0;width:100%}main{max-width:800px;margin:auto;padding:0 21px 24px}nav{flex-direction:row;z-index:8;top:0;overflow-x:auto;background:var(--paper);padding:10px 15px;border-bottom:1px solid var(--line);border-top:1px solid var(--line);margin:15px 0 24px;scrollbar-width:none}nav a{padding:4px 10px}nav a span{display:none}html{scroll-padding-top:55px}.mast{padding:24px}.heroarea{gap:4%}.herochart{width:45%}.heroarea p{font-size:16px}.actions{height:62px}.jump a{padding-left:8%}}
+@media(max-width:700px){body{font-size:16px}.actions{width:100%;padding:0 15px}.brand{font-size:16px}.brand span{display:none}.buttons{gap:5px}button{font-size:13px;padding:7px 9px}.mast{width:100%;border-radius:0;padding:22px 21px}.hmeta{font-size:12px}.heroarea{display:block;padding:21px 0}.heroarea p{margin-top:12px}.herochart{width:100%;margin-top:19px;padding:12px 16px;font-size:14px}.plot{height:120px;margin:14px 0 25px}.col b{font-size:15px}.jump{padding-top:15px}.jump a{font-size:12px;padding:0 6px 0 10px;line-height:1.55}.jump b{font-size:21px;margin-bottom:5px}.jump a:first-child{padding-right:6px}nav{margin:0 0 19px;padding:9px 10px;gap:1px;font-size:14px}main{padding:0 16px 15px}section{padding:27px 0}h2{font-size:1.55em}.lead{font-size:1.02em}.graphic,.lab{padding:15px;margin:18px 0}.insight{padding:14px}.more{padding:8px 13px 13px}summary{padding:12px 13px;gap:7px}.barrow{font-size:13px;grid-template-columns:23% 1fr;gap:5px}.barline{grid-template-columns:1fr 62px;gap:5px}.legend{gap:9px;font-size:12px}.track{height:10px}.prose tr,.prose td,.prose table,.prose tbody{display:block}.prose tr{padding:10px;border-bottom:1px solid var(--line)}.prose thead{display:none}.prose td{padding:3px;border:0}.prose td:before{content:attr(data-col);color:var(--teal);font-weight:650;display:block;font-size:13px}.prose td:first-child{font-weight:620}.digits td:first-child,.digits th:first-child{max-width:130px;white-space:normal;box-shadow:1px 0 #78929a33}th,td{font-size:13.5px;padding:8px}.controls{grid-template-columns:1fr;gap:7px}.metrics{gap:5px}.metrics>div{padding:9px 4px;text-align:center}.metrics strong{font-size:15px}.metrics small{font-size:12px}.labhead{font-size:16px}.src,.fine{font-size:14px}.presets button{padding:6px 8px}.answer{font-size:15px}}
+@media print{body{background:white;font-size:10.6pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}.actions,.buttons,.meter,nav,button,.controls,.presets,.switch{display:none!important}.main,main,.mast{display:block;width:100%;margin:0;padding:0}.mast{padding:26px}.jump{break-inside:avoid}.heroarea h1{font-size:33px}.heroarea{padding:20px 0}.intro{margin:16px 0}section{padding:16px 0}.graphic,.lab,.fold,.more{box-shadow:none;padding:7px}.fold{border:0}.graphic,.insight,.barrow,tr,h2,h3,summary{break-inside:avoid}h2,h3,summary{break-after:avoid}.scroll{overflow:visible}.digits table{table-layout:fixed}.digits td,.digits th{font-size:8pt;white-space:normal;overflow-wrap:anywhere;padding:4px}th,td{font-size:9pt;padding:5px}.digits td:first-child,.digits th:first-child{position:static}}
+</style></head><body id="top"><div class="meter"></div><div class="actions"><a href="#top" class="brand"><i></i>腾讯控股 <span>00700</span></a><div class="buttons interactive"><button id="font">大字</button><button id="expand">展开底稿</button><button id="print">打印</button></div></div><div class="mast"><div class="hmeta"><span>港股研究　 /　腾讯控股　00700.HK</span><span>2026.12.30</span></div><div class="heroarea"><div><h1>腾讯的 AI 投入，<br><em>能赚回来吗？</em></h1><p>广告和云已有客户付费。更难的是让新增毛利覆盖设备更新，还能年年拿出现金回购。基准情景下，回购能力可能先于资本回报率恢复。</p></div><div class="herochart"><b>主业现金够不够分红和回购？</b><div class="plot"><div class="goal"><span>年度需求 1,299 亿</span></div><div class="col" style="height:1.5555555555555556%"><b>35</b><span>2027E</span></div><div class="col" style="height:58.48888888888889%"><b>1,316</b><span>2028E</span></div><div class="col" style="height:91.24444444444444%"><b>2,053</b><span>2029E</span></div></div><small>基准主业现金流估算　/　人民币亿元</small></div></div><div class="jump"><a href="#device"><b>301 亿</b>年现金门槛 ↘</a><a href="#simulation"><b>+17 亿</b>2028 余量 ↘</a><a href="#capital"><b>16.0%</b>2029 回报率 ↘</a></div></div><div class="main"><nav><a href="#cash"><span>01</span>现金流</a><a href="#business"><span>02</span>商业化</a><a href="#device"><span>03</span>算力回本</a><a href="#capital"><span>04</span>资本回报</a><a href="#returns"><span>05</span>股东回购</a><a href="#simulation"><span>06</span>情景推演</a><a href="#valuation"><span>07</span>每股估值</a><a href="#check"><span>08</span>验证清单</a><a href="#refs"><span>09</span>资料索引</a></nav><main><div class="intro"><b>先看三个条件</b><p>用 955 亿元集团新增资本开支模拟一批设备，假设用四年、要求年回报 10%。每年分配预算包含回购 733 亿、股息 416 亿及其他预留 150 亿。资本回报率按集团宽口径估算。以上均为测试假设。</p></div><noscript>当前预览仅展示静态研究。用浏览器打开本文件即可调整模型。</noscript><section id="cash"><div class="kicker">01　/　现金流</div><h2>预付款减少，现金就能恢复吗？</h2><p class="lead">2026 年第三季，腾讯有 636 亿元归母利润，自由现金流却流出 691 亿元。预付款解释了其中一部分。即使暂时剔除它，购买设备仍在消耗更多现金。</p><figure class="graphic g6"><div class="ghead"><h4>即使剔除算力预付，现金也少了 416 亿</h4><small>人民币亿元 · 单季</small></div><div class="legend"><span><i class="k0"></i>公司自由现金流</span><span><i class="k1"></i>剔除预付的情景</span></div><div class="barrow"><div class="bname">25Q3</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:54.15360501567398%"></i><i class="bar k0" style="left:54.15360501567398%;width:45.84639498432602%"></i></div><span>585</span></div></div></div><div class="barrow"><div class="bname">25Q4</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:54.15360501567398%"></i><i class="bar k0" style="left:54.15360501567398%;width:26.645768025078375%"></i></div><span>340</span></div></div></div><div class="barrow"><div class="bname">26Q1</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:54.15360501567398%"></i><i class="bar k0" style="left:54.15360501567398%;width:44.43573667711599%"></i></div><span>567</span></div></div></div><div class="barrow"><div class="bname">26Q2</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:54.15360501567398%"></i><i class="bar k0" style="left:43.338557993730404%;width:10.815047021943577%"></i></div><span>−138</span></div><div class="barline"><div class="track"><i class="zero" style="left:54.15360501567398%"></i><i class="bar k1" style="left:54.15360501567398%;width:29.46708463949843%"></i></div><span>376</span></div></div></div><div class="barrow"><div class="bname">26Q3</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:54.15360501567398%"></i><i class="bar k0" style="left:0%;width:54.15360501567398%"></i></div><span>−691</span></div><div class="barline"><div class="track"><i class="zero" style="left:54.15360501567398%"></i><i class="bar k1" style="left:54.15360501567398%;width:13.244514106583075%"></i></div><span>169</span></div></div></div><figcaption>第三季从 −691 亿加回 860 亿得到 169 亿，仍比上年少 416 亿。预付款已支付，只有在未来少付时才能改善现金。<br><small>腾讯各期业绩公告中的流动性章节。只对公司单独说明的两个季度做调整。</small></figcaption></figure><h3>把 2026 年第三季的钱对一遍</h3><div class="scroll digits" tabindex="0"><table ><thead><tr><th>现金去向｜亿元</th><th>2025 Q3</th><th>2026 Q3</th><th>同比变动</th></tr></thead><tbody><tr><td>经营现金流</td><td>853.12</td><td>26.52</td><td>−826.60</td></tr><tr><td>实付资本开支</td><td>200</td><td>651</td><td>+451</td></tr><tr><td>内容和租赁付款</td><td>68</td><td>66</td><td>−2</td></tr><tr class="em"><td>公司自由现金流</td><td>585</td><td>−691</td><td>−1,276</td></tr><tr><td>剔除已披露的算力预付后¹</td><td>585</td><td>169</td><td>−416</td></tr></tbody></table></div><p class="fine">¹ 上年同期保留公告原数。公司披露剔除预付款后现金流为 169 亿，由差额推算当季预付影响约 860 亿。各项付款按公告取整，合计略有尾差。</p><p>看最近四季，公司自由现金流从 2025 全年的 1,826 亿降到约 <b>78 亿</b>。把第二、三季分别约 514 亿和 860 亿的预付影响加回，得到 1,452 亿。现金已经付出。未来能抵多少货款、何时抵扣，都还没有完整的合同明细。</p><div class="insight amber"><b>一个更容易被忽略的风险</b><p>2026 年中报附注 35 显示，其他资本资产采购承诺由年初约 34 亿增至 743 亿。另一组合同承诺从 552 亿增至 2,801 亿，涵盖基础设施运营、游戏授权、内容等。不能把这两项全算成 AI 支出，也不能直接加到资本开支预测中。</p></div><div class="src">依据　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1113/2025111300286.pdf">2025 三季报</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800388.pdf">2025 年业绩</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300334.pdf">2026 一季报</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200296.pdf">二季报</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">三季报第 17 页</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500556.pdf">中报第 88 页</a></div><details class="fold"><summary>逐项核对　·　八季现金流、预付款与实付资本开支</summary><div class="more"><div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>季度</th>
+<th align="right">经营现金</th>
+<th align="right">账面开支</th>
+<th align="right">实付开支</th>
+<th align="right">付内容</th>
+<th align="right">付租赁</th>
+<th align="right">公司 FCF</th>
+<th align="right">权益激励</th>
+<th align="right">净现金</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>24Q4</td>
+<td align="right">540.46</td>
+<td align="right">365.78</td>
+<td align="right">390.00</td>
+<td align="right">85.00</td>
+<td align="right">20.00</td>
+<td align="right">45.00</td>
+<td align="right">56.62</td>
+<td align="right">767.98</td>
+</tr>
+<tr>
+<td>25Q1</td>
+<td align="right">768.89</td>
+<td align="right">274.76</td>
+<td align="right">230.00</td>
+<td align="right">53.00</td>
+<td align="right">15.00</td>
+<td align="right">471.00</td>
+<td align="right">77.42</td>
+<td align="right">902.29</td>
+</tr>
+<tr>
+<td>25Q2</td>
+<td align="right">743.76</td>
+<td align="right">191.07</td>
+<td align="right">229.00</td>
+<td align="right">63.00</td>
+<td align="right">22.00</td>
+<td align="right">430.00</td>
+<td align="right">56.55</td>
+<td align="right">745.92</td>
+</tr>
+<tr>
+<td>25Q3</td>
+<td align="right">853.12</td>
+<td align="right">129.83</td>
+<td align="right">200.00</td>
+<td align="right">49.00</td>
+<td align="right">19.00</td>
+<td align="right">585.00</td>
+<td align="right">63.41</td>
+<td align="right">1,024.22</td>
+</tr>
+<tr>
+<td>25Q4</td>
+<td align="right">664.75</td>
+<td align="right">196.32</td>
+<td align="right">224.00</td>
+<td align="right">81.00</td>
+<td align="right">20.00</td>
+<td align="right">340.00</td>
+<td align="right">59.22</td>
+<td align="right">1,071.45</td>
+</tr>
+<tr>
+<td>26Q1</td>
+<td align="right">1,013.51</td>
+<td align="right">319.36</td>
+<td align="right">370.00</td>
+<td align="right">59.00</td>
+<td align="right">18.00</td>
+<td align="right">567.00</td>
+<td align="right">54.50</td>
+<td align="right">1,468.60</td>
+</tr>
+<tr>
+<td>26Q2</td>
+<td align="right">527.10</td>
+<td align="right">527.84</td>
+<td align="right">593.00</td>
+<td align="right">50.00</td>
+<td align="right">22.00</td>
+<td align="right">-138.00</td>
+<td align="right">55.96</td>
+<td align="right">581.91</td>
+</tr>
+<tr>
+<td>26Q3</td>
+<td align="right">26.52</td>
+<td align="right">814.33</td>
+<td align="right">651.00</td>
+<td align="right">46.00</td>
+<td align="right">20.00</td>
+<td align="right">-691.00</td>
+<td align="right">54.54</td>
+<td align="right">-137.02</td>
+</tr>
+</tbody></table></div>
+<p>现金流来自各期公告流动性章节。经营现金用累计相减，其余付款和公司自由现金流（FCF）按公告取整，单季有小额尾差。账面资本开支与现金付款列并排展示，只减一次现金列。</p>
+<ol>
+<li><strong>先对账。</strong> 2026Q3 经营现金 26.52 亿，现金资本开支约 651 亿、内容 46 亿、租赁 20 亿，公司报 FCF 约负 691 亿。账面资本开支是 814.33 亿。直接用后者代替付款，单季就差约 163 亿。</li>
+<li><strong>再问时间差。</strong> Q2 从负 138 到剔除预付后的正 376，影响 514 亿。Q3 从负 691 到正 169，影响 860 亿。两季合计约 1,374 亿。现金已经离开公司，未来能以抵货、减少付款或退款方式收回多少，合同未公开。预付已经压低经营现金，不能再从公司 FCF 里减一遍。</li>
+<li><strong>仅看 Q3，剔除这笔预付仍少 416 亿。</strong> 上年 Q3 公司 FCF 585 亿，本期剔除预付后 169 亿，少约 416 亿。同期资本开支付款从 200 亿增至 651 亿，仅这一项就多花 451 亿。剔预付经营现金约 886.5 亿，比上年 853.1 亿略高。这个差额比“现金都没了”或“全是时间差”更能解释现状。</li>
+<li><strong>拉长窗口。</strong> 2026 前九个月公司 FCF 合计负 262 亿，上年同期正 1,486 亿。按披露加回两季预付影响为 1,112 亿，仍少 374 亿。滚动四季公司 FCF 仅 78 亿，剔两笔预付后约 1,452 亿。按 26Q3 稀释股数 91.25 亿近似，每股从 0.85 元调整到 15.91 元。再按权益结算激励 224.22 亿作经济成本压力测试，约 1,228 亿或 13.46 元／稀释股。较 FY25 按全年稀释 92.44 亿股计算的约 16.98 元低约 21%。这些是现金诊断，不把加回数视为可派现金。</li>
+</ol>
+<p><strong>数据商为何显示更多现金？</strong> FY25 经营现金 3,030.52 亿减账面开支 791.98 亿，正好等于数据商 2,238.54 亿。公司用实付约 883 亿，并减内容约 246 亿、租赁约 76 亿，得到约 1,826 亿，差 412.54 亿。按公司口径，FY25 FCF 覆盖调整归母约 70%，近四季约 2.9%。付息在融资现金流内，FY25 已付利息 131.8 亿，公司 FCF 也不等于最终股东可分配额。<a rel="noopener noreferrer" target="_blank" href="https://static.www.tencent.com/uploads/2026/03/18/2804dbdae364ca25b82d21bc8304f1d3.pdf">腾讯 FY25 演示第 29 页</a> · <a rel="noopener noreferrer" target="_blank" href="https://hk.marketscreener.com/quote/stock/TENCENT-HOLDINGS-LIMITED-3045861/finances/">MarketScreener 预测及实际值</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901231.pdf">年报现金流量表</a></p>
+</div></details><details class="fold"><summary>利润表　·　为什么经营利润下降，归母利润仍然增长？</summary><div class="more"><h3>第三季，利润表有两条相反的线</h3>
+<figure class="graphic g5"><div class="ghead"><h4>经营利润下降，归母为何还增长？</h4><small>26Q3 同比影响 · 亿元</small></div><div class="legend"><span><i class="k0"></i>正向贡献</span><span><i class="k1"></i>负向贡献</span></div><div class="barrow"><div class="bname">毛利</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:57.56669598358253%"></i><i class="bar k0" style="left:57.56669598358253%;width:41.706244503078274%"></i></div><span>71.13</span></div></div></div><div class="barrow"><div class="bname">销售费用</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:57.56669598358253%"></i><i class="bar k1" style="left:53.603048959249485%;width:3.963647024333042%"></i></div><span>−6.76</span></div></div></div><div class="barrow"><div class="bname">一般行政</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:57.56669598358253%"></i><i class="bar k1" style="left:0%;width:57.56669598358253%"></i></div><span>−98.18</span></div></div></div><div class="barrow"><div class="bname">其他经营</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:57.56669598358253%"></i><i class="bar k1" style="left:51.55086484901788%;width:6.01583113456465%"></i></div><span>−10.26</span></div></div></div><div class="barrow"><div class="bname">投资等</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:57.56669598358253%"></i><i class="bar k0" style="left:57.56669598358253%;width:42.43330401641747%"></i></div><span>72.37</span></div></div></div><div class="barrow"><div class="bname">利息及融资</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:57.56669598358253%"></i><i class="bar k0" style="left:57.56669598358253%;width:0.02931691586044849%"></i></div><span>0.05</span></div></div></div><div class="barrow"><div class="bname">联营合营</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:57.56669598358253%"></i><i class="bar k1" style="left:37.79536792729405%;width:19.771328056288475%"></i></div><span>−33.72</span></div></div></div><div class="barrow"><div class="bname">税及少数</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:57.56669598358253%"></i><i class="bar k0" style="left:57.56669598358253%;width:5.957197302843738%"></i></div><span>10.16</span></div></div></div><figcaption>前四项合计使经营利润减少 44.07 亿。投资收益等项目令归母利润仍同比增加 4.79 亿。<br><small>第三季合并利润表同比变动。费用增加对利润产生负贡献。</small></figcaption></figure>
+
+
+<div class="scroll prose" tabindex="0"><table>
+<thead>
+<tr>
+<th>2026Q3 对 2025Q3</th>
+<th align="right">变动额</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-col="2026Q3 对 2025Q3">毛利</td>
+<td data-col="变动额" align="right">+71.13</td>
+<td data-col="解释">增值贡献最多</td>
+</tr>
+<tr>
+<td data-col="2026Q3 对 2025Q3">销售与市场费用</td>
+<td data-col="变动额" align="right">−6.76</td>
+<td data-col="解释">包括 AI 产品推广</td>
+</tr>
+<tr>
+<td data-col="2026Q3 对 2025Q3">一般及行政费用</td>
+<td data-col="变动额" align="right">−98.18</td>
+<td data-col="解释">研发已在其中，同比增加 95.40 亿，不能重扣</td>
+</tr>
+<tr>
+<td data-col="2026Q3 对 2025Q3">其他经营净收益</td>
+<td data-col="变动额" align="right">−10.26</td>
+<td data-col="解释">从收益转为损失</td>
+</tr>
+<tr>
+<td data-col="2026Q3 对 2025Q3"><strong>经营利润</strong></td>
+<td data-col="变动额" align="right"><strong>−44.07</strong></td>
+<td data-col="解释">635.54 → 591.47</td>
+</tr>
+<tr>
+<td data-col="2026Q3 对 2025Q3">投资及其他净收益</td>
+<td data-col="变动额" align="right">+72.37</td>
+<td data-col="解释">本期 100.57 亿，不按软件倍数资本化</td>
+</tr>
+<tr>
+<td data-col="2026Q3 对 2025Q3">利息收入及财务成本合计影响</td>
+<td data-col="变动额" align="right">+0.05</td>
+<td data-col="解释">−2.64 与 +2.69</td>
+</tr>
+<tr>
+<td data-col="2026Q3 对 2025Q3">联营合营损益</td>
+<td data-col="变动额" align="right">−33.72</td>
+<td data-col="解释">78.54 → 44.82</td>
+</tr>
+<tr>
+<td data-col="2026Q3 对 2025Q3">所得税及少数股东损益影响</td>
+<td data-col="变动额" align="right">+10.16</td>
+<td data-col="解释">税费少 7.33 亿，少数股东分走的利润少 2.83 亿</td>
+</tr>
+<tr>
+<td data-col="2026Q3 对 2025Q3"><strong>归母净利润</strong></td>
+<td data-col="变动额" align="right"><strong>+4.79</strong></td>
+<td data-col="解释">631.33 → 636.12</td>
+</tr>
+</tbody></table></div>
+<p>收入同比增 7.5%，经营利润降 6.9%，归母仍增 0.8%。若只看归母，会高估经营稳定性。调整归母指公司按非国际财务报告准则（Non-IFRS）披露的归母利润，从 705.51 亿降至 665.19 亿。第三季由报表归母 636.12 亿开始，依次调整股权激励 +78.34、投资 −87.80、并购无形资产摊销 +31.23、减值 +9.09、公益 +4.29、其他 +2.21、税项 −8.29。归母调整包含联营等，口径不同于集团员工费用。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">第 5、14、18、28–29 页</a></p>
+<p><strong>归母微增并不代表卖股收现。</strong> 三季报附注 4 显示，计入损益的公允价值变动从亏损 52.34 亿变为收益 72.16 亿，单项同比增加 124.50 亿。联营投资从减值转回 48 亿到计提 8.65 亿，抵消 56.65 亿。估值变化与实际处置现金要分开。</p>
+<p><strong>新 AI 业务的代价。</strong> 2026 年前三季剔除新 AI 产品后的调整经营利润约 844、861、833 亿，逐季减去当季整体调整经营利润，差约 87.73、104.64、152.27 亿。第三季其余业务同比仍增约 8%。差额代表这些产品的经营净拖累，涵盖收入、成本及费用。它既不等于全集团 AI 花费，也不等于算力预付。Q1 列出 QClaw，Q2、Q3 列出小微，产品集合有变化。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300334.pdf">Q1 定义</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200296.pdf">Q2 定义</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">Q3 定义</a></p>
+<p><strong>每 100 元收入去了哪里？</strong> 本季营业成本 44.10 元，研发 15.61 元，其他一般行政约 5.65 元，销售 5.86 元，其他经营净损失 0.26 元，留下 28.53 元经营利润。换到现金表，每百元收入只有约 1.28 元经营现金流，扣完现金采购、内容与租赁后约为负 33.33 元。两张表确认时点不同。</p>
+</div></details><details class="fold"><summary>资产负债表　·　供应商信用、折旧、应收与融资</summary><div class="more"><h3>现金风险会从哪里冒出来？</h3>
+<ul>
+<li><strong>预付款与供应商授信。</strong> 2025 年末至 2026Q3，流动和非流动预付、按金及其他资产合计从 1,358.10 增至 3,233.70 亿，应付账款从 1,211.27 增至 1,991.76 亿。两者都混有其他项目，余额不能直接等同现金流。中报把非流动资产内购置资本资产、服务及计算机组件预付款从 140.55 列至 811.16 亿。同期已签其他资本资产购买承诺从 33.54 增至 743.26 亿。不能将承诺、余额和现金付款相加。若 780.49 亿新增应付有一半先结清，其他不变会多消耗约 390 亿现金。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500556.pdf">中报预付款、应付与承诺附注</a></li>
+<li><strong>现金支出还会进利润表。</strong> 本季技术基础设施运营成本（不含折旧，使用 2026Q3 比较栏）从 86.23 增至 199.91 亿，折旧从 88.08 增至 137.01 亿。前者增量 113.68 亿已超过整个集团新增毛利。它跨营业成本与费用，和研发存在交集，不能再扣。开发费用没有重大资本化。固定资产净值较年末多 925.95 亿，在建工程多 133.33 亿。核算设备寿命与利用率，比只问购卡量更重要。</li>
+<li><strong>应收不是首要问题。</strong> 应收约 500.62 亿，较年末只多 1.32 亿，超过 90 天部分从 34.96 升至 48.62 亿。集团流动递延收入从 1,103.09 到 1,294.00 亿，包含不同产品的预收。滚动合并净利 2,415.97 亿减经营现金 2,231.88 亿，除以期初期末平均资产为 0.83%。这个简化应计指标掩盖了最近两季的骤变，不能替代预付审查。</li>
+<li><strong>融资能力和回报率分开看。</strong> 9 月末现金与定存等 5,257.27 亿，借款及票据 5,394.29 亿。受限资金 84.06 亿未另行加入。资产负债表长短定存合计 2,571.59 亿，比公司定存等少 368.51 亿。若只认定存，净债升到 505.53 亿，折现值约少 4.73 港元。公司定存等含高流动性资金产品，不能把资产负债表的全部投资再当现金。流动借款 887.22 亿、流动票据为零，现金等价物 2,317.17 亿能覆盖约 2.6 倍。6 月末一年至两年长期借款与票据分别 191.55、170.12 亿，9 月末同到期桶未取得。Q3 经营利润约为利息相关费用 36.72 亿的 16.1 倍，压力先体现为回购和投入回报受限。</li>
+<li><strong>降息测试。</strong> Q3 利息收入 39.92 亿约为税前利润 5.4%。若 5,257.27 亿全额、全年按低 150 基点重定价，税后单边影响约负 65.45 亿或每股负 0.72 元。若全部债务同步重定价，理论上节省税后 67.16 亿。实际利率和期限错配，不能认为完全对消。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">第 12、17、20–21、28、37–43 页</a></li>
+</ul>
+<p><strong>供应商风险。</strong> 2025 年前五大客户占收入约 6.5%，最大客户 3.4%。前五供应商占采购 18.8%，最大为 4.4%。集团层面分散不能排除高端算力对单一架构、先进制程或出口许可的依赖。若只能换用性能较低的方案，真正要比每个有效任务需要的电、设备与适配工时。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901231.pdf">年报主要客户与供应商</a></p>
+</div></details></section><section id="business"><div class="kicker">02　/　商业化</div><h2>AI 究竟能给腾讯多赚多少钱？</h2><p class="lead">最值得看的是客户多付了多少钱，腾讯又为这些收入多花了多少。广告有成熟的付费场景，办公软件有可核价的订单，独立云业务的盈利仍难核实。</p><figure class="graphic g3"><div class="ghead"><h4>谁贡献收入，谁贡献毛利？</h4><small>26Q3 同比增加 · 亿元</small></div><div class="legend"><span><i class="k0"></i>新增收入</span><span><i class="k1"></i>新增毛利</span></div><div class="barrow"><div class="bname">增值服务</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:19.500946073793756%"></i><i class="bar k0" style="left:19.500946073793756%;width:29.162724692526027%"></i></div><span>24.66</span></div><div class="barline"><div class="track"><i class="zero" style="left:19.500946073793756%"></i><i class="bar k1" style="left:19.500946073793756%;width:51.96310312204352%"></i></div><span>43.94</span></div></div></div><div class="barrow"><div class="bname">营销服务</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:19.500946073793756%"></i><i class="bar k0" style="left:19.500946073793756%;width:80.49905392620623%"></i></div><span>68.07</span></div><div class="barline"><div class="track"><i class="zero" style="left:19.500946073793756%"></i><i class="bar k1" style="left:19.500946073793756%;width:23.971144749290453%"></i></div><span>20.27</span></div></div></div><div class="barrow"><div class="bname">金融与企业</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:19.500946073793756%"></i><i class="bar k0" style="left:19.500946073793756%;width:64.81788079470199%"></i></div><span>54.81</span></div><div class="barline"><div class="track"><i class="zero" style="left:19.500946073793756%"></i><i class="bar k1" style="left:19.500946073793756%;width:27.684484389782412%"></i></div><span>23.41</span></div></div></div><div class="barrow"><div class="bname">其他</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:19.500946073793756%"></i><i class="bar k0" style="left:16.10690633869442%;width:3.394039735099337%"></i></div><span>−2.87</span></div><div class="barline"><div class="track"><i class="zero" style="left:19.500946073793756%"></i><i class="bar k1" style="left:0%;width:19.500946073793756%"></i></div><span>−16.49</span></div></div></div><figcaption>广告拿到最大收入增量，增值服务留下最多新增毛利。产品组合或渠道费均能改变分成，下一步看费用是否把收益吃掉。<br><small>三季报第 6–7 页。每个分部的本季金额减去上年同季金额。</small></figcaption></figure><h3>广告能多带来多少毛利？</h3><p>营销服务收入从 362.42 亿增至 430.49 亿，毛利从 205.51 亿升至 225.78 亿。每增加 100 元收入，腾讯多留下约 <b>29.8 元毛利</b>。整体毛利率从 56.70% 降至 52.45%。公司同时提及 AI 运营成本和短剧内容投入，未分别披露金额。</p><div class="scroll digits" tabindex="0"><table ><thead><tr><th>若没有本轮 AI 升级</th><th>推算毛利</th><th>实际超出部分</th></tr></thead><tbody><tr><td>广告毛利自然增长 0%</td><td>205.51 亿</td><td>+20.27 亿</td></tr><tr class="em"><td>自然增长 5%</td><td>215.79 亿</td><td>+9.99 亿</td></tr><tr><td>自然增长 10%</td><td>226.06 亿</td><td>−0.28 亿</td></tr><tr><td>自然增长 15%</td><td>236.34 亿</td><td>−10.56 亿</td></tr></tbody></table></div><p class="fine">测算用上年同期营销毛利乘以假设的自然增长率加一。分界点约为 9.86%。自然增速无法直接观察，表中差额也会受到内容结构、宏观预算和广告库存等因素影响。</p><h3>WorkBuddy 已经卖出去了，续费能留下多少？</h3><p>2026 年 12 月 7 日，北京农业职业学院公布一笔采购。半年期 100 个 WorkBuddy 账号，要求对接企业微信，成交金额 116,424 元。折合每个账号每月 <b>194.04 元</b>。学校支付给渠道商，腾讯收到的净价、实际使用频率及下一期续费均未披露。此前另有同名采购公告，这里只用第二次结果。</p><p>另一个样本是山东师范大学。该校本地部署开源模型，搭建自己的智能体平台。客户有自建选项。应用要能替客户持续省钱或增加收入，才有理由在试用结束后维持原来的席位。</p><div class="src">依据　<a rel="noopener noreferrer" target="_blank" href="https://www.bvca.edu.cn/info/1023/25601.htm">采购方成交公告</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www.bvca.edu.cn/info/1023/24191.htm">此前同名公告</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www.qlshx.sdnu.edu.cn/info/10435/240484.htm">学校自建案例</a></div><div class="insight "><b>把三条收入线区分开</b><p>腾讯披露三季度云服务收入增长 35%，WorkBuddy 已在推动云服务增长。管理层按最近七天收入推算，WorkBuddy 年化收入超过 5 亿美元。这个数既不能代表全年实收，也不能与包含它的云收入相加。微信智能体保住的广告收入，还要扣掉替代原有订单的部分。</p></div><h3>新 AI 产品对当季经营利润的影响仍在扩大</h3><div class="scroll digits" tabindex="0"><table ><thead><tr><th>调整经营利润｜亿元</th><th>2026 Q1</th><th>2026 Q2</th><th>2026 Q3</th></tr></thead><tbody><tr><td>剔除新 AI 产品后，约</td><td>844</td><td>861</td><td>833</td></tr><tr><td>计入新 AI 产品后</td><td>756.27</td><td>756.36</td><td>680.73</td></tr><tr class="em"><td>两者差额，约</td><td>87.73</td><td>104.64</td><td>152.27</td></tr></tbody></table></div><p class="fine">非国际财务报告准则。差额包括新产品的收入、成本和费用，未计入老业务全部 AI 收益。第一季名单含 QClaw，后二季列入小微。不能将这个差额当成整轮 AI 现金投入，或拿它直接减广告毛利。</p><div class="src">依据　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300334.pdf">一季报</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200296.pdf">二季报</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">三季报第 3、6–8 页</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-11-19/doc-inizfiwm4350764.shtml">三季度电话会整理</a></div><details class="fold"><summary>拆一笔订单　·　采购额、商家流水与腾讯净收费</summary><div class="more"><h3>从一笔客户订单看腾讯究竟收了多少钱</h3>
+<p>2026 年 8 月，人行集中采购中心公布一份 43.6 万元容器平台中标公告。产品是腾讯专有云，软件占 34 万元，另外 9.6 万元买现场实施与支持。签单供应商是华胜天成。<strong>每 100 元客户预算，约 78 元对应腾讯品牌软件，22 元对应实施。</strong> 软件折扣、渠道留存、后续用量和支付情况未披露。若把整单算成腾讯的经常性云收入，从第一步就高估了。<a rel="noopener noreferrer" target="_blank" href="https://jzcg.pbc.gov.cn/freecms/site/rmyh/ggxx/info/2026/892c3ab8b1d84eefa1813f396c5b3e4e.html?Type=jzcggg&noticeId=43d5a793-97b4-11f1-88d4-b4055dfb2cc6&noticeType=001021">采购原件 049GSH2026052</a></p>
+<p>同理，微信小店卖出 100 元商品，商家保有商品收入。腾讯可能收广告费、支付服务费或技术服务费，具体取决于商家买了哪种服务。游戏里玩家花 100 元，腾讯还要按道具使用和履约期间确认收入。研究最有用的分母是扣过分成、交付和算力成本的增量毛利，最后还要核现金。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901231.pdf">2025 年报附注 2.22</a></p>
+<h3>哪一步最难被替代？</h3>
+<p>百胜中国在年报中写到，肯德基等品牌通过自有 App 和微信小程序吸纳会员，同时接入支付宝与微信支付。2025 年其数字支付达到公司销售的 99%。<strong>这是数字化渗透率，无法据此推导微信占了多少。</strong> 顾客今天可以从微信群点餐，明天也能在品牌 App 或其他平台下单。腾讯最难复制的资源是能触达顾客的关系网络，最容易丢掉的是下一笔获客预算。<a rel="noopener noreferrer" target="_blank" href="https://ir.yumchina.com/system/files-encrypted/nasdaq_kms/assets/2026/04/08/23-23-42/E101.pdf">百胜中国 2025 年报，数字生态与会员章节</a></p>
+<div class="scroll prose" tabindex="0"><table>
+<thead>
+<tr>
+<th>同一次消费</th>
+<th>谁掌握选择</th>
+<th>腾讯怎么确认收入</th>
+<th>如何绕开</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-col="同一次消费">发现</td>
+<td data-col="谁掌握选择">商家选择预算，消费者选择内容</td>
+<td data-col="腾讯怎么确认收入">朋友圈、视频号、搜索广告按展示期或展示、点击等履约</td>
+<td data-col="如何绕开">抖音、快手、小红书，或品牌自有流量</td>
+</tr>
+<tr>
+<td data-col="同一次消费">进入商店</td>
+<td data-col="谁掌握选择">商家决定小程序或独立 App，用户授权</td>
+<td data-col="腾讯怎么确认收入">小程序交易总额不进腾讯收入，只有约定服务收费</td>
+<td data-col="如何绕开">自建 App、平台外交易</td>
+</tr>
+<tr>
+<td data-col="同一次消费">支付与复购</td>
+<td data-col="谁掌握选择">用户与商户选渠道</td>
+<td data-col="腾讯怎么确认收入">佣金依交易额或留存额与合约确认，扣银行手续费后才有贡献</td>
+<td data-col="如何绕开">支付宝、银行卡、平台钱包</td>
+</tr>
+<tr>
+<td data-col="同一次消费">扩展</td>
+<td data-col="谁掌握选择">商户 IT 或采购部门另行决定</td>
+<td data-col="腾讯怎么确认收入">腾讯云按订阅期、用量及履约确认，实施可由渠道负责</td>
+<td data-col="如何绕开">多云、私有化、自建模型</td>
+</tr>
+</tbody></table></div>
+<p>广告收入近似为可售展示数 × 填充率 × 千次实收价 ÷ 1,000。支付贡献近似为有效交易金额 × 扣通道前实收费率，再减通道、补贴及损失。若 100 元交易的净费率减少 5 个基点，每笔少留 0.05 元。这是敏感度，真实综合费率、支付总额和损失承担未核实。微信小店商品直投已有产品文档，能发生交易不保证获客成本低于抖音。<a rel="noopener noreferrer" target="_blank" href="https://file.tencentads.com/files/import/2024/10/a3aba7f67d8d4c22afc5d5c4f6cdc09a.pdf">腾讯广告产品说明</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901231.pdf">腾讯收入确认政策</a></p>
+</div></details><details class="fold"><summary>竞争格局　·　游戏、微信、广告、支付与企业服务</summary><div class="more"><h3>四个市场要分开评估</h3>
+<p><strong>一、游戏有两套优势。</strong> 国内看好友组队、战队历史、持续更新与赛事。腾讯能同时分发和运营成熟产品，玩家仍然会迁移到其他玩法。海外更像一组工作室，Supercell、Riot 等靠作品运营，微信关系链帮助有限。2026Q1 国内收入只增 6%，公司称流水为双位数增长，春节较晚影响道具确认。Q2 增 17%，Q3 增 11%，前三季合计 1,403 亿，对上年 1,261 亿增约 11.3%。这比把 Q2 的 17% 外推更可靠。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300334.pdf">一季度公告第 5 页</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200296.pdf">二季度公告</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">三季度公告</a></p>
+<p>三季度《三角洲行动》和《无畏契约》手游的日活是公司给出的运营线索。活跃玩家 × 付费率 × 每付费玩家流水决定流水，确认时间和渠道再决定报表利润。海外游戏 189 亿，按报表同比降 9%、固定汇率降 4%，涉及上年 Supercell 热度和买断制发行基数。汇率只解释部分下降。下一批游戏若靠高分成授权恢复收入，合并毛利未必跟上。</p>
+<p><strong>还有一条渠道成本解释。</strong> <a rel="noopener noreferrer" target="_blank" href="https://developer.apple.com/news/?id=dadukodv">苹果于 2026 年 3 月调整中国大陆商店规则</a>，3 月 15 日起标准应用内购佣金从 30% 降至 25%，符合小程序合作计划等条件的交易从 15% 降至 12%。每百元适用交易可少付 5 元或 3 元。适用流水和开发商分成未知，不能把减费全算给腾讯，更不能在已披露毛利上再加一次。到 2027Q2，单靠本次调整产生的同比优势基本消退。</p>
+<p><strong>另一个变现入口是订阅和小游戏。</strong> 腾讯视频与音乐靠会员和内容付费，小游戏开发者则可能通过内购或广告分成。2026Q3 增值服务日均付费订阅数从 2.65 亿降至 2.53 亿，社交网络收入同比约降 1%。这是订购关系数量，不能视为去重用户。微信使用频率提高也不能替代内容续订。自研游戏永久道具按预期用户生命周期摊销，限期道具按消耗或有效期确认，分发第三方产品还要判断总额或净额。</p>
+<p><strong>二、广告增长领先快手，与哔哩哔哩接近，利润仍取决于内容和算力。</strong> 微信合并月活同比只多约 2.5%，视频号总时长增逾 20%，广告收入增约 19%。不同指标的分母完全不同，不能用总广告除以微信月活，推断视频号单用户售价。以 1 万元广告预算、每单贡献 40 元为例，广告主需 250 笔真正新增订单才能回本。若有 30% 是原本会买的顾客，平台归因订单需约 358 笔。所谓闭环优势要在扣掉自然转化后成立。AI 代理若替消费者直接复购，微信仍收支付费，却可能少一次高价值竞价。</p>
+<p><strong>三、支付与云共用一个分部，资本需求相反。</strong> 支付网络的边际处理成本可能很低，但银行通道和商家议价限制收费。理财靠留存、贷款靠风险定价与合作安排。第三季金融科技增长主要来自消费贷和理财。居民信用转差时，费用、合作机构风险偏好、真实担保责任会一起影响收益。云要先备设备再交付，利用率不足时折旧继续发生。两项合计毛利率约 49.6%，没有独立云利润表。若云占去年同季分部收入的 20%，35% 增速贡献 7 个百分点，其余业务约增 3.0%。若云占 30%，其余业务约降 1.5%。两个假设都能解释同一份报表，不能由合计增长直接判断支付复苏。</p>
+<p><strong>四、微信的 AI 价值可能先表现为少丢一笔订单。</strong> 混元 Hy 提供底层模型，元宝是消费应用，小微尝试把用户需求接到小程序与小店，WorkBuddy 面向办公任务，CodeBuddy 面向代码，云另售模型调用及算力。用户留在微信，可能只是保住原有广告和支付，模型没有额外乘一个 AI 估值倍数。</p>
+<h3>同行给了什么反证？</h3>
+<div class="scroll prose" tabindex="0"><table>
+<thead>
+<tr>
+<th>同窗对照 · 2026Q3</th>
+<th>公布的量级</th>
+<th>支持到哪一步</th>
+<th>错误读法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-col="同窗对照 · 2026Q3">国内游戏</td>
+<td data-col="公布的量级">腾讯 +11%，行业实际销售约 925 亿、+5.11%</td>
+<td data-col="支持到哪一步">组合强于行业的线索</td>
+<td data-col="错误读法">确认收入除终端销售得出份额</td>
+</tr>
+<tr>
+<td data-col="同窗对照 · 2026Q3">网易游戏及相关增值</td>
+<td data-col="公布的量级">229 亿，−1.7%，腾讯国内与海外合计 665 亿，约 +4.6%</td>
+<td data-col="支持到哪一步">腾讯当季游戏收入增速较高，网易、米哈游仍可争夺用户时间</td>
+<td data-col="错误读法">混用相关增值收入和纯游戏</td>
+</tr>
+<tr>
+<td data-col="同窗对照 · 2026Q3">快手线上营销</td>
+<td data-col="公布的量级">179 亿，−11.1%，腾讯营销约 +19%</td>
+<td data-col="支持到哪一步">增长难完全用大盘复苏解释</td>
+<td data-col="错误读法">快手减少的钱一定给了腾讯，忽略抖音和行业结构</td>
+</tr>
+<tr>
+<td data-col="同窗对照 · 2026Q3">另外两家广告平台</td>
+<td data-col="公布的量级"><a rel="noopener noreferrer" target="_blank" href="https://www.sec.gov/Archives/edgar/data/1723690/000119312526476698/d115891dex991.htm">哔哩哔哩</a>广告 30.9 亿，+20%。<a rel="noopener noreferrer" target="_blank" href="https://ir.baidu.com/news-releases/news-release-details/baidu-announces-third-quarter-2026-results">百度一般业务</a>在线营销 119 亿，−22%</td>
+<td data-col="支持到哪一步">内容平台也能取得接近腾讯的增长，搜索承压</td>
+<td data-col="错误读法">把平台分化都归因于微信独有的技术</td>
+</tr>
+<tr>
+<td data-col="同窗对照 · 2026Q3">阿里 AI 云与算力服务</td>
+<td data-col="公布的量级">609.73 亿，+53%，外部客户 +64%</td>
+<td data-col="支持到哪一步">需求真实且强敌也在扩张</td>
+<td data-col="错误读法">外部增速直接对腾讯云 +35%，忽略阿里并入平头哥</td>
+</tr>
+<tr>
+<td data-col="同窗对照 · 2026Q3">微信之外的交易入口</td>
+<td data-col="公布的量级">百胜已有自有 App、微信和支付宝</td>
+<td data-col="支持到哪一步">会员与交易入口可以并存</td>
+<td data-col="错误读法">一旦接入微信，所有预算都会留在微信</td>
+</tr>
+</tbody></table></div>
+<p>来源　<a rel="noopener noreferrer" target="_blank" href="https://www.cnfin.com/gs-lb/detail/20261020/4483870_1.html">游戏产业数据转述</a> · <a rel="noopener noreferrer" target="_blank" href="https://ir.netease.com/static-files/c515b14b-1c1f-4432-87bf-6249390f6ff6">网易</a> · <a rel="noopener noreferrer" target="_blank" href="https://ir.kuaishou.com/news-releases/news-release-details/kuaishou-technology-announces-third-quarter-2026-unaudited">快手</a> · <a rel="noopener noreferrer" target="_blank" href="https://data.alibabagroup.com/ecms-files/1532295521/e676aff4-e76d-489b-960a-47b9cf36485d/Alibaba%20Group%20Announces%20September%20Quarter%202026%20Results%20and%20Interim%20Results%20for%20the%20Six%20Months%20Ended%20September%2030%2C%202026.pdf">阿里巴巴</a> · <a rel="noopener noreferrer" target="_blank" href="https://ir.yumchina.com/system/files-encrypted/nasdaq_kms/assets/2026/04/08/23-23-42/E101.pdf">百胜中国</a>。私营同行无统一可复算分母，未编制份额或分位数。若押注单一种类的云收入扩张，腾讯的游戏与支付会稀释暴露。若想分散持有港股，宽基本身已含腾讯。单独研究它的理由在于联合验证游戏毛利、商家复购和资本再投入。</p>
+</div></details><details class="fold"><summary>商业化算例　·　牌价、赠送席位与真实付费</summary><div class="more"><h3>用两份采购报价检验 WorkBuddy</h3>
+<ul>
+<li>腾讯云 12 月 7 日企业计费页显示，旗舰版 198 元／人／月或 2,376 元／人／年，含每月 2,000 积分。个人版有免费层和 99、199、999 元月付层，连续订阅更低。积分、缓存和模型的消耗比例不同，不能直接换算成每个 token 的净价。<a rel="noopener noreferrer" target="_blank" href="https://cloud.tencent.com.cn/document/product/1831/134333">企业计费</a> · <a rel="noopener noreferrer" target="_blank" href="https://www.workbuddy.cn/docs/workbuddy/Pricing">个人版定价</a></li>
+<li>项目 PUR261101944 的候选公示转载显示，36 席报价 85,536 元，除以 36 恰为 2,376 元。另一篇报道披露广州南方学院 70,800 元订单，由经销商供货，30 席另赠 10 席，每可用席 1,770 元。两个样本均未核到验收和回款，合同期与服务包不一定一致，不能合并估平均售价。<a rel="noopener noreferrer" target="_blank" href="https://www.arrbid.com/biddetail/2026-1697FA90D9CA416580A8F7D141FA9C5E.html">36 席公示转载</a> · <a rel="noopener noreferrer" target="_blank" href="https://finance.sina.com.cn/roll/2026-11-17/doc-inizacmv1611313.shtml">学院采购报道</a></li>
+<li><strong>规模测试。</strong> 每 100 万个全年净付费席位，按企业牌价约有 23.76 亿年收入。即便假设增量贡献率 50%，每年也只贡献 11.88 亿。若想补每年 100 亿元经营缺口，需要约 842 万净付费席位。若办公自动化让 100 个付费席位缩至 80 个，每个留存席位需多收 25% 才能保住原收入。公司在三季报发布时称 WorkBuddy 日活过千万，日耗超 100 万亿 token，免费与付费构成、折扣和推理成本均未知。另据<a rel="noopener noreferrer" target="_blank" href="https://www.thepaper.cn/newsDetail_forward_34505428">澎湃新闻对 11 月 18 日业绩会的报道</a>，管理层称最近七天的收入折算成年超过 5 亿美元。按 6.7 假设汇率，5 亿美元折合约 33.5 亿元的年化规模。这不是全年已收现金，也无法等同持续订阅合同。</li>
+<li><strong>把替代算进去。</strong> 新增 AI 净贡献 = 新收费毛利 + 广告或研发真正节约的成本 − 被替代的旧订阅及广告毛利 − 尚未计入的推理、销售和研发成本。若客户改用豆包、千问或自建智能体，腾讯可能只保留便宜的云端调用。限时赠送和共享积分也会降低有效单价。代码助手隐私声明 2.7.3 限制未经授权用代码训练。该条不能外推至微信聊天、全部办公文档或所有企业合同。没有把跨产品训练权作为资产。<a rel="noopener noreferrer" target="_blank" href="https://www.workbuddy.cn/privacy/">适用范围与原条款</a></li>
+</ul>
+</div></details><details class="fold"><summary>原表　·　十年财务数据与八季经营表现</summary><div class="more"><h3>过去十年，哪一段增长最值钱？</h3>
+<p>2016–2025 年收入从 1,519 亿到 7,518 亿，九个间隔复合增长 19.4%。较近的 2021–2025 年只有 7.6%。2022 年收入收缩，毛利率约 43%。随后三年，毛利率回到 56.2%，经营利润从 1,108 亿升至 2,416 亿。估值真正要检验的是这次利润率修复还能否延续。</p>
+<figure class="graphic g1"><div class="ghead"><h4>毛利增长由规模还是利润率带动？</h4><small>人民币亿元</small></div><div class="legend"><span><i class="k0"></i>全年收入</span><span><i class="k1"></i>毛利</span></div><div class="barrow"><div class="bname">2016</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:20.21081027873035%"></i></div><span>1,519</span></div><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k1" style="left:0%;width:11.240066722889836%"></i></div><span>845</span></div></div></div><div class="barrow"><div class="bname">2017</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:31.626862614164516%"></i></div><span>2,378</span></div><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k1" style="left:0%;width:15.553376981667167%"></i></div><span>1,169</span></div></div></div><div class="barrow"><div class="bname">2018</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:41.59459193419229%"></i></div><span>3,127</span></div><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k1" style="left:0%;width:18.904818786696925%"></i></div><span>1,421</span></div></div></div><div class="barrow"><div class="bname">2019</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:50.18702628211438%"></i></div><span>3,773</span></div><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k1" style="left:0%;width:22.285258976862483%"></i></div><span>1,675</span></div></div></div><div class="barrow"><div class="bname">2020</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:64.12420886286425%"></i></div><span>4,821</span></div><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k1" style="left:0%;width:29.468212183046326%"></i></div><span>2,215</span></div></div></div><div class="barrow"><div class="bname">2021</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:74.50696094263375%"></i></div><span>5,601</span></div><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k1" style="left:0%;width:32.71549923779474%"></i></div><span>2,459</span></div></div></div><div class="barrow"><div class="bname">2022</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:73.76657098086373%"></i></div><span>5,546</span></div><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k1" style="left:0%;width:31.758020447852125%"></i></div><span>2,387</span></div></div></div><div class="barrow"><div class="bname">2023</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:81.01124552054762%"></i></div><span>6,090</span></div><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k1" style="left:0%;width:38.98939297600583%"></i></div><span>2,931</span></div></div></div><div class="barrow"><div class="bname">2024</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:87.8274622688443%"></i></div><span>6,603</span></div><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k1" style="left:0%;width:46.456743188705%"></i></div><span>3,492</span></div></div></div><div class="barrow"><div class="bname">2025</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:100%"></i></div><span>7,518</span></div><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k1" style="left:0%;width:56.21336958574876%"></i></div><span>4,226</span></div></div></div><figcaption>2022 年至 2025 年，毛利增长约 77%，快于收入。历史上利润率可修复，但新一轮基础设施成本可能改变这段经验。下一步看单季增量。<br><small>历年年报财务摘要，收入与毛利均用合并数。</small></figcaption></figure>
+
+
+
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>财年</th>
+<th align="right">收入</th>
+<th align="right">毛利率</th>
+<th align="right">经营利润</th>
+<th align="right">归母</th>
+<th align="right">调整归母</th>
+<th align="right">经营现金</th>
+<th align="right">账面资本开支</th>
+<th align="right">权益结算激励</th>
+<th align="right">净现金</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2016</td>
+<td align="right">1,519.4</td>
+<td align="right">55.6%</td>
+<td align="right">—</td>
+<td align="right">410.9</td>
+<td align="right">454.2</td>
+<td align="right">655.2</td>
+<td align="right">121.0</td>
+<td align="right">43.1</td>
+<td align="right">181.4</td>
+</tr>
+<tr>
+<td>2017</td>
+<td align="right">2,377.6</td>
+<td align="right">49.2%</td>
+<td align="right">—</td>
+<td align="right">715.1</td>
+<td align="right">651.3</td>
+<td align="right">1,061.4</td>
+<td align="right">135.8</td>
+<td align="right">61.4</td>
+<td align="right">163.3</td>
+</tr>
+<tr>
+<td>2018</td>
+<td align="right">3,126.9</td>
+<td align="right">45.5%</td>
+<td align="right">—</td>
+<td align="right">787.2</td>
+<td align="right">774.7</td>
+<td align="right">1,064.4</td>
+<td align="right">239.4</td>
+<td align="right">78.7</td>
+<td align="right">-121.7</td>
+</tr>
+<tr>
+<td>2019</td>
+<td align="right">3,772.9</td>
+<td align="right">44.4%</td>
+<td align="right">965.0</td>
+<td align="right">933.1</td>
+<td align="right">943.5</td>
+<td align="right">1,485.9</td>
+<td align="right">323.7</td>
+<td align="right">101.3</td>
+<td align="right">-155.5</td>
+</tr>
+<tr>
+<td>2020</td>
+<td align="right">4,820.6</td>
+<td align="right">46.0%</td>
+<td align="right">1,262.0</td>
+<td align="right">1,598.5</td>
+<td align="right">1,227.4</td>
+<td align="right">1,941.2</td>
+<td align="right">339.6</td>
+<td align="right">126.3</td>
+<td align="right">110.6</td>
+</tr>
+<tr>
+<td>2021</td>
+<td align="right">5,601.2</td>
+<td align="right">43.9%</td>
+<td align="right">1,246.6</td>
+<td align="right">2,248.2</td>
+<td align="right">1,237.9</td>
+<td align="right">1,751.9</td>
+<td align="right">333.9</td>
+<td align="right">216.2</td>
+<td align="right">-202.4</td>
+</tr>
+<tr>
+<td>2022</td>
+<td align="right">5,545.5</td>
+<td align="right">43.1%</td>
+<td align="right">1,108.3</td>
+<td align="right">1,882.4</td>
+<td align="right">1,156.5</td>
+<td align="right">1,460.9</td>
+<td align="right">180.1</td>
+<td align="right">249.5</td>
+<td align="right">-148.3</td>
+</tr>
+<tr>
+<td>2023</td>
+<td align="right">6,090.1</td>
+<td align="right">48.1%</td>
+<td align="right">1,600.7</td>
+<td align="right">1,152.2</td>
+<td align="right">1,576.9</td>
+<td align="right">2,219.6</td>
+<td align="right">238.9</td>
+<td align="right">210.7</td>
+<td align="right">547.4</td>
+</tr>
+<tr>
+<td>2024</td>
+<td align="right">6,602.6</td>
+<td align="right">52.9%</td>
+<td align="right">2,081.0</td>
+<td align="right">1,940.7</td>
+<td align="right">2,227.0</td>
+<td align="right">2,585.2</td>
+<td align="right">767.6</td>
+<td align="right">207.0</td>
+<td align="right">768.0</td>
+</tr>
+<tr>
+<td>2025</td>
+<td align="right">7,517.7</td>
+<td align="right">56.2%</td>
+<td align="right">2,415.6</td>
+<td align="right">2,248.4</td>
+<td align="right">2,596.3</td>
+<td align="right">3,030.5</td>
+<td align="right">792.0</td>
+<td align="right">256.6</td>
+<td align="right">1,071.5</td>
+</tr>
+</tbody></table></div>
+<p>年报原表　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0410/ltn201704101125.pdf">2016</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0410/ltn20180410929.pdf">2017</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0401/ltn201904012133.pdf">2018</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0402/2020040201883.pdf">2019</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0408/2021040802045.pdf">2020</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0407/2022040701694.pdf">2021</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0406/2023040601848.pdf">2022</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0408/2024040801822.pdf">2023</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf">2024</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901231.pdf">2025</a>。年度业绩公告　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0322/ltn20170322334.pdf">2016</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0321/ltn20180321452.pdf">2017</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0321/ltn20190321255.pdf">2018</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0318/2020031800856.pdf">2019</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0324/2021032400488.pdf">2020</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0323/2022032300430.pdf">2021</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0322/2023032200281.pdf">2022</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0320/2024032000508.pdf">2023</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0319/2025031900336.pdf">2024</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800388.pdf">2025</a>。</p>
+<p>2019–22 年经营利润用 2023 年报重列值，剥离投资损益。2016–18 年经营利润保留空项，避免把含投资的旧列报与新口径直接相连。经营现金按各年首次公布，2019 年开始把付息放入融资活动，2018 年 1,064.43 亿元在下一年重列为 1,109.36 亿元。2019 年起租赁准则也有变化。净现金按当期公司定义。2021、2022 年的归母利润包含投资波动，不能直接作为经营基准。</p>
+<h3>哪个季度开始失速？</h3>
+<figure class="graphic g2"><div class="ghead"><h4>每季比去年多卖多少？</h4><small>同比增加 · 亿元</small></div><div class="legend"><span><i class="k0"></i>新增收入</span></div><div class="barrow"><div class="bname">24Q4</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:67.18336189437608%"></i></div><span>172.50</span></div></div></div><div class="barrow"><div class="bname">25Q1</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:79.92288518460819%"></i></div><span>205.21</span></div></div></div><div class="barrow"><div class="bname">25Q2</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:91.08505997818975%"></i></div><span>233.87</span></div></div></div><div class="barrow"><div class="bname">25Q3</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:100%"></i></div><span>256.76</span></div></div></div><div class="barrow"><div class="bname">25Q4</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:85.39102663966351%"></i></div><span>219.25</span></div></div></div><div class="barrow"><div class="bname">26Q1</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:64.01308615049074%"></i></div><span>164.36</span></div></div></div><div class="barrow"><div class="bname">26Q2</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:78.98816014955601%"></i></div><span>202.81</span></div></div></div><div class="barrow"><div class="bname">26Q3</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:56.34444617541673%"></i></div><span>144.67</span></div></div></div><figcaption>第三季新增收入回落至约 145 亿元。上一年同期的海外游戏高基数会扭曲增速，下一张图拆出各分部留下的毛利。<br><small>各季公告第 1 页，当期收入减上年同季收入。</small></figcaption></figure>
+
+
+
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>季度</th>
+<th align="right">收入</th>
+<th align="right">同比</th>
+<th align="right">同比新增</th>
+<th align="right">毛利</th>
+<th align="right">经营利润</th>
+<th align="right">经营率</th>
+<th align="right">归母</th>
+<th align="right">调整归母</th>
+<th align="right">稀释 EPS¹</th>
+<th align="right">研发</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>24Q4</td>
+<td align="right">1,724.46</td>
+<td align="right">11.1%</td>
+<td align="right">172.50</td>
+<td align="right">906.53</td>
+<td align="right">514.78</td>
+<td align="right">29.9%</td>
+<td align="right">513.24</td>
+<td align="right">553.12</td>
+<td align="right">5.485</td>
+<td align="right">198.41</td>
+</tr>
+<tr>
+<td>25Q1</td>
+<td align="right">1,800.22</td>
+<td align="right">12.9%</td>
+<td align="right">205.21</td>
+<td align="right">1,004.93</td>
+<td align="right">575.66</td>
+<td align="right">32.0%</td>
+<td align="right">478.21</td>
+<td align="right">613.29</td>
+<td align="right">5.129</td>
+<td align="right">189.10</td>
+</tr>
+<tr>
+<td>25Q2</td>
+<td align="right">1,845.04</td>
+<td align="right">14.5%</td>
+<td align="right">233.87</td>
+<td align="right">1,050.13</td>
+<td align="right">601.04</td>
+<td align="right">32.6%</td>
+<td align="right">556.28</td>
+<td align="right">630.52</td>
+<td align="right">5.996</td>
+<td align="right">202.51</td>
+</tr>
+<tr>
+<td>25Q3</td>
+<td align="right">1,928.69</td>
+<td align="right">15.4%</td>
+<td align="right">256.76</td>
+<td align="right">1,087.98</td>
+<td align="right">635.54</td>
+<td align="right">33.0%</td>
+<td align="right">631.33</td>
+<td align="right">705.51</td>
+<td align="right">6.779</td>
+<td align="right">228.22</td>
+</tr>
+<tr>
+<td>25Q4</td>
+<td align="right">1,943.71</td>
+<td align="right">12.7%</td>
+<td align="right">219.25</td>
+<td align="right">1,082.89</td>
+<td align="right">603.38</td>
+<td align="right">31.0%</td>
+<td align="right">582.60</td>
+<td align="right">646.94</td>
+<td align="right">6.276</td>
+<td align="right">237.64</td>
+</tr>
+<tr>
+<td>26Q1</td>
+<td align="right">1,964.58</td>
+<td align="right">9.1%</td>
+<td align="right">164.36</td>
+<td align="right">1,112.65</td>
+<td align="right">673.75</td>
+<td align="right">34.3%</td>
+<td align="right">580.93</td>
+<td align="right">679.05</td>
+<td align="right">6.302</td>
+<td align="right">225.42</td>
+</tr>
+<tr>
+<td>26Q2</td>
+<td align="right">2,047.85</td>
+<td align="right">11.0%</td>
+<td align="right">202.81</td>
+<td align="right">1,184.33</td>
+<td align="right">672.76</td>
+<td align="right">32.9%</td>
+<td align="right">560.22</td>
+<td align="right">684.15</td>
+<td align="right">6.104</td>
+<td align="right">272.78</td>
+</tr>
+<tr>
+<td>26Q3</td>
+<td align="right">2,073.36</td>
+<td align="right">7.5%</td>
+<td align="right">144.67</td>
+<td align="right">1,159.11</td>
+<td align="right">591.47</td>
+<td align="right">28.5%</td>
+<td align="right">636.12</td>
+<td align="right">665.19</td>
+<td align="right">6.947</td>
+<td align="right">323.62</td>
+</tr>
+</tbody></table></div>
+<p>¹ 人民币元／股，按各期披露。2024Q4、2025Q4 研发与经营现金由全年减九个月，基期见<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1113/2024111300327.pdf">2024 三季报</a>。2026 年前三季收入 6,085.79 亿，同比增 9.2%，经营利润 1,937.98 亿，增 6.9%。第三季经营利润同比降 6.9%，全年累计掩盖了单季方向的变化。</p>
+</div></details><details class="fold"><summary>原表　·　游戏、社交、广告和金融企业服务</summary><div class="more"><h3>六条收入线与四个毛利分部</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>季度</th>
+<th align="right">国内游戏*</th>
+<th align="right">海外游戏*</th>
+<th align="right">社交等*</th>
+<th align="right">营销</th>
+<th align="right">金融科技与企业</th>
+<th align="right">其他</th>
+<th align="right">微信月活／亿</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>24Q4</td>
+<td align="right">332.0</td>
+<td align="right">160.0</td>
+<td align="right">298.22</td>
+<td align="right">350.04</td>
+<td align="right">561.25</td>
+<td align="right">22.95</td>
+<td align="right">13.85</td>
+</tr>
+<tr>
+<td>25Q1</td>
+<td align="right">429.0</td>
+<td align="right">166.0</td>
+<td align="right">326.33</td>
+<td align="right">318.53</td>
+<td align="right">549.07</td>
+<td align="right">11.29</td>
+<td align="right">14.02</td>
+</tr>
+<tr>
+<td>25Q2</td>
+<td align="right">404.0</td>
+<td align="right">188.0</td>
+<td align="right">321.68</td>
+<td align="right">357.62</td>
+<td align="right">555.36</td>
+<td align="right">18.38</td>
+<td align="right">14.11</td>
+</tr>
+<tr>
+<td>25Q3</td>
+<td align="right">428.0</td>
+<td align="right">208.0</td>
+<td align="right">322.60</td>
+<td align="right">362.42</td>
+<td align="right">581.74</td>
+<td align="right">25.93</td>
+<td align="right">14.14</td>
+</tr>
+<tr>
+<td>25Q4</td>
+<td align="right">382.0</td>
+<td align="right">211.0</td>
+<td align="right">306.20</td>
+<td align="right">411.16</td>
+<td align="right">608.18</td>
+<td align="right">25.17</td>
+<td align="right">14.18</td>
+</tr>
+<tr>
+<td>26Q1</td>
+<td align="right">454.0</td>
+<td align="right">188.0</td>
+<td align="right">319.10</td>
+<td align="right">381.71</td>
+<td align="right">598.85</td>
+<td align="right">22.92</td>
+<td align="right">14.32</td>
+</tr>
+<tr>
+<td>26Q2</td>
+<td align="right">473.0</td>
+<td align="right">186.0</td>
+<td align="right">325.14</td>
+<td align="right">435.65</td>
+<td align="right">602.86</td>
+<td align="right">25.20</td>
+<td align="right">14.39</td>
+</tr>
+<tr>
+<td>26Q3</td>
+<td align="right">476.0</td>
+<td align="right">189.0</td>
+<td align="right">318.26</td>
+<td align="right">430.49</td>
+<td align="right">636.55</td>
+<td align="right">23.06</td>
+<td align="right">14.49</td>
+</tr>
+</tbody></table></div>
+<p>*两项游戏采用管理层披露的十亿元一位小数。社交等由增值服务减去两项游戏得到，保留取整差，包含社交网络等服务。微信月活为微信与 WeChat 合并账户。视频号和小程序横跨广告、游戏和支付，不能在六条线之外再加一次。</p>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>季度</th>
+<th align="right">增值毛利</th>
+<th align="right">毛利率</th>
+<th align="right">营销毛利</th>
+<th align="right">毛利率</th>
+<th align="right">金融与企业毛利</th>
+<th align="right">毛利率</th>
+<th align="right">其他毛利</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>24Q4</td>
+<td align="right">441.57</td>
+<td align="right">55.9%</td>
+<td align="right">201.97</td>
+<td align="right">57.7%</td>
+<td align="right">264.60</td>
+<td align="right">47.1%</td>
+<td align="right">-1.61</td>
+</tr>
+<tr>
+<td>25Q1</td>
+<td align="right">549.11</td>
+<td align="right">59.6%</td>
+<td align="right">176.94</td>
+<td align="right">55.5%</td>
+<td align="right">275.97</td>
+<td align="right">50.3%</td>
+<td align="right">2.91</td>
+</tr>
+<tr>
+<td>25Q2</td>
+<td align="right">552.23</td>
+<td align="right">60.4%</td>
+<td align="right">205.85</td>
+<td align="right">57.6%</td>
+<td align="right">289.52</td>
+<td align="right">52.1%</td>
+<td align="right">2.53</td>
+</tr>
+<tr>
+<td>25Q3</td>
+<td align="right">586.23</td>
+<td align="right">61.2%</td>
+<td align="right">205.51</td>
+<td align="right">56.7%</td>
+<td align="right">292.10</td>
+<td align="right">50.2%</td>
+<td align="right">4.14</td>
+</tr>
+<tr>
+<td>25Q4</td>
+<td align="right">535.39</td>
+<td align="right">59.5%</td>
+<td align="right">245.59</td>
+<td align="right">59.7%</td>
+<td align="right">308.57</td>
+<td align="right">50.7%</td>
+<td align="right">-6.66</td>
+</tr>
+<tr>
+<td>26Q1</td>
+<td align="right">601.27</td>
+<td align="right">62.6%</td>
+<td align="right">209.90</td>
+<td align="right">55.0%</td>
+<td align="right">311.76</td>
+<td align="right">52.1%</td>
+<td align="right">-10.28</td>
+</tr>
+<tr>
+<td>26Q2</td>
+<td align="right">629.26</td>
+<td align="right">63.9%</td>
+<td align="right">249.69</td>
+<td align="right">57.3%</td>
+<td align="right">314.22</td>
+<td align="right">52.1%</td>
+<td align="right">-8.84</td>
+</tr>
+<tr>
+<td>26Q3</td>
+<td align="right">630.17</td>
+<td align="right">64.1%</td>
+<td align="right">225.78</td>
+<td align="right">52.4%</td>
+<td align="right">315.51</td>
+<td align="right">49.6%</td>
+<td align="right">-12.35</td>
+</tr>
+</tbody></table></div>
+<p><strong>2026Q3 同比拆解</strong>　集团多收 144.67 亿，新增毛利 71.13 亿。增值服务收入多 24.66 亿，营业成本反而少 19.28 亿，毛利增 43.94 亿，贡献 61.8%。营销多收 68.07 亿，成本多 47.80 亿，毛利增 20.27 亿。金融科技与企业服务贡献 23.41 亿，其他业务抵消 16.49 亿。四项加总等于 71.13 亿。</p>
+<p><strong>为何收入和利润的主角不同？</strong> 去年同期每 100 元营销收入留下约 56.70 元毛利，本季约 52.45 元。若毛利率保持去年水平，本季营销毛利会多约 18.3 亿。单看 18.8% 收入增长会错过这笔损耗。分部营业成本中的折旧同比增加 7.35 亿，摊销反而少 6.48 亿，所以成本增加的大头仍在两者之外。公司提到 AI 运营和短剧内容成本，未披露二者各占多少。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">三季报第 7、26–28 页</a></p>
+<p>另一边，增值服务毛利增量超过收入增量，主要受高毛利自研游戏占比影响。这个比率无法永久外推。其他业务包括影剧制作发行、版权及商品等，不能把 12.35 亿毛亏损整笔指认为 AI 亏损。</p>
+</div></details></section><section id="device"><div class="kicker">03　/　算力回本</div><h2>955 亿元投下去，要收回多少钱？</h2><p class="lead">前三季实付资本开支从上年同期的 659 亿增至 1,614 亿。用多付的 955 亿模拟一批设备，判断这类投入要赚多少钱才划算。集团没有披露这笔增量有多少专用于 AI。</p><div class="scroll digits" tabindex="0"><table ><thead><tr><th>设备有效期</th><th>年回报 10%</th><th>年回报 15%</th><th>首年仅达一半¹</th></tr></thead><tbody><tr><td>3 年</td><td>384.0</td><td>418.3</td><td>469.9</td></tr><tr class="em"><td>4 年</td><td>301.3</td><td>334.5</td><td>351.7</td></tr><tr><td>5 年</td><td>251.9</td><td>284.9</td><td>286.3</td></tr><tr><td>6 年</td><td>219.3</td><td>252.3</td><td>244.8</td></tr></tbody></table></div><p class="fine">单位为每年新增税后净现金，亿元。期初付清，年末收款，残值为零。¹ 最后一列按 10% 年回报计算，首年贡献为常态的一半，列出之后每年的门槛。有效寿命是研究假设。</p><p>按四年、10% 回报估算，如果广告提升与内部节约每年贡献 100 亿现金，剩下约 201 亿需要外部业务贡献。每 100 元外部收入能留下 25 元税后现金，就需要约 <b>805 亿</b>年增收入。若只能留下 15 元，门槛就升至 <b>1,342 亿</b>。</p><div class="lab interactive" id="equipment"><div class="labhead"><span>试算 01　/　设备</span><button data-do="equipReset">还原参数</button></div><div class="presets"><button type="button" data-do="fast">三年替换，首年减半</button><button type="button" data-do="thin">贡献率降至 15%</button><button type="button" data-do="long">使用六年</button></div><div class="controls"><label for="amt"><span>设备投入</span><output id="v-amt">955 亿</output><input type="range" data-u=" 亿" id="amt" min="100" max="2500" step="5" value="955"></label><label for="life"><span>有效寿命</span><output id="v-life">4 年</output><input type="range" data-u=" 年" id="life" min="2" max="7" step="1" value="4"></label><label for="cost"><span>要求年回报</span><output id="v-cost">10%</output><input type="range" data-u="%" id="cost" min="5" max="25" step="1" value="10"></label><label for="util"><span>首年达到常态的比例</span><output id="v-util">100%</output><input type="range" data-u="%" id="util" min="0" max="100" step="5" value="100"></label><label for="saving"><span>原有业务年增净现金</span><output id="v-saving">100 亿</output><input type="range" data-u=" 亿" id="saving" min="0" max="400" step="5" value="100"></label><label for="contrib"><span>外部收入现金贡献率</span><output id="v-contrib">25%</output><input type="range" data-u="%" id="contrib" min="5" max="60" step="1" value="25"></label><label for="sales"><span>每年新增外部收入</span><output id="v-sales">800 亿</output><input type="range" data-u=" 亿" id="sales" min="0" max="2400" step="10" value="800"></label></div><div class="metrics"><div><small>常态年现金门槛</small><strong id="m-need">301.3 亿</strong></div><div><small>所需新增年收入</small><strong id="m-outside">805.1 亿</strong></div><div><small>项目净现值</small><strong id="m-npv">−4.0 亿</strong></div></div><div id="answer1" aria-live="polite" class="answer"></div><div class="fine">本算例与后面的集团测算分开。存量收益与外部收入均为相对原方案的增量。计算已扣税、用电、研发、推理及渠道等现金成本，不重复扣初始设备款。</div></div><details class="fold"><summary>公式　·　如何从一批设备算到每年收入？</summary><div class="more"><p>先将每一年的现金贡献系数除以（1 + 年回报率）的相应年数次方，再求和。系数在首年由滑块设定，其余均为 1。投入金额除以这个和，得到常态年份的现金门槛。</p><p>常态年现金 = 原有业务新增净现金 + 外部新增收入 × 现金贡献率。将各年现金折现后扣初始投资即得到净现值。净现值为负表示没有达到设定的回报要求，仍可能收回本金。</p><p><strong>一个回本算例。</strong> 假设 100 亿元设备四年直线折旧、零残值，要求全期税后回报率 10%，每年年末需产生约 31.55 亿元税后净现金。按 17% 税率和每年折旧 25 亿，约需 32.89 亿折旧前营业贡献。若每元新增收入扣掉电、网络等可变支出剩 0.5 元，需要年收入约 65.8 亿。2025 年报对电脑与其他运营设备披露 2–10 年直线折旧。这里的四年仅是假设。公司自己使用时，改用可验证的广告增量贡献或外购成本节约，不能将内部算力按云报价虚构收入。这个测试没有假定预付款全部买成自有设备。</p>
+</div></details><div class="src">依据　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0514/2025051400273.pdf">2025 Q1</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0813/2025081300261.pdf">2025 Q2</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1113/2025111300286.pdf">2025 Q3</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300334.pdf">2026 Q1</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200296.pdf">2026 Q2</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">2026 Q3</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901231.pdf">年报折旧政策</a></div></section><section id="capital"><div class="kicker">04　/　资本回报</div><h2>公司有利润，资本回报率为什么还会降？</h2><p class="lead">买下更多设备、预付更多算力，都要占用资金。利润上升的速度如果赶不上投入资本增加的速度，每一元资本赚到的钱就会变少。</p><figure class="graphic g4"><div class="ghead"><h4>现金恢复后，资本回报率能回到原位吗？</h4><small>税后经营回报代理 · %</small></div><div class="legend"><span><i class="k0"></i>历史测算</span><span><i class="k1"></i>基准预测</span></div><div class="barrow"><div class="bname">2023</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:85.45847278567356%"></i></div><span>16.4%</span></div></div></div><div class="barrow"><div class="bname">2024</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:100%"></i></div><span>19.2%</span></div></div></div><div class="barrow"><div class="bname">2025</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:98.76031123264508%"></i></div><span>19.0%</span></div></div></div><div class="barrow"><div class="bname">近四季</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k0" style="left:0%;width:88.80979961695131%"></i></div><span>17.1%</span></div></div></div><div class="barrow"><div class="bname">2027</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k1" style="left:0%;width:73.25303206843078%"></i></div><span>14.1%</span></div></div></div><div class="barrow"><div class="bname">2028</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k1" style="left:0%;width:77.05276608327908%"></i></div><span>14.8%</span></div></div></div><div class="barrow"><div class="bname">2029</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:0%"></i><i class="bar k1" style="left:0%;width:83.17057243572819%"></i></div><span>16.0%</span></div></div></div><figcaption>2025 年约 19%。投资组合和前置资本开支都影响分母。若新增毛利迟迟不来，既有资本的高回报无法直接外推。<br><small>近四季截至 2026 年 9 月。2027–29 年以净再投资递推资本，统一税率 17%。</small></figcaption></figure><div class="scroll digits" tabindex="0"><table ><thead><tr><th>统一口径｜亿元</th><th>2025 年 9 月</th><th>2026 年 9 月</th><th>增量</th></tr></thead><tbody><tr><td>合并权益减净现金</td><td>11,580.93</td><td>13,116.46</td><td>1,535.53</td></tr><tr><td>近四季税后经营利润¹</td><td>1,931.43</td><td>2,109.33</td><td>177.90</td></tr></tbody></table></div><p class="fine">¹ 用近四季经营利润乘以 83% 估算。合并权益含对外投资，年度回报率用首尾平均资本。本表用相隔一年的期末余额计算新增资本。</p><p>两列增量相除得到约 <b>11.6%</b>，显示新增资本回报偏低，但新设备尚在投产，投资组合的公允价值也会影响分母。无法据此单独测出 GPU 回报。</p><div class="insight "><b>要回到 19%，还差约 591 亿经营利润</b><p>2029 年基准平均投入资本约 16,336 亿，税后经营利润约 2,613 亿。要取得 19% 回报，需要约 3,740 亿税前经营利润。收入不变时，经营利润率要从 30.0% 提至约 35.7%。</p></div><h3>把增长和投入放在同一张表里</h3><div class="scroll digits" tabindex="0"><table ><thead><tr><th>基准情景｜亿元</th><th>2027</th><th>2028</th><th>2029</th></tr></thead><tbody><tr><td>收入</td><td>8,876</td><td>9,680</td><td>10,489</td></tr><tr><td>经营利润</td><td>2,392</td><td>2,779</td><td>3,149</td></tr><tr><td>税后经营利润</td><td>1,985</td><td>2,306</td><td>2,613</td></tr><tr><td>当年净再投资</td><td>1,950</td><td>990</td><td>560</td></tr><tr><td>平均投入资本</td><td>14,091</td><td>15,561</td><td>16,336</td></tr><tr class="em"><td>宽口径资本回报率</td><td>14.1%</td><td>14.8%</td><td>16.0%</td></tr></tbody></table></div><p class="fine">用 2026 年 9 月末投入资本近似 2027 年初，逐年加净再投资，不预测第四季余额或未来投资重估。集团资本回报率、设备项目回报和估值中的长期新增资本回报分别计算。</p><div class="src">依据　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0319/2025031900336.pdf">2024 年业绩</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800388.pdf">2025 年业绩</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1113/2025111300286.pdf">2025 三季报</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">2026 三季报</a></div><details class="fold"><summary>对照　·　为何换一个观察起点，新增回报会从 11.6% 变为 5.9%？</summary><div class="more"><p>以合并权益减公司净现金作宽口径投入资本，经营利润按 17% 统一税率换算税后经营利润（NOPAT）。2025 年对年初年末平均资本的回报约 19.0%，2020–25 年新增税后经营利润 957.53 亿，除以新增资本 3,669.40 亿，约 26.1%。但从 2025 年末到 2026 年 9 月末，投入资本又多了 1,777.26 亿，滚动经营利润较 FY25 只多 125.74 亿，税后增量比约 5.9%。</p>
+<p>后者只是九个月内两个滚动时点的差，包含投资组合和在建项目，又受到净现金变化的影响，不能当作全年新增资本回报率，更不能当作 GPU 回报率。真正该追的是 2027–28 年折旧进入成本后，新毛利能否覆盖新增资本。若把达成 10% 税后回报作为测试，1,777 亿的新增资本每年约需 214 亿税前经营利润。</p>
+</div></details></section><section id="returns"><div class="kicker">05　/　股东回购</div><h2>能回购，和能持续净缩股相差多远？</h2><p class="lead">先看分红和利息之后还有多少现金，再看回购的股份有多少能抵消员工获股与期权行权。2025 年已发行股数净减约 1.13%，2026 年初至 11 月末只减少约 0.33%。</p><h3>先确定一年的现金预算</h3><div class="scroll digits" tabindex="0"><table ><thead><tr><th>参考支出</th><th>人民币亿元</th><th>依据</th></tr></thead><tbody><tr><td>股息</td><td>415.95</td><td>2026 年上半年已支付</td></tr><tr><td>股份回购</td><td>733.12</td><td>2025 年实际付现</td></tr><tr><td>其他预留</td><td>150.00</td><td>非租赁利息及少数股东股息</td></tr><tr class="em"><td>合计</td><td>1,299.07</td><td>假设未来每年保持</td></tr></tbody></table></div><p class="fine">预留金额按 2025 年利息 131.80 亿减去租赁利息 7.72 亿，再加少数股东股息 23.72 亿，约 147.80 亿后取整。没有用利息收入、投资分红或资产出售补贴这笔预算。</p><h3>如果新预付款完全停止呢？</h3><p>近四季经营现金流剔除两笔预付后约 3,606 亿。假设这个水平不变，减去 2027 年基准资本开支 2,500 亿和内容租赁 370 亿，只剩约 736 亿。要覆盖 1,299 亿现金预算，经营现金流需达到约 <b>4,169 亿</b>，比 3,606 亿多约 16%。</p><div class="insight amber"><b>为什么这里的 736 亿与预测的 35 亿不同？</b><p>736 亿来自一个简单的历史对照，假定未来经营现金能力不变且不再预付。35 亿从预测的经营利润出发，保留股权激励成本，计入 200 亿营运资金新增占用，统一税率和折旧假设。两者都未扣当年分红与回购，不能相加。</p></div><h3>从回购成交查到股份注销</h3><p>2025 年腾讯回购约 800 亿港元。2026 年前三季约 314.41 亿港元，10 月又买约 10.04 亿港元。截至 12 月 30 日能核实的最后一笔成交在 <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1015/2026101500641.pdf">10 月 15 日</a>。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401690.pdf">12 月 4 日股份变动表</a>列示了此前购回股份的注销等事项。回购成交金额用港元，现金流量表按人民币结算。</p><p>假设以 11 月底 90.91 亿股为起点，奖励和行权仍新增约 5,166 万股。若要让总股数净减 1%，当年就要买入并注销约 1.43 亿股。均价若为 350 港元，需约 499 亿港元，其中约 181 亿港元只够抵消新增股份。</p><div class="src">依据　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901231.pdf">年报第 139、218 页及股本附注</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500556.pdf">2026 中报</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401692.pdf">11 月月报</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://stockanalysis.com/quote/hkg/0700/transcripts/667897-q2-2026/">二季度电话会</a></div><details class="fold"><summary>管理层与股东　·　承诺、股本变化、并购、举债与大股东</summary><div class="more"><h3>从承诺回到实际动作</h3>
+<div class="scroll prose" tabindex="0"><table>
+<thead>
+<tr>
+<th>业绩窗口</th>
+<th>当时管理层表达，媒体或纪要转述</th>
+<th>后续能够核实什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-col="业绩窗口">2025Q4，2026-03-18</td>
+<td data-col="当时管理层表达，媒体或纪要转述">上年新 AI 产品投入约 180 亿，2026 至少翻倍，回购让出资源</td>
+<td data-col="后续能够核实什么">新品净拖累与预算定义不同，不能拿前三季差额 344.64 亿宣称达标</td>
+</tr>
+<tr>
+<td data-col="业绩窗口">2026Q1，05-13</td>
+<td data-col="当时管理层表达，媒体或纪要转述">下半年资本开支增长更明显</td>
+<td data-col="后续能够核实什么">一季 319.36、二季 527.84、三季 814.33 亿，方向已兑现，全年仍待核</td>
+</tr>
+<tr>
+<td data-col="业绩窗口">2026Q2，08-12</td>
+<td data-col="当时管理层表达，媒体或纪要转述">资源可对外出租，回购可能缩小</td>
+<td data-col="后续能够核实什么">Q3 云收入增 35%，回购金额环比走低。租赁净回报仍缺失</td>
+</tr>
+<tr>
+<td data-col="业绩窗口">2026Q3，11-18</td>
+<td data-col="当时管理层表达，媒体或纪要转述">预付款可能放缓，现金采购仍靠近高位，海外发行有待恢复</td>
+<td data-col="后续能够核实什么">2026Q4 起对照实际付款与预付款。采购减少、预付减少是两件事</td>
+</tr>
+</tbody></table></div>
+<p>四次纪要按<a rel="noopener noreferrer" target="_blank" href="https://www.nbd.com.cn/articles/2026-03-18/4298095.html">3 月每经</a>、<a rel="noopener noreferrer" target="_blank" href="https://cd.nbd.com.cn/articles/2026-05-14/4391951.html">5 月每经</a>、<a rel="noopener noreferrer" target="_blank" href="https://www.cls.cn/detail/2452777">8 月科创板日报</a>、<a rel="noopener noreferrer" target="_blank" href="https://longbridge.com/en/dolphin/post/45151360">11 月长桥整理</a>记录，仅作管理层说法，未当作经审计的指引。没有取得前后两版同一口径的全年及中间季正式数值指引，不能计算真实指引修订或低报习惯。</p>
+<p><strong>治理与激励。</strong> 共同创始人马化腾兼任董事会主席和 CEO，便于集中推进跨部门投资，也使接受何种资本回报、何时收缩更依赖内部制衡。2026 年 6 月底披露的公司权益约 8.85%。2025 年薪酬合计 4,853.2 万元，其中奖金 3,937.6 万元，该表股权激励费用栏为空。未取得直接绑定新增资本回报率的奖金公式或明确接班时间表。年报披露若干员工授予没有业绩目标，留才与每股价值需要分别检验。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901231.pdf">年报企业管治、附注 15</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500556.pdf">中报董事权益</a></p>
+<h3>股东看到的回购金额，不等于留下的持股比例</h3>
+<div class="scroll prose" tabindex="0"><table>
+<thead>
+<tr>
+<th>期间</th>
+<th align="right">成交股数</th>
+<th align="right">成交额，亿港元</th>
+<th>查验</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-col="期间">2024 年</td>
+<td data-col="成交股数" align="right">3.0724 亿</td>
+<td data-col="成交额，亿港元" align="right">1,120.03</td>
+<td data-col="查验">当年现金流表按人民币结算</td>
+</tr>
+<tr>
+<td data-col="期间">2025 年</td>
+<td data-col="成交股数" align="right">1.5342 亿</td>
+<td data-col="成交额，亿港元" align="right">800.36</td>
+<td data-col="查验">当期现金支付 733.12 亿元人民币</td>
+</tr>
+<tr>
+<td data-col="期间">2026Q1</td>
+<td data-col="成交股数" align="right">1,265 万</td>
+<td data-col="成交额，亿港元" align="right">75.55</td>
+<td data-col="查验">开年股数以 2025 年末为基准</td>
+</tr>
+<tr>
+<td data-col="期间">2026Q2</td>
+<td data-col="成交股数" align="right">3,738.11 万</td>
+<td data-col="成交额，亿港元" align="right">168.54</td>
+<td data-col="查验">用半年累计减一季，半年现金结算 222.57 亿元人民币</td>
+</tr>
+<tr>
+<td data-col="期间">2026Q3</td>
+<td data-col="成交股数" align="right">1,586.76 万</td>
+<td data-col="成交额，亿港元" align="right">70.32</td>
+<td data-col="查验">成交均价约 443.2 港元，三季报确认随后注销</td>
+</tr>
+</tbody></table></div>
+<p>2025 年由 92.2491 亿股开始，行权增约 1,775 万，奖励配股约 3,391 万，注销约 1.5634 亿，期末 91.2024 亿股，净减约 1.13%。2026 上半年按相同方法，由 91.2024 亿加 1,715.91 万奖励、525.08 万行权、减 5,041.11 万注销，到 90.9223 亿。11 月末 90.9056 亿，较上年末净减约 0.33%。2026 年前三季回购约 314.41 亿港元，股价较低没有自动带来更快的净缩股。年内已支付的 FY25 末期股息每股 5.30 港元，未假设未来保持。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0319/2025031900336.pdf">2024 成交</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800388.pdf">2025 成交</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500556.pdf">半年股本变动</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401692.pdf">月报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401690.pdf">变动申报</a></p>
+<p><strong>稀释风险。</strong> 9 月末未行权期权 7,506 万份，加权行权价 396.95 港元，可行权约 4,900 万份。尚存奖励股约 1.306 亿。8 月一次新授约 195 万份，行权价 466.72 港元，最后归属跨度约 20–48 个月。期权和已由信托持有的奖励股不能全部直接当作新发行。股价持续偏低时，后续补偿性授予及人才稳定性值得跟踪。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0814/2026081401603.pdf">授予原件</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">附注 12</a></p>
+<h3>资本配置还有三件容易忽略的事</h3>
+<ol>
+<li><strong>投资账面升值也可能先产生损失。</strong> 2026Q2 联营合营净亏 99.93 亿，主要因非上市被投企业估值上升后，可赎回可转换优先股负债重估。Q3 转回盈利 44.82 亿。盈利波动与经营结果分开处理。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200296.pdf">二季报管理层讨论</a></li>
+<li><strong>并购。</strong> 腾讯音乐 5 月 18 日完成收购喜马拉雅并开始合并。腾讯披露相关总对价约 140 亿，其中现金约 80 亿，确认约 92 亿商誉。交叉分发改善流量需要看付费转化、内容成本和商誉减值。已并表，不能再列入非上市投资。<a rel="noopener noreferrer" target="_blank" href="https://ir.tencentmusic.com/2026-08-11-Tencent-Music-Entertainment-Group-Announces-Second-Quarter-2026-Unaudited-Financial-Results?asPDF=1">腾讯音乐附注 6</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">附注 16</a></li>
+<li><strong>再融资。</strong> 10 月完成 18 亿美元和 260 亿元人民币票据发行，美元两档票息 6.10% 和 6.75%，公司披露已用交叉货币利率互换转换为成本较低的人民币债务。实际综合成本未核实。多币种融资、海外游戏收入、人民币研发开支并非自然等额对冲。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102200033.pdf">发债公告</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">附注 17</a></li>
+</ol>
+<h3>谁在卖，谁能接住？</h3>
+<p>Prosus 截至 9 月的半年披露售出腾讯 2,195.7 万股，持有比例从 22.6% 到 22.5%，所得用于支持自身回购等。仅对齐 4–9 月，腾讯回购约 5,324.87 万股，前者约相当于后者 41%。二者并非可直接匹配的交易对手。香港证监会 12 月 18 日披露 00700 须申报淡仓约 6,913 万股，约为 11 月末已发行股的 0.76%。这不等于全市场空仓。12 月 29 日单日卖空成交约 6.65 亿港元，占当日成交约 14.5%，不能与存量相加。<a rel="noopener noreferrer" target="_blank" href="https://www.prosus.com/~/media/Files/P/prosus-corp-v2/results-reports-and-events-archive/latest-results/hy2027/hy2027-consolidated-financial-statements.pdf">Prosus 半年报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www.sfc.hk/-/media/TC/pdf/spr/2026/12/18/Short_Position_Reporting_Aggregated_Data_Chi_20261218.pdf">证监会淡仓</a> · <a rel="noopener noreferrer" target="_blank" href="https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm">港交所日报</a></p>
+<p>港交所 12 月 1–29 日二十个交易日平均成交 65.38 亿港元，收市买卖差价中位数约 0.20 港元。滚动至 12 月 30 日，最后一日使用腾讯行情成交约 62.96 亿，二十日均额约 64.92 亿。未核实连续交易五档深度与大额冲击成本。股价较 1 月 13 日盘中 639 港元约低 44.8%，未复权。11 月 18 日至次日收盘从 372.8 到 348.4 港元，跌约 6.5%，不能用这一天解释全年跌幅。<a rel="noopener noreferrer" target="_blank" href="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk00700,day,,,260,">腾讯行情日线</a> · <a rel="noopener noreferrer" target="_blank" href="https://qt.gtimg.cn/q=hk00700">当日报价</a></p>
+<p>恒生综合指数 11 月资料显示腾讯占约 9.23%，指数市盈率 13.8 倍。指数日期与计算方法不同，无法据此断言腾讯折价。单独增加腾讯暴露要承担游戏发行、AI 设备更新和投资组合折价风险。美国 13F、Form 4 与美股 10-K 模板无法覆盖港股普通股的全部权益或交易，本研究以港交所、证监会和直接大股东披露替代。不推断海外基金实时买卖。<a rel="noopener noreferrer" target="_blank" href="https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Ffactsheets%2Fen-hk%2Fhsci.pdf">恒生综合指数月度资料</a></p>
+</div></details></section><section id="simulation"><div class="kicker">06　/　情景推演</div><h2>2028 年刚够，能连续三年吗？</h2><p class="lead">按基准假设，2028 年主业现金回升约 1,281 亿，其中 670 亿来自资本开支及营运资金新增占用下降，约 321 亿来自税后经营利润增加。现金改善主要取决于投资强度能否下降。</p><figure class="graphic g7"><div class="ghead"><h4>现金回升要等到哪年？</h4><small>企业自由现金流 · 亿元</small></div><div class="legend"><span><i class="k0"></i>承压</span><span><i class="k1"></i>基准</span><span><i class="k2"></i>兑现</span></div><div class="barrow"><div class="bname">2027</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:33.707416301809204%"></i><i class="bar k0" style="left:0%;width:33.707416301809204%"></i></div><span>−1,363</span></div><div class="barline"><div class="track"><i class="zero" style="left:33.707416301809204%"></i><i class="bar k1" style="left:33.707416301809204%;width:0.8751978711700161%"></i></div><span>35</span></div><div class="barline"><div class="track"><i class="zero" style="left:33.707416301809204%"></i><i class="bar k2" style="left:33.707416301809204%;width:13.112903066804925%"></i></div><span>530</span></div></div></div><div class="barrow"><div class="bname">2028</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:33.707416301809204%"></i><i class="bar k0" style="left:23.22415467754105%;width:10.483261624268152%"></i></div><span>−424</span></div><div class="barline"><div class="track"><i class="zero" style="left:33.707416301809204%"></i><i class="bar k1" style="left:33.707416301809204%;width:32.558308837773524%"></i></div><span>1,316</span></div><div class="barline"><div class="track"><i class="zero" style="left:33.707416301809204%"></i><i class="bar k2" style="left:33.707416301809204%;width:46.928701855824386%"></i></div><span>1,897</span></div></div></div><div class="barrow"><div class="bname">2029</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:33.707416301809204%"></i><i class="bar k0" style="left:33.707416301809204%;width:10.693414445008585%"></i></div><span>432</span></div><div class="barline"><div class="track"><i class="zero" style="left:33.707416301809204%"></i><i class="bar k1" style="left:33.707416301809204%;width:50.790953406865285%"></i></div><span>2,053</span></div><div class="barline"><div class="track"><i class="zero" style="left:33.707416301809204%"></i><i class="bar k2" style="left:33.707416301809204%;width:66.2925836981908%"></i></div><span>2,680</span></div></div></div><figcaption>基准中 2027 年几乎没有剩余现金，2029 年恢复依赖现金采购回落。若设备更新更快，终值会首先受损。<br><small>三条经营情景。均已将员工股权激励视作经济成本。负现金显示在零轴左侧。</small></figcaption></figure><h3>每年都按 1,299 亿预算计算</h3><div class="scroll digits" tabindex="0"><table ><thead><tr><th>基准情景｜人民币亿元</th><th>2027</th><th>2028</th><th>2029</th></tr></thead><tbody><tr><td>税后经营利润</td><td>1,985.4</td><td>2,306.2</td><td>2,613.3</td></tr><tr><td>加回折旧摊销</td><td>1,120</td><td>1,430</td><td>1,550</td></tr><tr><td>减实付资本开支</td><td>2,500</td><td>2,030</td><td>1,700</td></tr><tr><td>减内容及租赁付款</td><td>370</td><td>390</td><td>410</td></tr><tr><td>减营运资金新增占用</td><td>200</td><td>0</td><td>0</td></tr><tr><td>主业现金流估算</td><td>35.4</td><td>1,316.2</td><td>2,053.3</td></tr><tr><td>分红和预留后余额</td><td>−530.6</td><td>750.3</td><td>1,487.4</td></tr><tr class="em"><td>再按往年规模回购后</td><td>−1,263.7</td><td>+17.2</td><td>+754.2</td></tr></tbody></table></div><p>三年主业现金估算合计 3,405 亿，按不变预算还差 <b>492 亿</b>。即便不留那 150 亿年度预留，三年也差约 42 亿。现有现金、卖出投资和新增借款可以补足缺口，但都不能证明主业能持续覆盖分配。</p><div class="insight amber"><b>2028 年的临界点在 2,047 亿</b><p>其他条件不变，若 2028 年实付资本开支从基准的 2,030 亿升至 2,500 亿，当年分红和预留后只剩约 280 亿。若仍要回购 733 亿，资金缺口将达约 453 亿。</p></div><div class="lab interactive" id="group"><div class="labhead"><span>试算 02　/　回购与估值</span><button data-do="reset">还原基准</button></div><div class="switch"><button data-case="承压" aria-pressed="false">承压</button><button data-case="基准" aria-pressed="true">基准</button><button data-case="兑现" aria-pressed="false">兑现</button></div><p class="fine" id="scDesc"></p><div class="presets"><button type="button" data-do="high">开支维持 2,500 亿</button><button type="button" data-do="disc">折现率升至 11%</button><button type="button" data-do="extra">长期更新多花 195 亿</button></div><div class="controls"><label for="cap"><span>2028 年实付资本开支</span><output id="v-cap">2030 亿</output><input type="range" data-u=" 亿" id="cap" min="1000" max="3400" step="10" value="2030"></label><label for="margin"><span>三年广告毛利率调整</span><output id="v-margin">0 个百分点</output><input type="range" data-u=" 个百分点" id="margin" min="-6" max="6" step="0.5" value="0"></label><label for="div"><span>每年母公司股息</span><output id="v-div">415.95 亿</output><input type="range" data-u=" 亿" id="div" min="0" max="900" step="0.01" value="415.95"></label><label for="buy"><span>每年回购支出</span><output id="v-buy">733.12 亿</output><input type="range" data-u=" 亿" id="buy" min="0" max="1500" step="0.01" value="733.12"></label><label for="keep"><span>每年其他预留</span><output id="v-keep">150 亿</output><input type="range" data-u=" 亿" id="keep" min="0" max="500" step="5" value="150"></label><label for="rate"><span>估值折现率</span><output id="v-rate">10%</output><input type="range" data-u="%" id="rate" min="8" max="13" step="0.25" value="10"></label><label for="replace"><span>2030 年额外更新支出</span><output id="v-replace">0 亿</output><input type="range" data-u=" 亿" id="replace" min="0" max="600" step="5" value="0"></label><label for="price"><span>参考股价</span><output id="v-price">352.8 港元</output><input type="range" data-u=" 港元" id="price" min="150" max="650" step="0.1" value="352.8"></label></div><div class="metrics"><div><small>三年分配后余额</small><strong id="m-bal">−492.3 亿</strong></div><div><small>2029 资本回报率</small><strong id="m-roic">16.0%</strong></div><div><small>每股折现值</small><strong id="m-dcf">379.70 港元</strong></div></div><div class="answer" id="answer2" aria-live="polite"></div><div class="autoTable"></div><p id="valDesc"></p><p class="fine">切换情景会重设本框参数。快捷测试只改对应滑块。正文与其他图表始终保留原始假设。分红与回购只改变分配余额。2030 年额外更新支出按各情景永续增速增长，只影响每股折现值。</p></div><details class="fold"><summary>计算说明　·　现金、收益与资产如何联动？</summary><div class="more"><p>经营利润 = 分部毛利合计 − 研发 − 其他净费用。企业自由现金流（FCFF）代理 = 经营利润 × 83% + 折旧摊销 − 实付资本开支 − 内容及租赁付款 − 营运资金净占用。这里把租赁作运营支出、公司已付的预付款保留在期初资产里，后续抵扣仅通过现金采购或营运占用反映。折旧摊销含使用权和内容，营运占用含预付、应付及其他时差，正数消耗现金。未加回股权激励，未来股数固定，视作以现金等价方式支付激励，避免再次扣相同稀释。</p>
+<p>基准 2027 年有约 1,985 亿税后经营利润，却仅余约 35 亿企业现金流。若只看 2027–29 年企业现金流改善 2,018 亿，其中 800 亿来自减少采购，430 亿来自折旧摊销增加，200 亿来自营运占用消退，内容租赁多付 40 亿，税后经营利润只贡献约 628 亿。<strong>基准依赖投资周期正常化，单靠提高收入很难兑现。</strong></p>
+<p>滑块改变三年广告毛利率时，用各年广告收入乘以毛利率变动，再按 83% 转成税后金额。单独调整 2028 年实付资本开支时，只改变当年现金及随后使用的投入资本，不假设它自动改变产能、折旧和利润。估值以固定股数计算，不加回已分配现金。</p><p>滚动四季公司自由现金流与未来主业现金估算不完全同口径。历史从公司现金流披露出发，预测采用保留股权激励的企业自由现金流近似。股权激励当期并不一定付现，实际可动用现金可能高于估算。</p></div></details><details class="fold"><summary>全量假设　·　三种情景、六条收入线及费用明细</summary><div class="more"><div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th align="right">26E 营收</th>
+<th align="right">27E 营收</th>
+<th align="right">28E 营收</th>
+<th align="right">29E 营收</th>
+<th align="right">29E 经营率</th>
+<th align="right">29E NOPAT</th>
+<th align="right">DCF 港元</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>承压</td>
+<td align="right">8,038.8</td>
+<td align="right">8,261.2</td>
+<td align="right">8,623.4</td>
+<td align="right">9,039.2</td>
+<td align="right">19.4%</td>
+<td align="right">1,452.3</td>
+<td align="right">142.22</td>
+</tr>
+<tr>
+<td>基准</td>
+<td align="right">8,152.8</td>
+<td align="right">8,875.9</td>
+<td align="right">9,679.8</td>
+<td align="right">10,489.0</td>
+<td align="right">30.0%</td>
+<td align="right">2,613.3</td>
+<td align="right">379.70</td>
+</tr>
+<tr>
+<td>兑现</td>
+<td align="right">8,237.8</td>
+<td align="right">9,298.8</td>
+<td align="right">10,465.5</td>
+<td align="right">11,676.4</td>
+<td align="right">34.5%</td>
+<td align="right">3,340.0</td>
+<td align="right">574.48</td>
+</tr>
+</tbody></table></div>
+<p><strong>承压</strong>　广告预算增速回落，海外游戏修复推迟，设备仍按约到货，降价和低利用率同时发生。<strong>基准</strong>　国内老游戏持续付费，海外恢复发行，广告成本渐被更高转化率吸收，资本开支在 2027 年维持高位后下降。<strong>兑现</strong>　外部云、游戏和广告同时提效，较重的设备投入得到较高利用率。三者均未额外加一笔“微信 AI 期权”。</p>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>情景／年</th>
+<th align="right">毛利</th>
+<th align="right">研发</th>
+<th align="right">其他净费用</th>
+<th align="right">经营利润</th>
+<th align="right">折旧摊销</th>
+<th align="right">现金开支</th>
+<th align="right">内容租赁</th>
+<th align="right">营运占用</th>
+<th align="right">企业现金流</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>承压27</td>
+<td align="right">4,257.4</td>
+<td align="right">1500</td>
+<td align="right">1110</td>
+<td align="right">1,647.4</td>
+<td align="right">1100</td>
+<td align="right">2900</td>
+<td align="right">380</td>
+<td align="right">550</td>
+<td align="right">-1,362.7</td>
+</tr>
+<tr>
+<td>承压28</td>
+<td align="right">4,346.0</td>
+<td align="right">1550</td>
+<td align="right">1150</td>
+<td align="right">1,646.0</td>
+<td align="right">1400</td>
+<td align="right">2600</td>
+<td align="right">390</td>
+<td align="right">200</td>
+<td align="right">-423.8</td>
+</tr>
+<tr>
+<td>承压29</td>
+<td align="right">4,549.8</td>
+<td align="right">1600</td>
+<td align="right">1200</td>
+<td align="right">1,749.8</td>
+<td align="right">1580</td>
+<td align="right">2100</td>
+<td align="right">400</td>
+<td align="right">100</td>
+<td align="right">432.3</td>
+</tr>
+<tr>
+<td>基准27</td>
+<td align="right">4,872.0</td>
+<td align="right">1400</td>
+<td align="right">1080</td>
+<td align="right">2,392.0</td>
+<td align="right">1120</td>
+<td align="right">2500</td>
+<td align="right">370</td>
+<td align="right">200</td>
+<td align="right">35.4</td>
+</tr>
+<tr>
+<td>基准28</td>
+<td align="right">5,388.6</td>
+<td align="right">1480</td>
+<td align="right">1130</td>
+<td align="right">2,778.6</td>
+<td align="right">1430</td>
+<td align="right">2030</td>
+<td align="right">390</td>
+<td align="right">0</td>
+<td align="right">1,316.2</td>
+</tr>
+<tr>
+<td>基准29</td>
+<td align="right">5,898.6</td>
+<td align="right">1560</td>
+<td align="right">1190</td>
+<td align="right">3,148.6</td>
+<td align="right">1550</td>
+<td align="right">1700</td>
+<td align="right">410</td>
+<td align="right">0</td>
+<td align="right">2,053.3</td>
+</tr>
+<tr>
+<td>兑现27</td>
+<td align="right">5,323.5</td>
+<td align="right">1390</td>
+<td align="right">1090</td>
+<td align="right">2,843.5</td>
+<td align="right">1150</td>
+<td align="right">2600</td>
+<td align="right">380</td>
+<td align="right">0</td>
+<td align="right">530.1</td>
+</tr>
+<tr>
+<td>兑现28</td>
+<td align="right">6,106.5</td>
+<td align="right">1490</td>
+<td align="right">1150</td>
+<td align="right">3,466.5</td>
+<td align="right">1490</td>
+<td align="right">2150</td>
+<td align="right">420</td>
+<td align="right">-100</td>
+<td align="right">1,897.2</td>
+</tr>
+<tr>
+<td>兑现29</td>
+<td align="right">6,874.1</td>
+<td align="right">1620</td>
+<td align="right">1230</td>
+<td align="right">4,024.1</td>
+<td align="right">1650</td>
+<td align="right">1850</td>
+<td align="right">460</td>
+<td align="right">0</td>
+<td align="right">2,680.0</td>
+</tr>
+</tbody></table></div>
+<h3>经营假设全表</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th align="right">国内</th>
+<th align="right">海外</th>
+<th align="right">社交等</th>
+<th align="right">广告</th>
+<th align="right">金融与企业</th>
+<th align="right">其他</th>
+<th align="right">经营率</th>
+<th align="right">净现金变动</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>承压 26Q4</td>
+<td align="right">376</td>
+<td align="right">176</td>
+<td align="right">295</td>
+<td align="right">445</td>
+<td align="right">639</td>
+<td align="right">22</td>
+<td align="right">24%</td>
+<td align="right">-700</td>
+</tr>
+<tr>
+<td>基准 26Q4</td>
+<td align="right">401</td>
+<td align="right">191</td>
+<td align="right">312</td>
+<td align="right">473</td>
+<td align="right">666</td>
+<td align="right">24</td>
+<td align="right">27%</td>
+<td align="right">-350</td>
+</tr>
+<tr>
+<td>兑现 26Q4</td>
+<td align="right">418</td>
+<td align="right">211</td>
+<td align="right">320</td>
+<td align="right">494</td>
+<td align="right">684</td>
+<td align="right">25</td>
+<td align="right">30%</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<p>以上为未披露季度的绝对额假设。以下为六条线同比增速与三大分部毛利率（均为 %），最后一列为其他毛利亿元。</p>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>情景／年</th>
+<th align="right">国内</th>
+<th align="right">海外</th>
+<th align="right">社交等</th>
+<th align="right">广告</th>
+<th align="right">金融与企业</th>
+<th align="right">其他</th>
+<th align="right">增值率</th>
+<th align="right">广告率</th>
+<th align="right">金融与企业率</th>
+<th align="right">其他毛利</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>承压27</td>
+<td align="right">1</td>
+<td align="right">-5</td>
+<td align="right">-4</td>
+<td align="right">7</td>
+<td align="right">7</td>
+<td align="right">0</td>
+<td align="right">60</td>
+<td align="right">48</td>
+<td align="right">46</td>
+<td align="right">-55</td>
+</tr>
+<tr>
+<td>承压28</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">-3</td>
+<td align="right">8</td>
+<td align="right">7</td>
+<td align="right">0</td>
+<td align="right">59</td>
+<td align="right">47</td>
+<td align="right">45</td>
+<td align="right">-55</td>
+</tr>
+<tr>
+<td>承压29</td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td align="right">-2</td>
+<td align="right">8</td>
+<td align="right">7</td>
+<td align="right">0</td>
+<td align="right">59</td>
+<td align="right">47</td>
+<td align="right">45</td>
+<td align="right">-50</td>
+</tr>
+<tr>
+<td>基准27</td>
+<td align="right">8</td>
+<td align="right">6</td>
+<td align="right">0</td>
+<td align="right">15</td>
+<td align="right">11</td>
+<td align="right">0</td>
+<td align="right">63</td>
+<td align="right">53</td>
+<td align="right">48</td>
+<td align="right">-45</td>
+</tr>
+<tr>
+<td>基准28</td>
+<td align="right">7</td>
+<td align="right">8</td>
+<td align="right">1</td>
+<td align="right">13</td>
+<td align="right">12</td>
+<td align="right">0</td>
+<td align="right">63</td>
+<td align="right">55</td>
+<td align="right">49</td>
+<td align="right">-35</td>
+</tr>
+<tr>
+<td>基准29</td>
+<td align="right">6</td>
+<td align="right">7</td>
+<td align="right">1</td>
+<td align="right">12</td>
+<td align="right">11</td>
+<td align="right">0</td>
+<td align="right">63</td>
+<td align="right">56</td>
+<td align="right">50</td>
+<td align="right">-25</td>
+</tr>
+<tr>
+<td>兑现27</td>
+<td align="right">11</td>
+<td align="right">14</td>
+<td align="right">2</td>
+<td align="right">20</td>
+<td align="right">15</td>
+<td align="right">0</td>
+<td align="right">65</td>
+<td align="right">56</td>
+<td align="right">50</td>
+<td align="right">-35</td>
+</tr>
+<tr>
+<td>兑现28</td>
+<td align="right">10</td>
+<td align="right">12</td>
+<td align="right">3</td>
+<td align="right">17</td>
+<td align="right">16</td>
+<td align="right">0</td>
+<td align="right">65</td>
+<td align="right">58</td>
+<td align="right">52</td>
+<td align="right">-25</td>
+</tr>
+<tr>
+<td>兑现29</td>
+<td align="right">9</td>
+<td align="right">10</td>
+<td align="right">3</td>
+<td align="right">15</td>
+<td align="right">15</td>
+<td align="right">0</td>
+<td align="right">65</td>
+<td align="right">59</td>
+<td align="right">53</td>
+<td align="right">-20</td>
+</tr>
+</tbody></table></div>
+<p>上市／非上市计价比例依次为 50%／10%、75%／35%、90%／60%。税率 17% 接近 FY25 实际所得税率 17.1%，用于统一比较。2026Q4 主业经营率仅用于当年比较，三年估值从 2027 年开始，四季度现金变动另作整体假设。情景缺少频率样本。仅作组合压力演示，若给承压、基准、兑现 25%、50%、25% 权重，三条折现值加权为 369.03 港元。权重用于检验上下偏差对称时的结果，不代表事件概率，未用于主判断。</p>
+</div></details></section><section id="valuation"><div class="kicker">07　/　每股估值</div><h2>352.80 港元，已经预支了多少现金？</h2><p class="lead">2026 年 12 月 30 日收市，腾讯每股 352.80 港元。基准折现值约 379.70 港元，相差约 7.6%。模型的大部分价值取决于 2029 年之后的经营表现。</p><div class="scroll digits" tabindex="0"><table ><thead><tr><th>经营路径</th><th>2029 年收入</th><th>经营利润率</th><th>每股折现值</th></tr></thead><tbody><tr><td>承压</td><td>9,039 亿</td><td>19.4%</td><td>142.22 港元</td></tr><tr class="em"><td>基准</td><td>10,489 亿</td><td>30.0%</td><td>379.70 港元</td></tr><tr><td>兑现</td><td>11,676 亿</td><td>34.5%</td><td>574.48 港元</td></tr></tbody></table></div><p><strong>承压</strong>　广告预算增速回落，海外游戏修复推迟，设备仍按约到货，降价和低利用率同时发生。<strong>基准</strong>　国内老游戏持续付费，海外恢复发行，广告成本渐被更高转化率吸收，资本开支在 2027 年维持高位后下降。<strong>兑现</strong>　外部云、游戏和广告同时提效，较重的设备投入得到较高利用率。三者均未额外加一笔“微信 AI 期权”。</p>
+<div class="insight amber"><b>最关键的 195 亿元</b><p>在其他条件不变的基准情景下，只要从 2030 年开始，每年额外设备更新等支出首年达到约 195 亿，此后每年增长 3%，这 7.6% 的估值余量就会消失。基准模型约 89.7% 的经营价值来自终值。</p></div><figure class="graphic g8"><div class="ghead"><h4>哪些假设能改变估值结论？</h4><small>相对基准 DCF 变化 · %</small></div><div class="legend"><span><i class="k0"></i>相对 379.70 港元</span></div><div class="barrow"><div class="bname">折现率加1点</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:100%"></i><i class="bar k0" style="left:0%;width:100%"></i></div><span>−11.8%</span></div></div></div><div class="barrow"><div class="bname">汇率变动5%¹</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:100%"></i><i class="bar k0" style="left:59.626781520513454%;width:40.373218479486546%"></i></div><span>−4.8%</span></div></div></div><div class="barrow"><div class="bname">年多付500亿</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:100%"></i><i class="bar k0" style="left:64.38993785344265%;width:35.610062146557354%"></i></div><span>−4.2%</span></div></div></div><div class="barrow"><div class="bname">年费用增100亿</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:100%"></i><i class="bar k0" style="left:73.06671640652158%;width:26.93328359347842%"></i></div><span>−3.2%</span></div></div></div><div class="barrow"><div class="bname">股数增3%</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:100%"></i><i class="bar k0" style="left:75.30585771575369%;width:24.69414228424631%"></i></div><span>−2.9%</span></div></div></div><div class="barrow"><div class="bname">广告毛利率降3点</div><div class="bstack"><div class="barline"><div class="track"><i class="zero" style="left:100%"></i><i class="bar k0" style="left:80.26147337363392%;width:19.73852662636608%"></i></div><span>−2.3%</span></div></div></div><figcaption>每次只改变一个因素，其他假设不动。永久影响折现和毛利的变化比单次付款更重要。¹ 指每港元折合的人民币增加 5%。<br><small>额外现金开支只计 2027–29。费用与广告毛利率改变也传导至终值。股数变动独立于股权激励。</small></figcaption></figure><h3>不同折现率与长期增速下的每股价值</h3><div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>折现率／永续增速</th>
+<th align="right">2%</th>
+<th align="right">3%</th>
+<th align="right">4%</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>9%</td>
+<td align="right">410.93</td>
+<td align="right">439.52</td>
+<td align="right">478.86</td>
+</tr>
+<tr>
+<td>10%</td>
+<td align="right">361.54</td>
+<td align="right">379.70</td>
+<td align="right">403.37</td>
+</tr>
+<tr>
+<td>11%</td>
+<td align="right">323.21</td>
+<td align="right">334.92</td>
+<td align="right">349.51</td>
+</tr>
+<tr>
+<td>12%</td>
+<td align="right">292.63</td>
+<td align="right">300.16</td>
+<td align="right">309.17</td>
+</tr>
+</tbody></table></div>
+<p>上表固定终态新增资本回报 15%。若 2029 年以后算力替换需求永久比模型多 300 亿／年，以首年 300 亿、此后增 3% 算，现值少约 41.3 港元，基准降至约 338 港元。相比之下，若只在三年里每年多付 500 亿、不影响以后，模型仅少约 15.9 港元。这是我最关心设备更新周期的原因。</p>
+<p class="fine">表内为港元。前文讨论的是每年能否支付分红与回购，本节把分配前的企业现金折现，避免把同一笔钱算两次。</p><details class="fold"><summary>拆开市值　·　股数、投资组合折价与少数股东权益</summary><div class="more"><h3>先把股权价值换成主业价值</h3>
+<p>2026-12-30 收市价 352.80 港元，1 港元兑 0.85445 人民币。按 11 月末 90.9056 亿已发行股，市值约 32,071 亿港元或 27,403 亿元人民币。过去四季归母 2,359.87 亿，调整归母 2,675.33 亿，市值口径分别约 11.6 倍、10.2 倍。不能按低倍数买下全部利润，再把产生联营收益的持股免费加回来。<a rel="noopener noreferrer" target="_blank" href="https://hk.marketscreener.com/quote/stock/TENCENT-HOLDINGS-LIMITED-3045861/finances/">收市交叉验证</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401692.pdf">11 月月报</a> · <a rel="noopener noreferrer" target="_blank" href="https://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2026-12-28&endDate=2026-12-30&currency=HKD/CNY">外汇交易中心</a></p>
+<div class="scroll prose" tabindex="0"><table>
+<thead>
+<tr>
+<th>基准估值拆解</th>
+<th align="right">人民币亿元</th>
+<th>算法或限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-col="基准估值拆解">稀释口径权益价值</td>
+<td data-col="人民币亿元" align="right">27,507.31</td>
+<td data-col="算法或限制">全程用 Q3 加权稀释 91.25 亿股，保守近似，区别于市值</td>
+</tr>
+<tr>
+<td data-col="基准估值拆解">减上市投资</td>
+<td data-col="人民币亿元" align="right">−3,790.50</td>
+<td data-col="算法或限制">9 月末公允值 5,054 × 75%</td>
+</tr>
+<tr>
+<td data-col="基准估值拆解">减非上市投资</td>
+<td data-col="人民币亿元" align="right">−1,390.20</td>
+<td data-col="算法或限制">9 月末账面 3,972 × 35%</td>
+</tr>
+<tr>
+<td data-col="基准估值拆解">加净负债与少数股东权益</td>
+<td data-col="人民币亿元" align="right">+1,000.65</td>
+<td data-col="算法或限制">137.02 + 863.63，少数权益用账面代理</td>
+</tr>
+<tr>
+<td data-col="基准估值拆解">加四季度假设净消耗</td>
+<td data-col="人民币亿元" align="right">+350.00</td>
+<td data-col="算法或限制">12 月末尚未披露，净消耗假设已含四季度经营和资本动作</td>
+</tr>
+<tr>
+<td data-col="基准估值拆解"><strong>主业价值</strong></td>
+<td data-col="人民币亿元" align="right"><strong>23,677.26</strong></td>
+<td data-col="算法或限制">对滚动税后经营利润 2,109.33 亿约 11.2 倍，对 2027E 约 11.9 倍</td>
+</tr>
+</tbody></table></div>
+<p>上市投资每 10 个百分点折扣约影响 6.48 港元／股，非上市约 5.09 港元。折扣考虑变现、税项、估值日期、资金用途及归属不明，均为假设。若非上市全不给值，基准约 362 港元。若两类都不计，约 313 港元。未按 12 月逐一重估，不能把 9 月投资市值当作当日能提取的现金。10 月新增债务和相应现金在发行日大致对冲，不单边加债。未能逐项核实资金管理产品与投资归类重叠，按压力测试理解。</p>
+</div></details><details class="fold"><summary>公式　·　从 2030 年现金反推市场要求</summary><div class="more"><p><strong>关键假设如何选。</strong> 2026Q3 实付开支 651 亿，乘四约 2,604 亿。基准 2027 年设为 2,500 亿，相当于维持相近采购强度。2029 年降至 1,700 亿仍显著高于 FY25。基准广告增速从 15% 收敛到 12%，毛利率重回 56%，接近 2025Q3。集团终态新增回报 15% 低于 FY25 宽口径 19%，但显著高于最近两个时点的增量代理。10% 资本成本为名义人民币研究假设，未用股价倒推校准。各条路径都是压力测试，缺少可信的统计概率。</p>
+<p>三年明细之后按稳定增长估值。统一折现率 10%，永续增长率为 2%／3%／4%，新增资本税后回报 10%／15%／20%。终值等于 2029 年 NOPAT × (1 + 增长率) × (1 − 增长率 ÷ 新增资本回报) ÷ (折现率 − 增长率)。逐年现金与终值分别折现，加折价投资净额一次。采用年末现金，估值日近似 2026 年末。</p>
+<p>基准三年现金流现值约 2,663 亿，终值占经营估值 <strong>89.7%</strong>。以参考日股价倒推，在三年明细和投资折价不变时，2030 年需产生约 <strong>1,958 亿</strong> 可持续企业现金流，模型给出 2,153 亿。若 2029 盈利与永续增速如期，隐含新增资本回报约 <strong>11.0%</strong>。若投资回报只有 11% 左右，基准估算的折价就基本消失。换一个问法，<strong>2030 年设备更新等支出只要比原假设多约 195 亿元，以后每年按 3% 增长，就能抹去这 7.6% 的估值余量。</strong> 这是假定其他条件不变的临界值。不能用股价唯一识别增长、回报和折现率。</p>
+</div></details><details class="fold"><summary>三年回报　·　比较退出倍数与现金折现</summary><div class="more"><h3>退出倍数和现金折现分别回答什么？</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th align="right">退出倍数</th>
+<th align="right">三年累计 FCFF</th>
+<th align="right">2029 末港元</th>
+<th align="right">年化</th>
+<th align="right">12% 对应起点</th>
+<th align="right">加回调整示意末值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>承压</td>
+<td align="right">10×</td>
+<td align="right">-1,354.2</td>
+<td align="right">184.59</td>
+<td align="right">-19.4%</td>
+<td align="right">131.39</td>
+<td align="right">223.08</td>
+</tr>
+<tr>
+<td>基准</td>
+<td align="right">14×</td>
+<td align="right">3,404.9</td>
+<td align="right">562.04</td>
+<td align="right">16.8%</td>
+<td align="right">400.05</td>
+<td align="right">624.57</td>
+</tr>
+<tr>
+<td>兑现</td>
+<td align="right">17×</td>
+<td align="right">5,107.3</td>
+<td align="right">869.81</td>
+<td align="right">35.1%</td>
+<td align="right">619.12</td>
+<td align="right">954.34</td>
+</tr>
+</tbody></table></div>
+<p>表中基准一行是假设基准经营叠加 14 倍重估。和主折现模型一致的 11.77 倍对应 487.34 港元，详见下表。</p>
+<p>末值采用 2029 年税后经营利润 × 退出倍数，再加期初净资产调整和三年累计企业现金流，2027–29 年假定净利息、额外分红、净回购和新增非经营投资均为零，留存现金不计息。负数由净负债增加承担。实际分红会改变资金时点，融资约束会加重下行。加回示意只在末年盈利上加收入的 4% × 83%，近似滚动调整与报表经营利润差占收入 4.3%，不改变三年现金假设。公司未提供这样的 Non-IFRS 预测。</p>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>基准经营的退出倍数</th>
+<th align="right">2029 末港元</th>
+<th align="right">隐含年化</th>
+<th align="right">12% 对应起点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10.00×</td>
+<td align="right">427.97</td>
+<td align="right">6.6%</td>
+<td align="right">304.62</td>
+</tr>
+<tr>
+<td>11.77×</td>
+<td align="right">487.34</td>
+<td align="right">11.4%</td>
+<td align="right">346.88</td>
+</tr>
+<tr>
+<td>12.00×</td>
+<td align="right">495.00</td>
+<td align="right">12.0%</td>
+<td align="right">352.33</td>
+</tr>
+<tr>
+<td>14.00×</td>
+<td align="right">562.04</td>
+<td align="right">16.8%</td>
+<td align="right">400.05</td>
+</tr>
+<tr>
+<td>16.00×</td>
+<td align="right">629.07</td>
+<td align="right">21.3%</td>
+<td align="right">447.76</td>
+</tr>
+</tbody></table></div>
+<p>基准折现法隐含的终值只相当于 11.77 倍 2029 NOPAT，约对应 11.4% 的三年持有年化。14 倍属于更有利的再定价情景。若永续增长 3%、再投资回报 15%，14 倍对应约 8.89% 的资本成本。若固定较乐观的 14 倍，三年末的 562.04 港元由经营价值约 469.24、期初调整约 49.12、累计现金约 43.67 组成。不能在折现法中再加一次上述累计现金。收盘价要达到 12% 年化，退出倍数须约 12.02 倍。</p>
+<h3>先看价格对应的条件</h3>
+<div class="scroll prose" tabindex="0"><table>
+<thead>
+<tr>
+<th>港元／股</th>
+<th>计算条件</th>
+<th>哪种情况会让它失效</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-col="港元／股">305</td>
+<td data-col="计算条件">基准经营、2029 年退出 10 倍，恰好达到 12% 年化的起点</td>
+<td data-col="哪种情况会让它失效">若现金开支一直高企，经营基准也会下修</td>
+</tr>
+<tr>
+<td data-col="港元／股">347–352</td>
+<td data-col="计算条件">退出 11.77–12 倍，达到同一回报所需的起点</td>
+<td data-col="哪种情况会让它失效">11.77 倍来自基准永续假设，须兑现再投资回报</td>
+</tr>
+<tr>
+<td data-col="港元／股">380</td>
+<td data-col="计算条件">10% 资本成本下的基准折现值</td>
+<td data-col="哪种情况会让它失效">对资本成本与终值尤其敏感</td>
+</tr>
+<tr>
+<td data-col="港元／股">400</td>
+<td data-col="计算条件">退出 14 倍仍要达到 12% 年化的起点</td>
+<td data-col="哪种情况会让它失效">要求市场认可更高的持续回报，不能和 380 简单平均</td>
+</tr>
+</tbody></table></div>
+<p>12% 是这次用于比较的税前年化要求，10% 是企业现金流折现假设。价格阶梯只用于反推经营要求，没有交易指令。报告的主判断取现金流折现法，退出倍数用于压力测试。</p>
+</div></details><details class="fold"><summary>预测对照　·　收入相近，利润率差在哪里？</summary><div class="more"><h3>对照外部预测，分歧在利润率</h3>
+<div class="scroll digits" tabindex="0"><table>
+<thead>
+<tr>
+<th>目标期</th>
+<th align="right">收入·本文</th>
+<th align="right">收入·外部</th>
+<th align="right">经营利润·本文</th>
+<th align="right">EBIT·外部</th>
+<th align="right">收入差</th>
+<th align="right">利润差</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>26Q4</td>
+<td align="right">2,067.0</td>
+<td align="right">2,090.8</td>
+<td align="right">558.1</td>
+<td align="right">577.7</td>
+<td align="right">-23.8</td>
+<td align="right">-19.6</td>
+</tr>
+<tr>
+<td>2026</td>
+<td align="right">8,152.8</td>
+<td align="right">8,179.1</td>
+<td align="right">2,496.1</td>
+<td align="right">2,559.0</td>
+<td align="right">-26.3</td>
+<td align="right">-62.9</td>
+</tr>
+<tr>
+<td>2027</td>
+<td align="right">8,875.9</td>
+<td align="right">8,892.8</td>
+<td align="right">2,392.0</td>
+<td align="right">2,534.7</td>
+<td align="right">-16.8</td>
+<td align="right">-142.7</td>
+</tr>
+<tr>
+<td>2028</td>
+<td align="right">9,679.8</td>
+<td align="right">9,719.3</td>
+<td align="right">2,778.6</td>
+<td align="right">2,764.8</td>
+<td align="right">-39.4</td>
+<td align="right">13.8</td>
+</tr>
+</tbody></table></div>
+<p><a rel="noopener noreferrer" target="_blank" href="https://hk.marketscreener.com/quote/stock/TENCENT-HOLDINGS-LIMITED-3045861/finances/">外部快照 C01</a>为 12 月 30 日读取的 MarketScreener 集团预测，人民币名义额，12 月年结，税前经营金额。2025 年报表经营利润与该页年度 EBIT 对得上。历史个别季度 EBIT 却出现过调整口径，分析师人数、分布、逐笔更新时间未核实。年度和季度汇总也不完全一致，因此不以全年减累计推算单季。收入差可作参考，利润差只是待验证线索，<strong>预期差未证实</strong>。</p>
+<p>2027 年基准营收只比外部预测低约 0.2%，经营利润低约 5.6%。若销售相同，约 143 亿利润差需要靠削减费用、提升毛利或两者共同弥合。单靠广告毛利率要高出约 7.2 个百分点。若 2027 年实际资本开支仍在高位但经营率超过 29%，应优先复核是否低估云和广告毛利，而非直接改倍数。</p>
+</div></details></section><section id="check"><div class="kicker">08　/　验证清单</div><h2>下一份财报，哪些数会改变判断？</h2><p class="lead">腾讯公告将在 2027 年 3 月 17 日召开董事会审议年度业绩。先把算力预付、实付开支与后续折旧分开，再检查回购是否带来净股数下降。</p><div class="insight "><b>上调商业化预期的条件</b><p>新 AI 产品经营差额连续两季低于 100 亿，营销毛利率回到 55% 以上，且现金回款改善。更有力的证据是客户续费后，每个成功任务实际留下的毛利上升。</p></div><h3>如果三年后股价腰斩，哪里可能判断错了？</h3><p>一种可能的失败路径是用户关系仍在微信，消费发现却交给其他平台的智能体。高价值广告减少，支付留下但抽成很薄。境外游戏没有补齐新作，算力成本无法通过提价转嫁。设备折旧与低价续租挤压毛利，旧款芯片更快淘汰。管理层为维持人才和投入扩大授予，合同控制结构、游戏审批、隐私使用或跨境算力限制又削弱了估值。一旦 2029 年主业税后利润降到约 1,452 亿，三年累计现金为负，市场只给 10 倍，情景末值约 185 港元，与腰斩仅一步之遥。</p>
+<p><strong>三条撤回条件。</strong> ① 连续两个季度剔可辨预付款后现金仍负，且实付资本开支未回落，撤回现金正常化。② 连续两季国内游戏负增长且增值毛利率低于 60%，撤回自研组合支撑。③ 广告收入仍增但增量毛利率连续两季低于 30%，同时新 AI 净拖累每季逾 150 亿，撤回 AI 能很快摊薄成本的判断。另查新增授予、少数股东权益和监管事件，遇实质变化重估。全部为研究复核条件。</p>
+<div class="src">依据　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121801473.pdf">董事会公告</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">三季报</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-11-19/doc-inizfiwm4350764.shtml">电话会整理</a></div><details class="fold"><summary>观察日历　·　四次复核与提前写下的条件</summary><div class="more"><h3>四次验证，保留首次预测</h3>
+<div class="scroll prose" tabindex="0"><table>
+<thead>
+<tr>
+<th>检查点</th>
+<th>事先写下的观察</th>
+<th>什么会改变模型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-col="检查点">V1 · 2027-03-17 已公告董事会</td>
+<td data-col="事先写下的观察">26Q4 收入基准 2,067 亿，经营率 27%。若保住 Q3 同比速度需约 2,089.5 亿，保住同比增量需 2,088.38 亿</td>
+<td data-col="什么会改变模型">现金资本开支约 600–700 亿、预付影响低于 500 亿作测试。若仍超 800 亿且应付增加，改用更高占用</td>
+</tr>
+<tr>
+<td data-col="检查点">V2 · 2027Q1 报告，5 月底复查</td>
+<td data-col="事先写下的观察">同季对照春节错位，拆广告收入、毛利，跟踪新 AI 经营拖累</td>
+<td data-col="什么会改变模型">两季广告毛利率低于 50% 且增量毛利率低于 30%，下调 27–28 年假设 3 点</td>
+</tr>
+<tr>
+<td data-col="检查点">V3 · 2027 中报，8 月底复查</td>
+<td data-col="事先写下的观察">重看预付款明细、采购承诺、付息和回购。基准年现金开支 2,500 亿</td>
+<td data-col="什么会改变模型">半年现金开支超过 1,450 亿、剔可辨预付的 FCF 仍为负，试算年化 2,900 亿并延迟回落</td>
+</tr>
+<tr>
+<td data-col="检查点">V4 · 2027Q3 报告，11 月底复查</td>
+<td data-col="事先写下的观察">海外游戏同比转正，增值毛利率至少 62%，合并金融与企业毛利率接近 48% 或以上</td>
+<td data-col="什么会改变模型">海外连续两季下滑且增值毛利率低于 60%，用承压路径。广告毛利率回 55% 以上、实际现金也回升才上调</td>
+</tr>
+</tbody></table></div>
+<p><a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121801473.pdf">12 月 18 日董事会日期公告</a>。后三个是复查窗口，日期待公司正式披露。没有预付拆分时记未取得，不按零处理。缺少可靠的未来八季订单与付款节奏，保留四个验证点和三年情景，未把年数除以四。</p>
+</div></details><details class="fold"><summary>利润敏感度　·　哪些变量会使每股经营利润变化超过 5%？</summary><div class="more"><p>2028 年基准税后经营利润 2,306 亿，每稀释股约 25.27 元。下表用其 5% 做重要性筛查，仅为经营代理，未加入投资损益与少数权益，不当成归母 EPS。</p>
+<div class="scroll prose" tabindex="0"><table>
+<thead>
+<tr>
+<th>因素</th>
+<th>2028 单因素变动</th>
+<th align="right">税后经营额／股影响</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-col="因素">F1 算力与研发</td>
+<td data-col="2028 单因素变动">经营费用或折旧额外增 150 亿</td>
+<td data-col="税后经营额／股影响" align="right">−1.36 元，约 −5.4%</td>
+<td data-col="解释">维护开支另压现金，不能同时重复计入毛利与研发</td>
+</tr>
+<tr>
+<td data-col="因素">F2 游戏组合</td>
+<td data-col="2028 单因素变动">增值收入较基准低 6%，按 63% 毛利率、费用不动</td>
+<td data-col="税后经营额／股影响" align="right">−1.46 元，约 −5.8%</td>
+<td data-col="解释">包含社交等，纯游戏收入单独须少约 221 亿才触线</td>
+</tr>
+<tr>
+<td data-col="因素">F3 广告效率</td>
+<td data-col="2028 单因素变动">毛利率低 3 个百分点</td>
+<td data-col="税后经营额／股影响" align="right">−0.61 元，约 −2.4%</td>
+<td data-col="解释">单独未达 5%，需与流量或成本同向恶化</td>
+</tr>
+<tr>
+<td data-col="因素">F4 云利用率</td>
+<td data-col="2028 单因素变动">金融与企业合并毛利率低 4.5 个百分点</td>
+<td data-col="税后经营额／股影响" align="right">−1.27 元，约 −5.0%</td>
+<td data-col="解释">单独的云敏感度无法从合并分部识别</td>
+</tr>
+</tbody></table></div>
+</div></details><details class="fold"><summary>其他解释　·　哪些证据会削弱主判断？</summary><div class="more"><h3>五件同时影响估值的事</h3>
+<div class="scroll prose" tabindex="0"><table>
+<thead>
+<tr>
+<th>已发生的事</th>
+<th>至少还有一种解释</th>
+<th>下次验证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-col="已发生的事">26Q3 自研游戏拉升增值服务毛利率至 64.1%</td>
+<td data-col="至少还有一种解释">海外买断制新作缺席，当前组合有利于毛利率</td>
+<td data-col="下次验证">海外收入复苏时增值服务能否仍在 62% 以上</td>
+</tr>
+<tr>
+<td data-col="已发生的事">广告收入同比增 18.8%，毛利率回落至 52.4%</td>
+<td data-col="至少还有一种解释">短剧内容投入可能前置，算力成本也可能持续</td>
+<td data-col="下次验证">广告增量毛利率能否从 29.8% 回到 45%</td>
+</tr>
+<tr>
+<td data-col="已发生的事">云收入增 35%，金融科技与企业服务合计只增 9.4%</td>
+<td data-col="至少还有一种解释">细分云业务基数有限，且支付与贷款的增长不同</td>
+<td data-col="下次验证">拆分云收入、续约与折旧后贡献</td>
+</tr>
+<tr>
+<td data-col="已发生的事">二、三季算力预付款影响约 1,374 亿元</td>
+<td data-col="至少还有一种解释">锁定供给可降低将来成本，也可能锁定闲置资源</td>
+<td data-col="下次验证">预付余额、应付变化和现金采购一起看</td>
+</tr>
+<tr>
+<td data-col="已发生的事">三季末转为净负债 137.02 亿元，10 月又发债</td>
+<td data-col="至少还有一种解释">融资改善期限结构，发债本身没有创造净资产</td>
+<td data-col="下次验证">利息、承诺与净股数能否同时受控</td>
+</tr>
+</tbody></table></div>
+<p>来源为<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200296.pdf">二季报</a>、<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">三季报第 3–8、17、43 页</a>和<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102200033.pdf">10 月发债完成公告</a>。表中带门槛的内容为研究假设。</p>
+<p><strong>最强反方</strong>　腾讯有能力用早期采购换更低的推理成本，随后卖给外部云客户并提高内部广告效率。若预付消耗后无须持续补款，实际现金会比利润更早反弹。验证必须同时看到单位毛利与回款。只看其中一个容易把付款推迟误当作回报改善。</p>
+<h3>反向取证与缺口</h3>
+<div class="scroll prose" tabindex="0"><table>
+<thead>
+<tr>
+<th>主张</th>
+<th>开放核验问题</th>
+<th>对照证据</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-col="主张">腾讯广告好是全行业复苏</td>
+<td data-col="开放核验问题">同一季其他平台如何？</td>
+<td data-col="对照证据">快手 −11.1%，哔哩哔哩 +20%，百度一般业务在线营销 −22%</td>
+<td data-col="判定">与普遍复苏解释相冲突，份额未证实</td>
+</tr>
+<tr>
+<td data-col="主张">预付能解释现金下降</td>
+<td data-col="开放核验问题">拿掉预付后还差多少？</td>
+<td data-col="对照证据">三季度与上年仍差约 416 亿，现金开支多 451 亿</td>
+<td data-col="判定">部分成立</td>
+</tr>
+<tr>
+<td data-col="主张">AI 日活能变成席位收入</td>
+<td data-col="开放核验问题">真实买方付给谁，能否续费？</td>
+<td data-col="对照证据">企业价目与两份报价线索，未核验收、返利或续约</td>
+<td data-col="判定">未核实</td>
+</tr>
+<tr>
+<td data-col="主张">腾讯独占商户入口</td>
+<td data-col="开放核验问题">谁仍在多平台经营？</td>
+<td data-col="对照证据">百胜同时用自有 App、微信、支付宝</td>
+<td data-col="判定">排他假设不成立</td>
+</tr>
+<tr>
+<td data-col="主张">回购进入每股价值</td>
+<td data-col="开放核验问题">注销后新增股数多少？</td>
+<td data-col="对照证据">年报股本附注与港交所月报</td>
+<td data-col="判定">净收缩存在，幅度小于回购总量</td>
+</tr>
+</tbody></table></div>
+</div></details></section><section id="refs"><div class="kicker">09　/　资料索引</div><h2>数字从哪里来？</h2><p class="lead">数据截至 2026 年 12 月 30 日，最新财务期为 2026 年第三季。正文、图表与计算均内置，点击外部出处时才需要联网。</p><h3>财务公告与主要证据</h3><p><strong>原件范围</strong>　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0319/2025031900336.pdf">24Q4</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0514/2025051400273.pdf">25Q1</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0813/2025081300261.pdf">25Q2</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1113/2025111300286.pdf">25Q3</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800388.pdf">25Q4</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300334.pdf">26Q1</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200296.pdf">26Q2</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf">26Q3</a>。另核对 FY2016–25 年报、2026 中报、股份月报及发债公告。2026 年报尚未公布，三季度为未经审计、经审阅的中期财务资料。财务数字除股价、每股和注明项目外均为人民币亿元，名义金额，12 月年结。<a rel="noopener noreferrer" target="_blank" href="https://hk.marketscreener.com/quote/stock/TENCENT-HOLDINGS-LIMITED-3045861/finances/">股价及外部预测</a> · <a rel="noopener noreferrer" target="_blank" href="https://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2026-12-28&endDate=2026-12-30&currency=HKD/CNY">汇率中间价</a> · <a rel="noopener noreferrer" target="_blank" href="https://www.tencent.com/wp-content/uploads/2026/11/C700_3Qresults.pdf">最新中文公告</a></p>
+<p>年报原表　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0410/ltn201704101125.pdf">2016</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0410/ltn20180410929.pdf">2017</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0401/ltn201904012133.pdf">2018</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0402/2020040201883.pdf">2019</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0408/2021040802045.pdf">2020</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0407/2022040701694.pdf">2021</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0406/2023040601848.pdf">2022</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0408/2024040801822.pdf">2023</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf">2024</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901231.pdf">2025</a>。年度业绩公告　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0322/ltn20170322334.pdf">2016</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0321/ltn20180321452.pdf">2017</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0321/ltn20190321255.pdf">2018</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0318/2020031800856.pdf">2019</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0324/2021032400488.pdf">2020</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0323/2022032300430.pdf">2021</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0322/2023032200281.pdf">2022</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0320/2024032000508.pdf">2023</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0319/2025031900336.pdf">2024</a> · <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800388.pdf">2025</a>。</p>
+<h3>合同、产品与资本分配</h3><div class="src">依据　<a rel="noopener noreferrer" target="_blank" href="https://www.bvca.edu.cn/info/1023/25601.htm">真实订单</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www.qlshx.sdnu.edu.cn/info/10435/240484.htm">自建案例</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://cloud.tencent.com.cn/document/product/1831/134333">腾讯云计费</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://stockanalysis.com/quote/hkg/0700/transcripts/667897-q2-2026/">二季度电话会</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-11-19/doc-inizfiwm4350764.shtml">三季度电话会</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500556.pdf">中期报告</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1015/2026101500641.pdf">回购披露</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401692.pdf">股份月报</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401690.pdf">注销记录</a>　·　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121801473.pdf">董事会日期</a></div><h3>读这份报告时，留意三种不同的数字</h3><p><b>已披露事实</b>来自公开报表、股份变动表和采购公告。业绩会整理反映管理层当时的判断。对外部预测，只保留其采集时点与口径，网页内容可能更新。</p><p><b>计算结果</b>包括分部增量毛利、剔预付的现金流、资本回报率、股本净变化，以及根据公开价格换算的倍数。金额除标明外为人民币亿元，股价为港元。</p><p><b>情景假设</b>包含设备寿命、利用率、税率、回购规模、未来盈利与估值。尚无独立云利润表、设备逐批现金收益及同批付费客户续费数据。研究情景不代表公司承诺或买卖建议。</p></section><footer><span>研究截止　2026 年 12 月 30 日</span><a href="#top">返回开头 ↑</a></footer></main></div><script>const data={"承压":{"rows":[{"year":2027,"rev":8261.237700000001,"op":1647.379132,"da":1100,"cap":2900,"cont":380,"wc":550,"nop":1367.32467956,"d":2730,"avg":14481.46,"ret":9.441897982385756,"f":-1362.67532044,"head":-1928.62532044,"slack":-2661.74532044,"ad":1811.3495},{"year":2028,"rev":8623.421134000002,"op":1646.021277500001,"da":1400,"cap":2600,"cont":390,"wc":200,"nop":1366.1976603250007,"d":1790,"avg":16741.46,"ret":8.160564612196312,"f":-423.8023396749993,"head":-989.7523396749993,"slack":-1722.8723396749992,"ad":1956.2574600000003},{"year":2029,"rev":9039.201549980002,"op":1749.7567445670002,"da":1580,"cap":2100,"cont":400,"wc":100,"nop":1452.2980979906101,"d":1020,"avg":18146.46,"ret":8.003203368539154,"f":432.29809799061013,"head":-133.65190200938986,"slack":-866.7719020093898,"ad":2112.7580568000003}],"g":0.02,"ro":0.1,"adj":1223.5499999999997},"基准":{"rows":[{"year":2027,"rev":8875.946100000001,"op":2392.025603,"da":1120,"cap":2500,"cont":370,"wc":200,"nop":1985.38125049,"d":1950,"avg":14091.46,"ret":14.089251578544737,"f":35.38125048999996,"head":-530.5687495100001,"slack":-1263.68874951,"ad":1978.9774999999997},{"year":2028,"rev":9679.847207,"op":2778.5793299300003,"da":1430,"cap":2030,"cont":390,"wc":0,"nop":2306.2208438419,"d":990,"avg":15561.46,"ret":14.820080145705482,"f":1316.2208438419002,"head":750.2708438419002,"slack":17.150843841900155,"ad":2236.2445749999997},{"year":2029,"rev":10489.036257520002,"op":3148.5592501400006,"da":1550,"cap":1700,"cont":410,"wc":0,"nop":2613.3041776162004,"d":560,"avg":16336.46,"ret":15.996759258836985,"f":2053.3041776162004,"head":1487.3541776162003,"slack":754.2341776162003,"ad":2504.593924}],"g":0.03,"ro":0.15,"adj":3830.0499999999993},"兑现":{"rows":[{"year":2027,"rev":9298.819,"op":2843.5056999999997,"da":1150,"cap":2600,"cont":380,"wc":0,"nop":2360.1097309999996,"d":1830,"avg":14031.46,"ret":16.820129416325884,"f":530.1097309999996,"head":-35.84026900000043,"slack":-768.9602690000004,"ad":2090.22},{"year":2028,"rev":10465.51094,"op":3466.465763800001,"da":1490,"cap":2150,"cont":420,"wc":-100,"nop":2877.1665839540005,"d":980,"avg":15436.46,"ret":18.63877199794513,"f":1897.1665839540005,"head":1331.2165839540005,"slack":598.0965839540005,"ad":2445.5573999999997},{"year":2029,"rev":11676.404621000001,"op":4024.074655130001,"da":1650,"cap":1850,"cont":460,"wc":0,"nop":3339.9819637579003,"d":660,"avg":16256.46,"ret":20.5455675082884,"f":2679.9819637579003,"head":2114.0319637579005,"slack":1380.9119637579006,"ad":2812.3910099999994}],"g":0.04,"ro":0.2,"adj":5931.15}};
+'use strict'
+const q=x=>document.querySelector(x),all=x=>[...document.querySelectorAll(x)],by=x=>document.getElementById(x),v=x=>+by(x).value,put=(x,s)=>by(x).textContent=s
+const fmt=(x,d=1)=>x.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−'),ss=(x,d=1)=>(x>0?'+':'')+fmt(x,d)
+const get=(s)=>all(s+' input')
+function outs(s){get(s).forEach(x=>put('v-'+x.id,fmt(+x.value,x.step==='0.01'?2:(x.step.includes('.')?x.step==='0.25'?2:1:0))+x.dataset.u))}
+function metric(k,x,u,d=1,style=false){const b=by('m-'+k);b.textContent=(style?ss(x,d):fmt(x,d))+u;b.className=style?(x<0?'down':'up'):''}
+function project(){
+ outs('#equipment')
+ let sum=0
+ for(let i=1;i<=v('life');i++)sum+=(i===1?v('util')/100:1)/(1+v('cost')/100)**i
+ const need=v('amt')/sum,annual=v('saving')+v('sales')*v('contrib')/100,gap=annual*sum-v('amt')
+ metric('need',need,' 亿');metric('outside',Math.max(0,need-v('saving'))*100/v('contrib'),' 亿');metric('npv',gap,' 亿',1,true)
+ put('answer1','常态年份预计产生 '+fmt(annual)+' 亿净现金，首年 '+fmt(annual*v('util')/100)+' 亿。按 '+v('cost')+'% 折现，流入现值比期初投入'+(gap<0?'少 ':'多 ')+fmt(Math.abs(gap))+' 亿。')
+}
+let sc='基准'
+function update(){
+ outs('#group')
+ const {rows,adj,g,ro}=data[sc],w=v('rate')/100,M=91.25*.85445,annual=v('div')+v('keep')+v('buy')
+ let start=13116.46,pv=0,bal=0
+ const result=rows.map((r,i)=>{
+  const cap=i===1?v('cap'):r.cap,nop=r.nop+r.ad*v('margin')*.0083,d=cap+r.cont+r.wc-r.da,ret=nop/(start+d/2)*100,f=nop-d,rest=f-annual
+  start+=d;pv+=f/(1+w)**(i+1);bal+=rest
+  return {cap,nop,ret,f,left:rest+v('buy'),rest}
+ })
+ const term=result[2].nop*(1+g)*(1-g/ro)-v('replace'),dcf=(pv+term/(w-g)/(1+w)**3+adj)/M
+ metric('bal',bal,' 亿',1,true);metric('roic',result[2].ret,'%');metric('dcf',dcf,' 港元',2)
+ const max=result[1].rest+v('cap')
+ put('answer2','每年分配与预留合计 '+fmt(annual)+' 亿。'+(max<0?'2028 年即便不付资本开支也无法覆盖。':'2028 年实付资本开支最多约 '+fmt(max)+' 亿才能覆盖预算。')+'当年'+(result[1].rest<0?'缺口 ':'余量 ')+fmt(Math.abs(result[1].rest))+' 亿。')
+ q('.autoTable').innerHTML='<div class="scroll digits" tabindex="0"><table><thead><tr><th>人民币亿元</th><th>2027</th><th>2028</th><th>2029</th></tr></thead><tbody>'+[['nop','税后经营利润'],['cap','实付资本开支'],['ret','资本回报率'],['f','主业现金流'],['left','分红及预留后'],['rest','回购后余额']].map(([k,t])=>'<tr><td>'+t+'</td>'+result.map(x=>'<td>'+fmt(x[k])+(k==='ret'?'%':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+ put('valDesc','折现值较参考股价 '+ss((dcf/v('price')-1)*100)+'%。2030 年模型现金流为 '+fmt(term)+' 亿，参考价隐含约 '+fmt((v('price')*M-pv-adj)*(1+w)**3*(w-g))+' 亿。')
+}
+function reset(s){get(s).forEach(x=>x.value=x.defaultValue)}
+function pick(n){
+ sc=n; reset('#group');by('cap').value=data[sc].rows[1].cap
+ all('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(sc===b.dataset.case)))
+ put('scDesc',{承压:'游戏修复推迟、定价走弱、设备如期到货。',基准:'游戏稳定、广告毛利逐步回升，2028 年起采购强度下降。',兑现:'外部云、游戏与广告同步提效，设备利用率提高。'}[sc]+'长期增长 '+fmt(data[sc].g*100,0)+'%，新增资本回报 '+fmt(data[sc].ro*100,0)+'%。')
+ update()
+}
+function on(id,fn){by(id).onclick=fn}
+by('group').oninput=update;by('equipment').oninput=project
+all('[data-do]').forEach(b=>b.onclick=()=>{
+ const op=b.dataset.do
+ if(op==='reset')return pick('基准')
+ if(op==='equipReset')reset('#equipment')
+ const changes={fast:{life:3,util:50},thin:{contrib:15},long:{life:6},high:{cap:2500},disc:{rate:11},extra:{replace:195}}
+ for(const [key,num] of Object.entries(changes[op]||{}))by(key).value=num
+ project();update()
+})
+all('[data-case]').forEach(b=>b.onclick=()=>pick(b.dataset.case))
+project();pick('基准')
+const folds=all('details'),navLinks=all('nav a'),sections=all('section')
+let opened=[]
+window.addEventListener('beforeprint',()=>{opened=folds.filter(s=>!s.open);opened.forEach(s=>s.open=true)})
+window.addEventListener('afterprint',()=>opened.forEach(s=>s.open=false))
+on('print',()=>window.print())
+on('font',()=>put('font',document.body.classList.toggle('large')?'原字号':'大字'))
+on('expand',()=>{const expand=folds.some(s=>!s.open);folds.forEach(s=>s.open=expand);put('expand',expand?'收起底稿':'展开底稿')})
+let prev=-1
+function scroll(){
+ const len=document.documentElement.scrollHeight-innerHeight
+ q('.meter').style.transform='scaleX('+(len>0?scrollY/len:0)+')'
+ let i=sections.filter(s=>s.getBoundingClientRect().top<=130).length-1
+ if(scrollY>=len-5)i=sections.length-1
+ if(i===prev)return
+ prev=i
+ navLinks.forEach((el,j)=>el.classList.toggle('current',i===j))
+ const a=navLinks[i],nv=q('nav')
+ if(a&&innerWidth<920)nv.scrollLeft=a.offsetLeft-nv.offsetLeft-(nv.clientWidth-a.clientWidth)/2
+}
+window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('resize',scroll);scroll()
+document.body.classList.add('enabled')
+</script></body></html>

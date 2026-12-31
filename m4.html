@@ -1,0 +1,484 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiniMax M4 ｜推理成本与利润敏感性</title>
+<style>
+*{box-sizing:border-box}html{font:16px/1.63 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:#182f35;background:#f4f4ee;font-variant-numeric:tabular-nums}body{margin:0}main{max-width:1152px;margin:auto;padding:24px}header{background:#103739;color:#f5f5ec;border-radius:18px;padding:30px 34px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:-1px;margin:10px 0}h2{font-size:23px;line-height:1.35;margin-top:5px}h3{font-size:16px}header p{color:#d2e1dc;font-size:15px}small,.note{font-size:13px;color:#546969;display:block;line-height:1.6}.tag{font-size:12px;color:#007468;letter-spacing:1px;font-weight:650}header .tag{color:#aeefcd}section{margin:20px 0;background:white;border:1px solid #dbe1d9;padding:25px 29px;border-radius:16px}.grid{display:grid;grid-template-columns:0.95fr 1.15fr;gap:26px;margin:20px 0 6px}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}.kpis div{background:#f1f6f3;padding:13px 15px;border-radius:10px}.kpis b{font-size:clamp(22px,2.8vw,34px);line-height:1.48;display:block;letter-spacing:-.7px;word-break:break-all;color:#056953}.kpis small{font-size:12px}.neg{color:#ab4523!important}.line{padding:7px 0}.line label{display:flex;justify-content:space-between;font-weight:550;font-size:14px;gap:9px}.line output{color:#006b5b;font-weight:700;flex-shrink:0}input[type=range]{accent-color:#00796e;width:100%;display:block;margin:7px 0 0;cursor:pointer}.presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}button,select{background:#fff;font:inherit;font-size:14px;border:1px solid #b3c9c3;padding:6px 13px;border-radius:8px;color:inherit;cursor:pointer;max-width:100%}button:hover,button.sel{background:#106656;color:#fff}select{width:100%}table{border-collapse:collapse;font-size:14px;width:100%;margin:12px 0;text-align:right;white-space:nowrap}td,th{padding:8px 9px;border-bottom:1px solid #e4eae7}th{font-size:13px;color:#526966;font-weight:500}tr>*:first-child{text-align:left}tr.bold{font-weight:bold;color:#076452;background:#eff7f4}.scroll{overflow:auto;min-width:0}.summary{border-left:3px solid #177865;background:#f3f8f5;padding:13px 16px;margin:15px 0;font-size:15px}.bar{display:flex;height:17px;overflow:hidden;border-radius:5px;background:#edf2ee;margin:10px 0}.bar i{display:block}.pos{color:#076452}.bar i:nth-child(1){background:#d4934d}.bar i:nth-child(2){background:#a3b7b2}.bar i:nth-child(3){background:#087763}.sp{margin-top:13px}a{color:#006f5c;text-underline-offset:3px}details{margin-top:15px}summary{cursor:pointer;color:#006f5c;font-weight:600;font-size:14px}details p{margin:9px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cols div{background:#f6f6f1;padding:17px;border-radius:10px}.cols b{display:block;font-size:25px}.grid>div{min-width:0}.mono{font-family:ui-monospace,monospace}footer{margin:15px 4px 35px}
+@media(max-width:760px){main{padding:10px}section,header{padding:18px 15px}.grid,.cols{grid-template-columns:1fr;gap:9px}.kpis{gap:5px}.kpis div{padding:10px 6px}.kpis b{font-size:clamp(16px,5vw,25px)}.kpis small{font-size:11px}td,th{padding:7px 6px;font-size:12px}.line{padding:9px 0}h2{font-size:20px}section{margin:12px 0}}
+@media print{body,html{background:white}main{padding:0}.presets,.line input{display:none}section{break-inside:avoid}.grid{gap:16px}*{print-color-adjust:exact}}
+header h1{text-wrap:balance}.fullstudy{font-size:16px;line-height:1.84;color:#1a333c;overflow-wrap:anywhere;padding:22px 24px;background:white;border-radius:14px;margin:20px 0}.fullstudy h2{font-size:1.35em;margin:32px 0 12px;line-height:1.42}.fullstudy h3{margin:23px 0 8px;font-size:18px}.fullstudy p{margin:12px 0}.fullstudy a{color:#076870;text-decoration:underline}.fullstudy .tbox{overflow:auto;margin:16px 0}.fullstudy table{width:100%;min-width:530px;font-size:14px}.fullstudy td{white-space:normal}.fullstudy li{margin-bottom:8px}.fullstudy blockquote{margin:12px 0;padding:12px 16px;border-left:3px solid #0e786a;background:#ebf6f2}.fullstudy ol,.fullstudy ul{padding-left:24px}@media(max-width:600px){.fullstudy{padding:14px;line-height:1.75}.fullstudy h2{font-size:20px}}@media print{.fullstudy table{min-width:0}.fullstudy .tbox{overflow:visible}.fullstudy td,.fullstudy th{font-size:9pt;white-space:normal}}</style>
+<main><header><div class="tag">00100.HK　/　专项研究　　2026.12.30</div><h1>推理更便宜，利润能留下多少？</h1><p>M4 的技术优势要经得起三道检验。每卡实际收多少钱，省下的算力能否卖掉，最后有多少毛利能支付研发。滑动参数，观察三者如何联动。</p></header><p><a href="#full">跳到完整研究与数据来源 ↓</a></p>
+<noscript>请在支持 JavaScript 的浏览器打开此离线文件。</noscript>
+<section><div class="tag">01　/　每百万输出 token，含配套输入</div><h2>先重算一笔标准版 API 账单</h2><p class="note sp">以 OpenRouter 12 月 23–29 日全量标准流量结构套用内地价目。租金取渠道参考。默认吞吐、折扣和费率均为假设，结果不代表公司披露。</p>
+<div class="presets" id="buttons"><button class="sel">基准假设</button><button>价格降到六折</button><button>空置与折扣叠加</button><button>高负载、稳价</button></div>
+<div class="grid"><div><div id="unit"></div>
+<details><summary>调整任务结构和其他成本</summary><p class="note">选取完整 UTC 周。输入量和命中率可单独改动。改变结构不会自动改变吞吐，需自行联调。</p><select id="week" aria-label="工作负载日期"><option value="2">12/23–29　最近完整周</option><option value="1">12/16–22　长输入较多</option><option value="0">12/09–15　上线次周</option></select><div id="mix"></div></details>
+<p class="note sp">忙时吞吐指计入输入处理、缓存读写、重试和时延要求后，实际能售出的输出速度。负载率按已付卡时计，含夜间和闲置折损。两者相乘得到全时有效吞吐 q。</p></div>
+<div><div class="kpis"><div><small>模拟毛利率</small><b id="gm"></b></div><div><small>毛利 ¥ / 百万</small><b id="gp"></b></div><div><small>毛利 ¥ / 卡时</small><b id="ph"></b></div></div>
+<div class="scroll"><table><tbody id="ledger"></tbody></table></div>
+<div class="bar" id="bar"></div><div class="note" id="legend"></div>
+<div class="summary" id="break"></div></div></div>
+<details><summary>查看公式和口径</summary><p class="note">I = 输入 / 输出，h = 缓存读取占输入比，d = 实收 / 标价，e = 其他直接成本率。每百万输出对应标价 B = 20 + I × [5 × (1 − h) + 0.3 × h]。每卡小时成本 H = 八卡月租 ÷ 8 ÷ 720。q = 付费输出量 ÷ 全部承租卡秒。毛利率 g = 1 − e − H ÷ (0.0036 × q × B × d)。目标毛利率所需 q = H ÷ [0.0036 × B × d × (1 − e − g)]。</p><p class="note">月租按一张卡对应一个报价计费单元，八卡仅作成本分摊，不预设整套模型可在一台上完成部署。d 吸收折扣、抵扣、税费差异等，其他直接成本只含租金外未计项目。此处未计训练、销售及管理费用。</p></details>
+</section>
+<section><div class="tag">02　/　成本节省的去向</div><h2>提速以后，能降价多少？</h2>
+<div class="grid"><div id="gain"></div><div><div class="note">以当前每卡一小时为比较基准，假定任务结构不变。下表按相同订单量起算，再应用新增需求。</div><table><thead><tr><th>租约</th><th>所需卡时</th><th>毛利额 ¥</th><th>较原来 ¥</th></tr></thead><tbody id="deal"></tbody></table><p class="note">弹性租约可随工作量退卡。包月租约至少付原来一小时，超过原容量的需求按同价添卡，未售闲置没有收入。</p></div></div>
+<div class="cols"><div><small>弹性租约 · 保住原毛利额所需增量</small><b id="flex"></b><small id="flexhint"></small></div><div><small>包月租约 · 保住原毛利额所需增量</small><b id="fixed"></b><small id="fixedhint"></small></div></div>
+</section>
+<section><div class="tag">03　/　公司层面　·　百万美元</div><h2>一条赚钱的产品线，能养得起多少研发？</h2><p class="note sp">本节取第 01 节的毛利率，第 02 节为独立冲击实验。收入与业务结构为给定目标。降价后维持该收入需要额外销量，不会自动实现。</p>
+<div class="grid"><div><div id="corp"></div><div class="presets"><button id="flat">半年费用年化</button><button id="bank">大华继显隐含费用</button></div><p class="note sp">默认收入取大华继显 2027 年预测，费用取 2026 上半年三费年化。券商隐含费用用预测毛利减 EBIT 反推，含四舍五入和口径差异。</p></div>
+<div><div class="kpis"><div><small>集团毛利率</small><b id="all"></b></div><div><small>毛利</small><b id="total"></b></div><div><small>扣三费后</small><b id="op"></b></div></div><div class="scroll"><table><tbody id="bridge"></tbody></table></div><div id="ask" class="summary"></div></div></div>
+<p class="note">假定指定份额的净收入享有第 01 节的利润率，其余业务用独立毛利率。仅把比例映射至集团，不将人民币单价与美元报表直接相加。毛利减费用为经营测算，未纳入其他收益、减值、融资、公允价值和税项。</p>
+</section>
+<section><div class="tag">04　/　回到可核验的数字</div><h2>流量翻倍，付费归属仍有待验证</h2><div class="scroll"><table><thead><tr><th>12 月 UTC</th><th>总量 B</th><th>自带密钥</th><th>其余 B</th><th>输入 / 输出</th><th>标价 ¥ / 百万输出</th></tr></thead><tbody><tr><td>09–15 日</td><td>627.29</td><td>0.43%</td><td>624.57</td><td>79.20</td><td>55.10</td></tr><tr><td>16–22 日</td><td>1,736.61</td><td>0.38%</td><td>1,730.00</td><td>89.35</td><td>65.17</td></tr><tr class="bold"><td>23–29 日</td><td>3,553.47</td><td>87.82%</td><td>432.98</td><td>42.14</td><td>43.46</td></tr></tbody></table></div>
+<p class="note">B = 十亿 token。自带密钥由上游账户结算，可能包含 MiniMax 直客。其余部分也可经第三方托管。两个口径均不等于公司收入。静态表为源数据，不随滑块变化。</p>
+<p class="sp note"><a rel="noopener noreferrer" target="_blank" href="https://openrouter.ai/minimax/minimax-m4">用量</a>　<a rel="noopener noreferrer" target="_blank" href="https://openrouter.ai/docs/guides/overview/auth/byok">密钥规则</a>　<a rel="noopener noreferrer" target="_blank" href="https://platform.minimax.cn/docs/pricing/overview?tab=api-enterprise">内地定价</a>　<a rel="noopener noreferrer" target="_blank" href="https://news.smm.cn/news/OBSP3NUWLKCPWFPZK6DKDBEPYYOPWWP5DOTKJYQ">租金调查</a>　<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">中报</a>　<a rel="noopener noreferrer" target="_blank" href="https://uobkh.com.hk/strapi-uploads/Mini_Max_Group_Inc_100_HK_75f8631318.pdf">券商预测</a></p></section>
+<article id="full" class="fullstudy"><h2>从模型成本到公司利润</h2><blockquote>下文的美元预测采用 12 月大华继显报告。与智谱对比时使用 11 月浦银国际预测及统一人民币汇率。两者的预测时点不同。模型账单按全样本用量构造，无法据此识别 MiniMax 的实际收款。</blockquote><p><strong>M4 有机会修复产品毛利，尚无充分证据确认技术红利能穿透到集团经营利润。</strong> 2026 年 12 月 30 日资料截面。下文所有 M4 利润率都是条件测算，公司没有披露这组实收价格、生产吞吐或模型级损益。</p>
+<p>最值得向管理层要的数据是<strong>每个付费卡小时能取得的净收入，配合同一批卡的全成本</strong>。前者涵盖客户肯付多少钱、多少订单真正结算、能否持续填满产能。后者涵盖包月承诺、折旧、网络、电力等。技术跑分只解释其中一部分。</p>
+<div class="tbox" tabindex="0"><table>
+<thead>
+<tr>
+<th>投资判断</th>
+<th>证据强度</th>
+<th>改变判断的条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M4 能为部分编程用户显著省钱</td>
+<td>较高，限已测任务</td>
+<td>企业实测完成同项任务的重试、耗时或验收率抵消价差</td>
+</tr>
+<tr>
+<td>假定每卡每小时租金 16.67 元、实收八折、每秒有效输出 250 个 token，模拟产品毛利率约 41.7%</td>
+<td>可行，实际水平未核实</td>
+<td>基准条件下，每卡小时实收约 31.45 元可达 42% 毛利。若低于 17.54 元，直接毛利转负</td>
+</tr>
+<tr>
+<td>M4 能让集团近期盈利</td>
+<td>证据弱</td>
+<td>集团毛利额开始接近研发、销售和管理费用之和，经营现金流与资本开支同步改善</td>
+</tr>
+</tbody></table></div>
+<h2>一、先问投资人需要 M4 做到什么</h2>
+<p>为避免混用不同机构费用预测，采用大华继显 2026 年 12 月 11 日整套财务预测做压力测试。该机构已经将 M4 发布纳入研究。表中为百万美元，预测有误差，未把这些数字作为公司指引。<a rel="noopener noreferrer" target="_blank" href="https://uobkh.com.hk/strapi-uploads/Mini_Max_Group_Inc_100_HK_75f8631318.pdf#page=3">大华继显，第 1、3 页</a></p>
+<div class="tbox" tabindex="0"><table>
+<thead>
+<tr>
+<th>财年</th>
+<th align="right">收入</th>
+<th align="right">毛利率</th>
+<th align="right">推算毛利</th>
+<th align="right">息税前利润 EBIT</th>
+<th align="right">毛利减 EBIT 隐含的费用净额</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026E</td>
+<td align="right">477.6</td>
+<td align="right">24%</td>
+<td align="right">114.6</td>
+<td align="right">−850.6</td>
+<td align="right">965.2</td>
+</tr>
+<tr>
+<td>2027E</td>
+<td align="right">1,381.5</td>
+<td align="right">31%</td>
+<td align="right">428.3</td>
+<td align="right">−1,091.5</td>
+<td align="right">1,519.8</td>
+</tr>
+<tr>
+<td>2028E</td>
+<td align="right">2,959.3</td>
+<td align="right">35%</td>
+<td align="right">1,035.8</td>
+<td align="right">−1,029.3</td>
+<td align="right">2,065.1</td>
+</tr>
+</tbody></table></div>
+<p><strong>先反推市场可能已经计入的改善。</strong> 这里以单家券商为参照，不能据此断言整个市场已定价。设不受 M4 影响的收入毛利率为 20%，M4 相关收入占比 s 指能得到同等经济效益的净收入，含不同产品中的成本替代。按公式「集团毛利率 = s × M4 毛利率 + (1−s) × 20%」计算。</p>
+<div class="tbox" tabindex="0"><table>
+<thead>
+<tr>
+<th>s 假设</th>
+<th align="right">达到集团 31% 所需 M4 毛利率</th>
+<th align="right">如 M4 做到 41.7%，集团毛利率</th>
+<th align="right">毛利额</th>
+<th align="right">减去冻结的 708.1 百万美元三费</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>25%</td>
+<td align="right">64.0%</td>
+<td align="right">25.4%</td>
+<td align="right">351.4</td>
+<td align="right">−356.8</td>
+</tr>
+<tr>
+<td>50%</td>
+<td align="right">42.0%</td>
+<td align="right">30.9%</td>
+<td align="right">426.5</td>
+<td align="right">−281.7</td>
+</tr>
+<tr>
+<td>75%</td>
+<td align="right">34.7%</td>
+<td align="right">36.3%</td>
+<td align="right">501.5</td>
+<td align="right">−206.6</td>
+</tr>
+</tbody></table></div>
+<p>2026 上半年研发 296.870、销售 26.973、管理 30.230 百万美元，含股份支付等，简单乘二为 708.146。用毛利减三费衡量主营覆盖，排除其他收益、减值、融资、公允价值和税项。费用冻结是偏有利的压力测试。若收入 1,381.5 百万美元、毛利率 31%，每年只能承担 428.3 百万美元费用。费用冻结下，集团需要 <strong>51.3%</strong> 毛利率，或在 31% 毛利率下做到 <strong>22.84 亿美元</strong> 收入。若 s 为 50%，则 M4 相关毛利率需要约 <strong>82.5%</strong> 才够。采用券商 2027 年隐含费用时，费用甚至超过当年收入。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">2026 中报，损益表及附注 5</a></p>
+<p>以 50% 份额为例，M4 每多留 10 个百分点毛利，集团多约 6,908 万美元毛利。若产品毛利由 20% 跃升至 42%，集团多约 1.52 亿美元，相当于费用年化额的 21%。这是固定收入下的替代效应，不能加到已包含 M4 的预测上。若公司把新增毛利全部用于新模型训练，经营利润改善会被抵消。</p>
+<h2>二、核实技术优势的边界</h2>
+<p><strong>对客户，已经能看见价差。</strong> Artificial Analysis 同一比较页的最高推理档，M4 与 Kimi K3.1 Pro 综合指数均为 43，平均每项测试费用 1.80 对 4.55 美元，M4 低约 60%，两者耗时相差约 1.3 分钟。若采购方特别看重某类任务，应比较「模型账单 + 工具及人工复核费」除以验收成功数。综合指数相同不保证企业验收率相同，客户账单也无法直接揭示供应商成本。<a rel="noopener noreferrer" target="_blank" href="https://artificialanalysis.ai/models/comparisons/minimax-m4-vs-kimi-k3-1-pro">独立任务测评</a></p>
+<p><strong>对服务商，三组数字各有适用范围。</strong></p>
+<ol>
+<li>MSA2 只让模型读取最相关的历史片段。技术报告图 6 的 FP8 输入预处理 4.48 倍、解码 8 倍是注意力内核相对 MSA 的吞吐，未计索引和候选选择。举例，若一个环节占原耗时 30%，仅该环节提速 8 倍，整体加速约 1.36 倍。实际时间占比未披露。<a rel="noopener noreferrer" target="_blank" href="https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf">技术报告，图 6 及 §3.3</a></li>
+<li>MFlashKV 把部分历史状态放到固态硬盘，提前取回需要的内容，能缓解高带宽显存占用。预取来不及会增加等待。硬件上怎样存历史状态，与 API 账单上多少输入享受缓存价，是两个变量。</li>
+<li>公司在昇腾 950DT、每用户约 100 token/秒的条件下报出每芯片 1,589 token/秒，其“三倍”参照选定的 GB300 上 Kimi 数据。跨芯片、软件栈和负载，无法由此推算公司成本降至三分之一。多种芯片都能跑的另一项好处，是减少单一供应来源的限制。<a rel="noopener noreferrer" target="_blank" href="https://www.minimax.io/blog/m4">公司发布说明</a></li>
+</ol>
+<p><strong>独立反查。</strong> 取 InferenceX 在 GB300 上的 FP4 智能体任务轨迹，要求 P90 交互速度至少 100 token/秒，P90 首字等待不超过 5 秒，输入输出比 125–155，分别选公开样本中每卡输出最高的一行。不同推理引擎和并发度仍会改变结果。下表用于检验“三倍是否普遍成立”，不能替代 950DT 生产数据。<a rel="noopener noreferrer" target="_blank" href="https://inferencex.semianalysis.com/infx/agentx">实测方法</a> <a rel="noopener noreferrer" target="_blank" href="https://inferencex.semianalysis.com/news/2026-12-28-minimax-m4-gb300-official-preview-vllm">12 月 28 日 M4 预览</a></p>
+<div class="tbox" tabindex="0"><table>
+<thead>
+<tr>
+<th>样本 / 行号</th>
+<th>引擎 / 并发</th>
+<th align="right">每卡输出 / 秒</th>
+<th align="right">输入输出比</th>
+<th align="right">P90 首字秒数</th>
+<th align="right">P90 交互速度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M4 / 450749</td>
+<td>SGLang / 1,800</td>
+<td align="right">1,084</td>
+<td align="right">137.6</td>
+<td align="right">4.01</td>
+<td align="right">114</td>
+</tr>
+<tr>
+<td>Kimi K3.1 / 450117</td>
+<td>GPT-Ada / 960</td>
+<td align="right">1,226</td>
+<td align="right">141.0</td>
+<td align="right">1.75</td>
+<td align="right">132</td>
+</tr>
+<tr>
+<td>M3.1 Flash / 450141</td>
+<td>Dynamo SGLang / 950</td>
+<td align="right">2,684</td>
+<td align="right">141.1</td>
+<td align="right">2.99</td>
+<td align="right">268</td>
+</tr>
+</tbody></table></div>
+<p>M4 仅 11 行公开样本，若把首字限制收紧至 2 秒，可选点中最高吞吐只剩 269。并发上调到 2,432 时吞吐达 1,291，首字却要 11.29 秒。对低延迟客户，多收钱是否值得，取决于更苛刻服务条件下还能同时服务多少人。高速版三项标价翻倍，若单位卡成本、折扣和工作结构相同，保留标准版一半的可售吞吐就能维持每卡收入。</p>
+<p>再做一个独立算例。假设上表各自的输入有 95% 按缓存价结算，套国际标价，M4 和 M3.1 Flash 每忙碌卡小时的标价账单约 59.1 和 35.5 美元。M4 因定价较高，吞吐较低也可能每小时创收更多。M4 服务端缓存数据缺失，95% 仅为敏感性假设。计算用「0.0036 × (输入吞吐 × 混合输入价 + 输出吞吐 × 输出价)」。这里的输入输出比约 140，不能套到下一节约 42 的任务上。<a rel="noopener noreferrer" target="_blank" href="https://platform.minimax.io/docs/pricing/overview">国际价格表</a></p>
+<h2>三、谁在付费，付的是哪种价</h2>
+<p>从 OpenRouter 的公开模型页提取标准版逐日统计，按 UTC 汇总，保留首发磨合期之后三个完整七日窗口。B 为十亿 token，BYOK 指使用客户自己的上游密钥。输入含缓存，输出已含推理，二者都不重复加总。下表末列按全样本计算。<a rel="noopener noreferrer" target="_blank" href="https://openrouter.ai/minimax/minimax-m4">M4 用量页</a> <a rel="noopener noreferrer" target="_blank" href="https://openrouter.ai/docs/guides/overview/auth/byok">密钥规则</a> <a rel="noopener noreferrer" target="_blank" href="https://openrouter.ai/docs/guides/features/rankings-methodology">统计口径</a></p>
+<div class="tbox" tabindex="0"><table>
+<thead>
+<tr>
+<th>2026 年 12 月</th>
+<th align="right">总量 B</th>
+<th align="right">BYOK 占比</th>
+<th align="right">非 BYOK 量 B</th>
+<th align="right">非 BYOK 日中位数 B</th>
+<th align="right">非 BYOK 输出 B</th>
+<th align="right">输入 / 输出</th>
+<th align="right">缓存 / 输入</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>09–15 日</td>
+<td align="right">627.3</td>
+<td align="right">0.43%</td>
+<td align="right">624.6</td>
+<td align="right">60.6</td>
+<td align="right">7.78</td>
+<td align="right">79.20</td>
+<td align="right">96.95%</td>
+</tr>
+<tr>
+<td>16–22 日</td>
+<td align="right">1,736.6</td>
+<td align="right">0.38%</td>
+<td align="right">1,730.0</td>
+<td align="right">238.5</td>
+<td align="right">19.16</td>
+<td align="right">89.35</td>
+<td align="right">95.63%</td>
+</tr>
+<tr>
+<td>23–29 日</td>
+<td align="right">3,553.5</td>
+<td align="right">87.82%</td>
+<td align="right">433.0</td>
+<td align="right">59.3</td>
+<td align="right">10.17</td>
+<td align="right">42.14</td>
+<td align="right">94.54%</td>
+</tr>
+</tbody></table></div>
+<p>12 月 23–29 日相较 16–22 日，OpenRouter 标准版总量环比增长 105%，非 BYOK 总量下降 75%，其中非 BYOK 输出降约 47%。中间一周的 18–21 日有明显峰值，最后一周非 BYOK 日中位数与第一周接近。<strong>不能凭这组数据判断订单翻倍或客户流失。</strong> BYOK 可能由客户直接向 MiniMax 或其他上游付费，非 BYOK 也可能通过第三方托管。开放权重带来的生态使用量同样可能由其他服务商变现。页面统计与排行榜的去异常规则不同，未获客户、路由商、促销分摊或账单明细。</p>
+<p><strong>用真实用量结构重算一笔假想账单。</strong> 最近七天每 100 万输出对应 230.18 万未缓存输入、3,984.15 万缓存读取。缓存字段与标准化输入来自不同统计口径，比例作为近似。按内地标准版定价，分别收 11.51、11.95 和 20 元，合计 <strong>43.46 元</strong>。输出只占总 token 的 2.32%，却贡献 46.0% 标价收入。前一周同样每 100 万输出的配套总账单为 65.17 元。结构变化令账单降低约三分之一，若要维持单位卡时收入，需把有效输出速度同步提高约 50%。输入缩短也可能加快处理，净影响待验证。<a rel="noopener noreferrer" target="_blank" href="https://platform.minimax.cn/docs/pricing/overview?tab=api-enterprise">内地价格表</a></p>
+<div class="tbox" tabindex="0"><table>
+<thead>
+<tr>
+<th>同样的 token 篮子</th>
+<th align="right">国际标价 / 美元</th>
+<th>对客户的含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M4 标准版</td>
+<td align="right">6.93</td>
+<td>复杂任务是否值得取决于验收结果</td>
+</tr>
+<tr>
+<td>M3.1 Flash</td>
+<td align="right">1.54</td>
+<td>简单请求有迁回低价产品的动力</td>
+</tr>
+<tr>
+<td>DeepSeek V4 Pro 高峰</td>
+<td align="right">8.75</td>
+<td>M4 便宜约 21%</td>
+</tr>
+<tr>
+<td>DeepSeek V4 Pro 低谷</td>
+<td align="right">4.38</td>
+<td>夜间批处理面临便宜约 37% 的替代</td>
+</tr>
+</tbody></table></div>
+<p>同样的文本换模型后分词、推理长度、缓存复用都可能改变。这张表只隔离价目差异。按不变 token 篮子，客户有约 <strong>58.5%</strong> 以上的同类任务落在 DeepSeek 高峰时，M4 的价格才更低。交互编程与可延迟批处理应分开看。<a rel="noopener noreferrer" target="_blank" href="https://platform.minimax.io/docs/pricing/overview">MiniMax 国际价格</a> <a rel="noopener noreferrer" target="_blank" href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek 峰谷价</a></p>
+<p>订阅还有另一种风险。M Plan 的多个模型共享周额度，M4 消耗额度更快。若某组用户净订阅费为 100 元，其用量按内地 M4 标价折算为 200 元，则实收率仅 50%。按下一节基准吞吐和成本，简化毛利率约 9.8%。当折算用量超过净订阅费的 2.23 倍便转负。这里只说明重度使用的经济后果，真实套餐会限额、混用模型，未取得实际使用分布。<a rel="noopener noreferrer" target="_blank" href="https://platform.minimax.io/docs/m-plan/faq">M Plan 规则</a></p>
+<h2>四、从租金倒推需要卖出的算力</h2>
+<p>SMM 对华东液冷超节点的早期渠道测算为昇腾 950DT 八卡整机每月 9.6 万元，预计 2027 年第一季度到货。成交样本有限，<strong>不是公司采购合同</strong>。按 30 天、每台 8 个计费单元，折合每卡小时 16.67 元。仅作容量成本参照，未断言公司已经按此价格大规模部署。自购设备应用折旧、电力、网络、运维和闲置的合计成本替换租金，避免重复计费。<a rel="noopener noreferrer" target="_blank" href="https://news.smm.cn/news/OBSP3NUWLKCPWFPZK6DKDBEPYYOPWWP5DOTKJYQ">SMM 租赁调查</a></p>
+<p>定义 q 为「一段时间的可收费输出 token ÷ 同期全部承租卡秒」。每秒忙时可卖 500 个、全月平均负载 50%，则 q = 250。输入处理、缓存读写、等待、重试和空置的影响都已进入这个分母，不能再扣一次利用率。假定含配套输入的标价 B = 43.4614 元，d 为扣除折扣及抵扣后的实收比例，另留实收的 5% 支付租金外直接成本。5% 是可调假设，招股书中 2025 年前九个月非推理云成本约占收入 5.6%，业务结构已变化。</p>
+<ul>
+<li>每百万输出对应的容量成本 = 每卡小时成本 ÷ (0.0036 × q)。</li>
+<li>每百万输出模型毛利 = B × d × 95% − 容量成本。</li>
+<li>每卡小时毛利 = 0.0036 × q × B × d × 95% − 每卡小时成本。</li>
+<li>目标毛利率 g 所需 q = 每卡小时成本 ÷ [0.0036 × B × d × (95% − g)]。</li>
+</ul>
+<div class="tbox" tabindex="0"><table>
+<thead>
+<tr>
+<th>实收 / 标价</th>
+<th align="right">q = 250 时毛利率</th>
+<th align="right">刚好保本所需 q</th>
+<th align="right">30% 毛利所需 q</th>
+<th align="right">42% 毛利所需 q</th>
+<th align="right">50% 毛利所需 q</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>100%</td>
+<td align="right">52.4%</td>
+<td align="right">112.1</td>
+<td align="right">163.9</td>
+<td align="right">201.0</td>
+<td align="right">236.7</td>
+</tr>
+<tr>
+<td>80%</td>
+<td align="right">41.7%</td>
+<td align="right">140.2</td>
+<td align="right">204.9</td>
+<td align="right">251.2</td>
+<td align="right">295.9</td>
+</tr>
+<tr>
+<td>60%</td>
+<td align="right">24.0%</td>
+<td align="right">186.9</td>
+<td align="right">273.1</td>
+<td align="right">335.0</td>
+<td align="right">394.5</td>
+</tr>
+<tr>
+<td>40%</td>
+<td align="right">−11.5%</td>
+<td align="right">280.3</td>
+<td align="right">409.7</td>
+<td align="right">502.5</td>
+<td align="right">591.8</td>
+</tr>
+</tbody></table></div>
+<p>八折、q = 250 时，每百万输出实收 34.77 元，容量成本 18.52 元，其他直接成本 1.74 元，留下 14.51 元毛利，每卡小时留下 13.06 元。<strong>最重要的三个反例</strong>如下。</p>
+<ul>
+<li>若八卡月租升至 13 万元，达到 42% 毛利所需 q 由 251 升至 340。若月租不变、其他直接成本率从 5% 升至 10%，所需 q 升至 277。</li>
+<li>若输入输出比不变、缓存读取从 94.54% 变成 100%，维持 q 不动，毛利率从 41.7% 降至约 24.1%。要维持原毛利率，q 需要增加约 33%。缓存省计算也减少收费，取决于两者谁变化更快。</li>
+<li>若实收只有六折、q 仅 150，模型毛利率约 −23.4%。若九折、q 达 400，毛利率可达 65.4%。这两端只是压力情景，未对各情景分配概率。</li>
+</ul>
+<h3>提速后，空出来的卡去哪里</h3>
+<p>从上述八折情景起算，假设<strong>可售吞吐上限提高 50%，成交单价再降 20%</strong>。同一任务结构下，若能按比例退卡，单位容量成本从 18.52 降到 12.35 元，降价后的实收从 34.77 降至 27.82 元。单位毛利从 14.51 降至 14.08 元，虽然毛利率从 41.7% 升至 50.6%，每单贡献仍少了 3%。这一组成本节约只能支持约 18.7% 的降价，同时守住单位毛利额。</p>
+<div class="tbox" tabindex="0"><table>
+<thead>
+<tr>
+<th>每原始卡小时的情景</th>
+<th align="right">付费工作量不变时的毛利</th>
+<th align="right">保住原 13.06 元毛利所需新增销量</th>
+<th align="right">新增 50% 销量时的毛利</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>可以按比例退卡</td>
+<td align="right">12.67 元</td>
+<td align="right">3.1%</td>
+<td align="right">19.01 元</td>
+</tr>
+<tr>
+<td>包月，腾出容量闲置</td>
+<td align="right">7.12 元</td>
+<td align="right">25.0%</td>
+<td align="right">19.01 元</td>
+</tr>
+</tbody></table></div>
+<p>包月条件下，原租金仍要付，同价任务量需要增加至 1 ÷ 0.8 = 1.25 倍。若合同中有最低消费承诺，真实结果可能处于两者之间。空余算力转作训练可避免另购资源，也可能只是扩大训练规模。只有前者带来可识别的增量节支，不能把相同的卡时既当销售毛利又当研发节省。公司披露强化学习与评测占总研发算力 30%–40%，还计划提高下一代强化学习投入。<a rel="noopener noreferrer" target="_blank" href="https://www.minimax.io/blog/m4">公司研发说明</a></p>
+<h2>五、用历史财报反驳过于乐观的解释</h2>
+<p>以百万美元计。2025Q3 用招股书九个月累计减中报可比数，2025Q4 用全年减九个月。遵循港股实际披露节奏，不拆分 2026 上半年。开放平台口径含其他企业服务，不能全算作文本 API。<a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100025.pdf">招股书，财务资料第 418–419 页</a> <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042202118.pdf">2025 年报</a> <a rel="noopener noreferrer" target="_blank" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf">2026 中报</a></p>
+<div class="tbox" tabindex="0"><table>
+<thead>
+<tr>
+<th>期间</th>
+<th align="right">收入</th>
+<th align="right">毛利</th>
+<th align="right">毛利率</th>
+<th align="right">开放平台及其他企业服务收入占比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2025H1</td>
+<td align="right">30.429</td>
+<td align="right">3.685</td>
+<td align="right">12.1%</td>
+<td align="right">30.3%</td>
+</tr>
+<tr>
+<td>2025Q3 还原</td>
+<td align="right">23.008</td>
+<td align="right">8.791</td>
+<td align="right">38.2%</td>
+<td align="right">27.0%</td>
+</tr>
+<tr>
+<td>2025Q4 还原</td>
+<td align="right">25.601</td>
+<td align="right">7.603</td>
+<td align="right">29.7%</td>
+<td align="right">41.2%</td>
+</tr>
+<tr>
+<td>2025H2 合计</td>
+<td align="right">48.609</td>
+<td align="right">16.394</td>
+<td align="right">33.7%</td>
+<td align="right">34.5%</td>
+</tr>
+<tr>
+<td>2026H1</td>
+<td align="right">116.573</td>
+<td align="right">20.813</td>
+<td align="right">17.9%</td>
+<td align="right">63.4%</td>
+</tr>
+</tbody></table></div>
+<p><strong>2025 年第三至第四季，毛利率从 38.2% 降至 29.7%，早于 M3 发布。</strong> 2025H2 至 2026H1，收入增加 67.964 百万美元，毛利只增加 4.419 百万美元，增量毛利率约 6.5%。中报指出同比毛利改善来自基础设施效率，环比则可能受价格、促销、预购产能和业务结构影响，未披露各项归因。半年报无法分离 6 月 M3 上线的具体影响。<a rel="noopener noreferrer" target="_blank" href="https://www.minimax.io/blog/minimax-m3">M3 发布记录</a></p>
+<p>招股书披露 2025 年前九个月平台毛利率 69.4%、AI 原生产品 4.7%。若 2026 上半年原生产品维持 4.7%，倒推平台毛利率约 25.4%。若原生产品实际为 −10% 或 20%，平台对应为 33.9% 或 16.6%。反过来，平台若保持 69.4%，原生产品需跌至约 −71.5%。<strong>不能把 69.4% 当作当前平台毛利率，也不能把倒推的 25.4% 当作已披露值。</strong></p>
+<p>2025 年前九个月推理云成本 37.988 百万美元，占销售成本 92.7%。训练云成本 142.397 百万美元，占研发开支 79.0%。两者分处损益表不同位置。2026H1 经营现金净流出 318.106 百万美元，购置固定资产现金支出 187.626 百万美元，简化自由现金流约 <strong>−505.732 百万美元</strong>。其中预付及其他资产增加消耗 135.241 百万美元，应付账款及票据增加提供 112.444 百万美元。资本开支不全等同 M4 推理卡采购，现金支出也不等于当期损益费用。</p>
+<h2>六、怎样确认，怎样推翻</h2>
+<div class="tbox" tabindex="0"><table>
+<thead>
+<tr>
+<th>下一次检查</th>
+<th>支持利润转化的信号</th>
+<th>降低信心的信号</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026 年报，先还原下半年</td>
+<td>按上述券商预测对应 2026H2 收入 361.0 百万美元、毛利率约 26.0%，可据此看旧业务修复</td>
+<td>收入放量但增量毛利率持续低于上期毛利率，或主要依赖一次性返点</td>
+</tr>
+<tr>
+<td>2027 中报，第一个完整半年</td>
+<td>集团毛利率向 30%–31% 靠近，毛利额增量超过研发、销售、管理费用增量</td>
+<td>只有调用量或年化收入增长，实收折扣扩大、成本同比例增加</td>
+</tr>
+<tr>
+<td>同一批企业客户的续费</td>
+<td>扣除补贴后的每卡时净收入稳定，付费任务量足以填补降价</td>
+<td>免费转付费、留存、托管归属无法解释账面收入</td>
+</tr>
+<tr>
+<td>现金转化</td>
+<td>毛利改善伴随经营现金消耗相对收入下降，资本投入可复用</td>
+<td>应收、预付、最低采购承诺或后续折旧抵消毛利改善</td>
+</tr>
+</tbody></table></div>
+<p>M4 于 12 月初发布，2026H2 只有约四周覆盖它。2027H1 仍会混入新模型和其他业务，需要相同客户、相同服务标准的前后对照才能归因。这里的 30%–31% 是研究观察线，非管理层承诺。</p>
+<p><strong>如果只能向管理层问三个问题</strong></p>
+<ol>
+<li>对同一批实际续费的编程客户，每个验收任务的折后净收入、总卡秒和失败重试率各改善多少？</li>
+<li>生产集群每月付费卡时中多少为最低采购承诺？节约的卡时中，退租、再销售、内部训练和闲置各占多少？</li>
+<li>将开放平台收入拆为直营按量、订阅、伙伴托管及其他企业服务后，各自的净收入和直接成本怎样变化？能否将新增毛利与新增研发及现金开支勾稽？</li>
+</ol>
+<h2>数据口径</h2>
+<ul>
+<li>OpenRouter 源页包括 <a rel="noopener noreferrer" target="_blank" href="https://openrouter.ai/minimax/minimax-m4">M4</a>、<a rel="noopener noreferrer" target="_blank" href="https://openrouter.ai/minimax/minimax-m3">M3</a>、<a rel="noopener noreferrer" target="_blank" href="https://openrouter.ai/minimax/minimax-m3.1-flash">M3.1 Flash</a> 和 <a rel="noopener noreferrer" target="_blank" href="https://openrouter.ai/moonshotai/kimi-k3.1-pro">Kimi K3.1 Pro</a>。使用 model_chart，按总量相除，未平均每日命中率。非 BYOK = 输入 + 输出 − 自带密钥输入 − 自带密钥输出。实收不可观测。</li>
+<li>InferenceX 公开数据接口包括 <a rel="noopener noreferrer" target="_blank" href="https://inferencex.semianalysis.com/api/v1/benchmarks?model=MiniMax-M4">M4</a>、<a rel="noopener noreferrer" target="_blank" href="https://inferencex.semianalysis.com/api/v1/benchmarks?model=Kimi-K3.1-Pro">Kimi</a> 和 <a rel="noopener noreferrer" target="_blank" href="https://inferencex.semianalysis.com/api/v1/benchmarks?model=MiniMax-M3.1-Flash">M3.1 Flash</a>。用行号定位。公开测试可选配置稀疏，未做统计显著性推断。</li>
+</ul>
+</article><footer class="note">MiniMax M4　·　研究与计算器　·　2026-12-30　　刷新可复原初始值。仅作研究，所有滑块均为情景输入。</footer></main>
+<script>
+const $=s=>document.getElementById(s), n=(x,k=2)=>x.toLocaleString('zh-CN',{minimumFractionDigits:k,maximumFractionDigits:k}), pct=x=>n(x*100,1)+'%', val={}, fmt={}, wk=[[79.203998855269, 96.95318619646707], [89.34792321777809, 95.62570280578954], [42.143262351589975, 94.53818556086618]];
+function field(area,id,text,lo,hi,step,x,u='',dec=0){
+ val[id]=x;fmt[id]=()=>n(val[id],dec)+u;
+ $(area).insertAdjacentHTML('beforeend','<div class="line"><label for="'+id+'">'+text+'<output id="lbl'+id+'"></output></label><input type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" id="'+id+'" value="'+x+'"></div>');
+ $(id).oninput=()=>{val[id]=+$(id).value;if(['unit','mix'].includes(area))unset();run()}
+}
+field('unit','rate','实收占标价',20,100,1,80,'%')
+field('unit','speed','忙时可售输出 / 秒 / 卡',100,1600,10,500)
+field('unit','load','全月平均负载率',10,100,1,50,'%')
+field('unit','rent','八卡月租',48000,160000,1000,96000,' 元')
+field('mix','ratio','输入 / 输出',1,180,'any',wk[2][0],' 倍',2)
+field('mix','hit','缓存读取占输入',60,100,'any',wk[2][1],'%',2)
+field('mix','fee','其他直接成本 / 实收',0,25,1,5,'%')
+field('gain','boost','可售吞吐提升',0,150,1,50,'%')
+field('gain','cut','实际售价再降',0,70,1,20,'%')
+field('gain','demand','新增同类付费输出',0,200,1,0,'%')
+field('corp','sales','集团年收入',400,4200,'any',1381.5,'',1)
+field('corp','share','享有 M4 毛利率的收入占比',1,100,1,50,'%')
+field('corp','legacy','其他业务毛利率',-15,65,1,20,'%')
+field('corp','opex','全年费用',400,2600,'any',708.146,'',1)
+const set=(id,v)=>{val[id]=v;$(id).value=v}, btn=[...$('buttons').children],unset=()=>btn.forEach(b=>b.classList.remove('sel'));
+function changeWeek(i){set('ratio',wk[i][0]);set('hit',wk[i][1]);$('week').value=i}
+$('week').onchange=()=>{unset();changeWeek(+$('week').value);run()}
+btn.forEach((b,i)=>b.onclick=()=>{unset();b.classList.add('sel');changeWeek(2);set('fee',5);set('rent',96000);['rate','speed','load'].forEach((t,j)=>set(t,[[80,500,50],[60,500,50],[60,500,30],[90,500,80]][i][j]));run()})
+$('flat').onclick=()=>{set('opex',708.146);run()}
+$('bank').onclick=()=>{set('opex',1519.765);run()}
+const fill=(id,text,x=0)=>{$(id).textContent=text;$(id).classList.toggle('neg',x<0)}
+function rows(id,z){$(id).innerHTML=z.map((r,i)=>'<tr class="'+(i===z.length-1?'bold':'')+'">'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')}
+function run(){
+ for(let t in val)$('lbl'+t).textContent=fmt[t]()
+ const a=val,e=a.fee/100,q=a.speed*a.load/100,h=a.rent/5760,c=a.hit/100,A=5*a.ratio*(1-c),B=.3*a.ratio*c,P=A+B+20,R=P*a.rate/100,C=h/(.0036*q),G=R*(1-e)-C,g=G/R,T=G*.0036*q,F=1+a.boost/100,L=1-a.cut/100,D=1+a.demand/100,U=R*(1-e)*.0036*q;
+ fill('gm',pct(g),g);fill('gp',n(G),G);fill('ph',n(T),T);
+ rows('ledger',[['未缓存输入 + 缓存读取 + 输出',n(A)+' + '+n(B)+' + 20'],['标价合计 → 实收',n(P)+' → '+n(R)],['算力 + 其他直接成本',n(C)+' + '+n(R*e)],['每卡全时有效输出 q',n(q,1)+' / 秒']])
+ $('bar').innerHTML=[C,e*R,Math.max(G,0)].map(x=>'<i style="width:'+100*x/Math.max(R,C+e*R)+'%"></i>').join('')
+ fill('legend','橙色为算力，灰色为其他成本，绿色为毛利。'+(G<0?'成本超过实收，色带按全部成本归一。':'色带长度为实收。'))
+ let qneed=m=>h/(.0036*R*(1-e-m))
+ fill('break','每卡每秒要卖出 '+n(qneed(0),1)+' 个输出 token 才能保本。要达到 30% 毛利率，需 '+n(qneed(.3),1)+' 个，对应负载率 '+pct(qneed(.3)/a.speed)+'。'+(qneed(.3)>a.speed?'当前忙时速度不足。':''))
+ let ef=U*L-h/F,locked=Math.max(1,D/F),gf=ef*D,gl=U*L*D-h*locked
+ rows('deal',[['原来','1.00',n(T),'—'],['可退卡',n(D/F),n(gf),n(gf-T)],['已包月',n(locked),n(gl),n(gl-T)]])
+ let threshold=(id,b)=>{let x=T<=0?'基准未盈利':b==null?'无法保住':pct(Math.max(0,b-1));fill(id,x);fill(id+'hint',T<=0?'请直接对照上表的毛利额变化。':b==null?'新增销量的单位贡献非正。':D+1e-8>=b?'当前销量增量足够。':'当前销量增量不够。')}
+ threshold('flex',ef>0?T/ef:null);threshold('fixed',F*L>=1?1/L:ef>0?T/ef:null)
+ let s=a.share/100,l=a.legacy/100,m=s*g+(1-s)*l,tot=m*a.sales,op=tot-a.opex,b=(a.opex/a.sales-(1-s)*l)/s,ask=(.31-(1-s)*l)/s
+ fill('all',pct(m),m);fill('total',n(tot,1),tot);fill('op',n(op,1),op)
+ rows('bridge',[['M4 相关毛利',n(s*g*a.sales,1)],['其他毛利',n((1-s)*l*a.sales,1)],['费用覆盖率',pct(tot/a.opex)],['集团保本毛利率',pct(a.opex/a.sales)]])
+ fill('ask','集团要达到 31% 毛利率，M4 相关业务需达到 '+pct(ask)+'。要覆盖当前费用，需达到 '+pct(b)+'。'+(b>=1-e?'按设定的其他成本率，单靠提速无法覆盖。':'对应 q 至少为 '+n(qneed(b),1)+'。'))
+}
+run()
+</script></html>
